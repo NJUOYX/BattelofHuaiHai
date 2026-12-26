@@ -1,0 +1,12 @@
+# Local raw HEIC copies already converted to resources/*.jpg
+resources/_heic_archive/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+
+# Python / Node cache & logs
+__pycache__/
+*.pyc
+*.log
+*.tmp
