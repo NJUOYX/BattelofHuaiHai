@@ -4,7 +4,7 @@
 
 ## 从规则到验收
 
-[设计 XML](design.xml) 是需求与验收条件的手写源。[开发计划](development_plan.md) 定义实施顺序，[测试计划](test_plan.md) 定义执行方法，[用例索引](test_cases.md) 逐项列出输入。M0（[m0_report.md](m0_report.md)）、M1（[m1_report.md](m1_report.md)）、M2（[m2_report.md](m2_report.md)）、M3（[m3_report.md](m3_report.md) / [m3_wg_report.md](m3_wg_report.md)）、[M4](m4_handoff.md)、[M5](m5_report.md)、[M6](m6_report.md)、[M7](m7_report.md)、[M8](m8_report.md)、[M9](m9_report.md) 和 [M10](m10_report.md) 均已完成自动化实现与核验，累计 **142/142** 项通过测试与双向追溯。离线全六剧本 + 完整规则交付入口为 `game/huaihai.html`（剧本 3 槽位 `huaihai.scen3.v2`）。原图复核与手工验收进度见 [M10 记录](m10_report.md)。查看器保持独立，不承担正式裁决。
+[设计 XML](design.xml) 是需求与验收条件的手写源。[开发计划](development_plan.md) 定义实施顺序，[测试计划](test_plan.md) 定义执行方法，[用例索引](test_cases.md) 逐项列出输入。M0（[m0_report.md](m0_report.md)）、M1（[m1_report.md](m1_report.md)）、M2（[m2_report.md](m2_report.md)）、M3（[m3_report.md](m3_report.md) / [m3_wg_report.md](m3_wg_report.md)）、[M4](m4_handoff.md)、[M5](m5_report.md)、[M6](m6_report.md)、[M7](m7_report.md)、[M8](m8_report.md)、[M9](m9_report.md)、[M10](m10_report.md) 和 [M11](m11_report.md) 均已完成自动化实现与核验，累计 **145/145** 项通过测试与双向追溯。离线全六剧本 + 完整规则交付入口为 `game/huaihai.html`（剧本 3 槽位 `huaihai.scen3.v2`）。原图复核与手工验收进度见 [M10 记录](m10_report.md)。查看器保持独立，不承担正式裁决。
 
 | XML 来源 | 依据与使用边界 |
 |---|---|
@@ -72,3 +72,7 @@
 ## M10 增援边界
 
 以当前剧本的波次及蚌埠实际队列为准。未通过专属入场骰的 296 师不属于可直接选择的待援。增援操作按单位记录本阶段进攻或休整，进入下一阶段清除。界面从引擎查询资格，确认时再次校验。旧 v2 缺少增援行动记录时按空表恢复。
+
+## M11 离线音效
+
+音效只由表现层读取前后局面触发，禁止修改骰序、日志或存档。每次提交最多一个主音效，终局或新回合优先。播放器按需创建，同一时刻最多两个声音。偏好键 huaihai.sound.v1 跨剧本共用。

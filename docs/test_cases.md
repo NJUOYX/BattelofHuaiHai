@@ -198,3 +198,6 @@
 | T.preflight.promote | hh.preflight.promote | WR | I | 完整规则增援阶段可确认移除同格民兵，消耗一点补员，受损步兵恢复一级。取消、跨格、缺资源均不扣点。 | planned |
 | T.preflight.matrix | hh.preflight.matrix | WR | I | 离线包与构建一致，六剧本两套规则逐步存读可到终局，独立槽位隔离，终局锁定。核对各剧本帮助、战报与扣分符号。 | planned |
 | T.preflight.files | hh.preflight.files | WR | I | 中文路径离线脚本跨实例存读，拒绝不可读文件，关闭本地存储后导出。 | planned |
+| T.sound.offline | hh.sound.offline | WS | I | 13 个 Kenney CC0 短音效与单文件一致，启动静默，不请求网络。 | planned |
+| T.sound.cues | hh.sound.cues | WS | I | 选子、移动、落子、战斗、骰点、损失、补员、阶段、回合、终局、撤销和错误按操作播放，单次裁决只取一个主音效。 | planned |
+| T.sound.settings | hh.sound.settings | WS | I | 可试听、调音量和静音，设置独立持久化，存储或音频不可用时仍能对局。 | planned |

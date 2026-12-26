@@ -604,4 +604,18 @@
       <acceptance>中文路径下导出的存档由独立页面实例读回。文件读取异常不覆盖当前局，禁用本地存储仍能启动及导出。</acceptance>
     </requirement>
   </capability>
+  <capability id="hh.sound" title="离线音效">
+    <requirement id="hh.sound.offline" source="体验需求：免费音效库" work="WS" test="T.sound.offline">
+      <statement>离线音效</statement>
+      <acceptance>13 个 Kenney CC0 短音效与单文件一致，启动静默，不请求网络。</acceptance>
+    </requirement>
+    <requirement id="hh.sound.cues" source="体验需求：免费音效库" work="WS" test="T.sound.cues">
+      <statement>操作与裁决</statement>
+      <acceptance>选子、移动、落子、战斗、骰点、损失、补员、阶段、回合、终局、撤销和错误按操作播放，单次裁决只取一个主音效。</acceptance>
+    </requirement>
+    <requirement id="hh.sound.settings" source="体验需求：免费音效库" work="WS" test="T.sound.settings">
+      <statement>音量与容错</statement>
+      <acceptance>可试听、调音量和静音，设置独立持久化，存储或音频不可用时仍能对局。</acceptance>
+    </requirement>
+  </capability>
 </design>

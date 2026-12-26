@@ -3,6 +3,7 @@ function bootRelease(){
   // lobster-trace: hh.scenarios.switcher
   const $=id=>document.getElementById(id)
   if(!$('board'))return
+  const playSound=createSounds($,modal,soundBank)
   let sid='scen_3'
   const picker=$('scenarioSelect')
   let lastSid
@@ -69,9 +70,12 @@ function bootRelease(){
   $('close').onclick=()=>$('modal').close()
 
   function act(type,args={}){
+    // lobster-trace: hh.sound.cues
     // lobster-trace: hh.release.game
     try{
+      const before=s
       s=g.apply(s,{...args,type,version:s.rev})
+      playSound(soundCue(type,before,s))
       fortFrom=selection=null
       if(type==='place'||type==='fort'||type==='mark')hex=args.to
       if(type==='seal'||type==='assign'){hex=s.opening?'2910':'2310';center=[map[hex].x,map[hex].y];fitAll=false;zoom=.85}
@@ -82,7 +86,7 @@ function bootRelease(){
       to=null;ids=[];ranges={}
       sync();render()
       $('panel').scrollTop=0
-    }catch(e){note(e.message)}
+    }catch(e){playSound("error");note(e.message)}
   }
   function exportFile(){
     // lobster-trace: hh.release.export
@@ -476,6 +480,8 @@ function bootRelease(){
   }
   function selectMapHex(h){
     // lobster-trace: hh.session.retreat
+    // lobster-trace: hh.sound.cues
+    if(!s.outcome&&(!s.pending||s.pending.options?.includes(h)))playSound('pick')
     if(s.opening){
       if(id||fortFrom)to=h
       else hex=h
@@ -500,6 +506,7 @@ function bootRelease(){
   $('action').onclick=e=>{
     const key=e.target.closest('[data-action]')?.dataset.action;if(!key)return
     const [cmd,k,dest]=key.split(':')
+    if(['unit','focus','join','target','reservePick','pickFort'].includes(cmd))playSound('pick')
     if(cmd==='seal'){modal('<h2>确认部署？</h2><p>'+(ready()==='KMT'?'锁定选项并为第七兵团四个军各掷一骰。':'邻敌部队先掷，掷出 1 损一点，最多损四点。')+'掷骰后无法撤销。</p>',()=>act('seal'));return}
     if(cmd==='assembly'){act(cmd);return}
     if(cmd==='pickFort'||cmd==='cancelDeploy'){id=to=null;fortFrom=k||null;render();return}
@@ -614,6 +621,7 @@ function bootRelease(){
     // lobster-trace: hh.preflight.matrix
     // lobster-trace: hh.session.report
     const winner=s.outcome?(s.outcome.label||(s.outcome.winner==='DRAW'?'平局':g.army[s.outcome.winner]+'获胜')):'进行中'
+    playSound('phase')
     const summary='全局 · '+winner+'　解放军 '+s.vp.PLA+' : '+s.vp.KMT+' 蒋军　清算 '+s.liquidation
     const eventName=id=>{
       const [kind,value]=String(id).split(':')

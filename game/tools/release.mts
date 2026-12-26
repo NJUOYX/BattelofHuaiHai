@@ -233,6 +233,7 @@ export function buildScenario3Data() {
 }
 
 export function buildRelease() {
+  // lobster-trace: hh.sound.offline
   // lobster-trace: hh.release.offline
   const read = (p: string) => readFileSync(new URL('../' + p, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
   const svgUri = (p: string) => {
@@ -249,6 +250,9 @@ export function buildRelease() {
     .replace(/^export (function|const) /gm, '$1 ')
     .replace(/[ \t]+$/gm, '')
     .trim()
+  const sounds = Object.fromEntries('pick place move dice attack battle loss phase turn supply error end undo'.split(' ').map(key=>[
+    key, 'data:audio/mpeg;base64,' + readFileSync(new URL('../audio/'+key+'.mp3', import.meta.url)).toString('base64')
+  ]))
   const uiSrc = read('ui/release.js')
   const css = [read('ui/game.css'),read('ui/tactics.css'),read('ui/release.css')].join('\n')
   const atlases = {
@@ -262,6 +266,8 @@ export function buildRelease() {
     campaignSrc,
     'window.campaignApi={createCampaign,exportSave,importSave,safeImportSave,createCampaignStorage,SCENARIO_SPECS};',
     'window.campaignData=campaignData;',
+    'const soundBank=' + JSON.stringify(sounds) + ';',
+    read('ui/sound.js'),
     uiSrc,
   ].join('\n')
 

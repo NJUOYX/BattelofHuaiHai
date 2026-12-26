@@ -72,4 +72,15 @@ body.blue #action .unit.on{background:#e6f0fb}
 #scenarioSelect{background:#21403e;color:#f5ebd0;border:1px solid #6b887d;border-radius:4px;padding:4px 8px;font:inherit;font-size:13px;max-width:250px}
 @media(max-width:1100px){#scenarioSelect{max-width:190px;font-size:12px}}
 @media(max-width:780px){#scenarioSelect{max-width:170px}}
+.audio-panel{width:min(355px,72vw)}
+.audio-panel label{display:flex;justify-content:space-between;margin-top:20px;font-weight:bold}
+.audio-panel input{width:100%;margin:14px 0;accent-color:#21564f}
+#body .audio-panel button{margin:0;font-size:14px}
+#body #mute{width:100%;background:#21564f;color:white}
+.audio-panel h3{margin:22px 0 10px}
+.samples{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#body .samples button{padding:8px 2px}
+.audio-panel small{display:block;margin-top:16px;color:#615b4d}
+@media(max-width:1100px){header{gap:8px;padding-inline:12px}nav{gap:4px}nav button{padding-inline:7px}}
+@media(max-width:910px){header{height:auto;min-height:62px;flex-wrap:wrap;padding-block:6px}nav{flex-wrap:wrap}}
 
