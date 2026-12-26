@@ -35,7 +35,15 @@ const boot=(s:any)=>{
   const board=el('board')
   const tap=(h:string)=>{board.onpointerdown(point(h));board.onpointerup(point(h))}
   const search=(v:string)=>{el('query').value=v;el('finder').onsubmit({preventDefault(){}})}
-  return {el,click,tap,search,board,raw:()=>raw,download:()=>download,box:()=>board.viewBox.split(' ').map(Number)}
+  const right=(h='2810')=>{
+    const p={...point(h),button:2}
+    board.onpointerdown(p);board.onpointerup(p)
+    let prevented=false
+    ;(ctx.document as any).oncontextmenu({...p,preventDefault(){prevented=true}})
+    assert.ok(prevented)
+  }
+  const esc=()=>(ctx.document as any).onkeydown({key:'Escape',preventDefault(){}})
+  return {el,click,tap,search,board,point,right,esc,raw:()=>raw,download:()=>download,box:()=>board.viewBox.split(' ').map(Number)}
 }
 
 test('T.session.locate',()=>{
@@ -200,4 +208,95 @@ test('T.session.order',()=>{
   const normal=g.start(2)
   normal.turn=4;normal.date=d.calendar[3];normal.phase=7;normal.liquidation=3
   assert.equal(apply(normal,'next').cursor>=3,true)
+})
+
+const moving=()=>{
+  const s=battle()
+  s.combat=false;s.units[guard].hex=null
+  return s
+}
+test('T.pointer.cursor',()=>{
+  // lobster-trace: hh.pointer.cursor
+  const s=moving(),t=boot(s),board=t.board
+  const hover=(h:string)=>{board.onpointermove(t.point(h));return board.style.cursor}
+  assert.equal(hover('2310'),'grab')
+  assert.equal(hover('2809'),'pointer')
+  t.tap('2809')
+  assert.equal(hover(Object.keys(g.routes(s,ids[0]))[0]),'move')
+  assert.equal(hover('2310'),'not-allowed')
+  board.onpointerdown(t.point('2310'));board.onpointermove(t.point('2309'))
+  assert.equal(board.style.cursor,'grabbing')
+  board.onpointerup(t.point('2309'))
+  const f=boot(battle())
+  f.board.onpointermove(f.point('2810'))
+  assert.equal(f.board.style.cursor,'crosshair')
+  const start=g.opening(5),u=g.list(start).find(v=>v.hex&&v.parentCode==='25'&&g.setup.sites(start,v).length)
+  const o=boot(start)
+  o.tap(u.hex);o.click('unit:'+u.id)
+  const site=g.setup.sites(start,u)[0]
+  o.board.onpointermove(o.point(site))
+  assert.equal(o.board.style.cursor,'copy')
+  o.tap(site);o.right()
+  assert.ok(!o.el('action').innerHTML.includes('确认调整至'))
+  o.esc();assert.ok(o.el('action').innerHTML.includes('确认蒋军部署'))
+})
+
+test('T.pointer.lock',()=>{
+  // lobster-trace: hh.pointer.lock
+  const s=moving(),t=boot(s),dest=Object.keys(g.routes(s,ids[0]))[0]
+  t.tap('2809');t.tap(dest)
+  assert.match(t.el('action').innerHTML,/data-action="next"[^>]*disabled/)
+  assert.ok(t.el('load').disabled&&t.el('reset').disabled&&t.el('scenarioSelect').disabled)
+  t.click('next');assert.ok(!t.el('modal').open)
+  t.tap('2310');t.search('徐州')
+  assert.match(t.el('action').innerHTML,/确认移动/)
+  assert.equal(t.raw(),exportSave(s))
+  t.el('cancelAction').onclick()
+  assert.doesNotMatch(t.el('action').innerHTML,/确认移动/)
+  t.el('cancelAction').onclick()
+  assert.ok(!t.el('reset').disabled)
+  const r=g.start(2);r.phase=2;r.options.reinforceCombat=true
+  for(const v of g.at(r,'2424'))v.hex=null
+  r.units[ids[0]].hex='2424'
+  const ui=boot(r)
+  ui.click('reservePick:2424:'+r.queue.bengbu[0]);ui.click('next')
+  assert.equal(ui.raw(),exportSave(r))
+  ui.right();assert.ok(!ui.el('scenarioSelect').disabled)
+})
+
+test('T.pointer.cancel',()=>{
+  // lobster-trace: hh.pointer.cancel
+  const s=moving(),t=boot(s),raw=t.raw()
+  t.right('2809')
+  assert.ok(!t.el('scenarioSelect').disabled)
+  t.click('next');assert.ok(t.el('modal').open)
+  t.right();assert.ok(!t.el('modal').open)
+  t.tap('2809');t.tap(Object.keys(g.routes(s,ids[0]))[0])
+  t.el('help').onclick();t.esc()
+  assert.match(t.el('action').innerHTML,/确认移动/)
+  t.right();assert.doesNotMatch(t.el('action').innerHTML,/确认移动/)
+  assert.ok(t.el('scenarioSelect').disabled)
+  t.esc();assert.ok(!t.el('scenarioSelect').disabled)
+  assert.equal(t.raw(),raw)
+  const f=boot(battle())
+  f.click('target:2810');f.click('join:'+ids[0]);f.tap('2310')
+  assert.match(f.el('action').innerHTML,/已选 1/)
+  f.right();assert.match(f.el('action').innerHTML,/data-action="target:2810"/)
+})
+
+test('T.pointer.pending',()=>{
+  // lobster-trace: hh.pointer.pending
+  const attack=apply(battle(),'attack',{ids,to:'2810'})
+  const f=boot(attack)
+  f.right()
+  assert.equal(g.restore(f.raw()).pending,null)
+  assert.equal(g.restore(f.raw()).cursor,0)
+  const loss=apply(attack,'defend'),t=boot(loss)
+  t.right();t.esc()
+  assert.equal(t.raw(),exportSave(loss))
+  const retreat=apply(loss,'choose',{value:ids[1]}),r=boot(retreat)
+  r.tap('2811');assert.match(r.el('action').innerHTML,/confirmHex/)
+  r.right();r.right()
+  assert.doesNotMatch(r.el('action').innerHTML,/confirmHex/)
+  assert.equal(r.raw(),exportSave(retreat))
 })

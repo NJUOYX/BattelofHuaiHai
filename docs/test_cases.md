@@ -201,3 +201,19 @@
 | T.sound.offline | hh.sound.offline | WS | I | 13 个 Kenney CC0 短音效与单文件一致，启动静默，不请求网络。 | planned |
 | T.sound.cues | hh.sound.cues | WS | I | 选子、移动、落子、战斗、骰点、损失、补员、阶段、回合、终局、撤销和错误按操作播放，单次裁决只取一个主音效。 | planned |
 | T.sound.settings | hh.sound.settings | WS | I | 可试听、调音量和静音，设置独立持久化，存储或音频不可用时仍能对局。 | planned |
+| T.pointer.cursor | hh.pointer.cursor | WT | I | 空地可拖拽，拖动显示抓取，部队、合法移动、部署、进攻与禁止目标有对应指针。右键不触发左键或拖拽。 | planned |
+| T.pointer.lock | hh.pointer.lock | WT | I | 选择部队、路线、战斗目标或待援编组后锁定冲突命令，保留定位、平移和缩放。无效点击保留当前选择。 | planned |
+| T.pointer.cancel | hh.pointer.cancel | WT | I | 游戏右键屏蔽默认菜单，与 Esc 和取消按钮共用逻辑。先关弹窗，再取消目的地、单位或整组进攻，空闲时不撤销。 | planned |
+| T.pointer.pending | hh.pointer.pending | WT | I | 掷骰前可取消交战，掷骰后只取消撤退或转移预选，不跳过强制选择，不更改骰次、存档与损失。 | planned |
+| T.ai.fair | hh.ai.fair | A1 | I | 保持公开局面不变，只换真实种子、后续脚本和撤销快照，验证输出和理由一致且原存档未改。 | planned |
+| T.ai.owner | hh.ai.owner | A1 | I | 交换玩家阵营验证终局、待决、部署、共享增援与行动阶段归属，人不代选。 | planned |
+| T.ai.legal | hh.ai.legal | A1 | I | 验证越区、超叠、先移后攻、蒋一移动、过期提案均被拒且不耗骰，合法序列可重放。 | planned |
+| T.ai.setup | hh.ai.setup | A2 | I | 固定四次命中排除 148 师、15 枚有效标记、补员不足不提交、敌占蚌埠不普通入场与空投重算。 | planned |
+| T.ai.formation | hh.ai.formation | A2 | I | 构造甲编制双枚合攻、乙编制安全占镇与独立单位，验证乙先移、甲保留合攻。 | planned |
+| T.ai.score | hh.ai.score | A2 | I | 验证直取蚌埠、阻断必败、徐州 +2、有效镇 3→4 +1、边缘镇不计与无重复计分。 | planned |
+| T.ai.odds | hh.ai.odds | A2 | U | 验证 2809 攻 2810 单/双枚六面期望攻损、守损与迫退标记且不改真实骰次。 | planned |
+| T.ai.pending | hh.ai.pending | A2 | I | 两方分别担任 defend/loss/retreat/evade/advance/reroll，验证合法响应、不代选与允许跳过/停止。 | planned |
+| T.ai.session | hh.ai.session | A3 | I | 验证离线包暂停、单步、速度、理由展示、接管、旧 jobId 失效及右键不回滚。 | planned |
+| T.ai.resume | hh.ai.resume | A3 | I | 验证部署、共享阶段、攻防、分损和终局前重载人机封装存档一致，保留旧双人档。 | planned |
+| T.ai.progress | hh.ai.progress | A3 | I | 注入无路可走、重复提案、超预算、线程失败和空必选项，验证合法结束或暂停接管。 | planned |
+| T.ai.strength | hh.ai.strength | A4 | I | 冻结基准对手 B0 与留出种子，双向换边运行记录合法率、卡局、胜平负、分差与耗时。 | planned |

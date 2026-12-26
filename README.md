@@ -82,7 +82,7 @@ BattelofHuaiHai/
 ## 快速开始
 
 **双人试玩（全离线单文件）**
-- **M11 六剧本 Beta 试玩版**　双击 [game/huaihai.html](game/huaihai.html)。支持同机双人、完整规则和分剧本存档。增援阶段可操作荣升主力与增援战斗。顶栏「音效」可试听、调节音量或静音，内置 [13 个免费音效](game/audio/README.md)。自动化测试和需求追溯均通过 145/145，实机待核项见 [M10 验收记录](docs/m10_report.md)。
+- **M12 六剧本 Beta 试玩版**　双击 [game/huaihai.html](game/huaihai.html)。支持同机双人、完整规则和分剧本存档。地图指针会提示可用操作。右键或 Esc 逐层取消预选，已执行的动作使用「撤销」。增援阶段可操作荣升主力与增援战斗。顶栏「音效」可试听、调节音量或静音，内置 [13 个免费音效](game/audio/README.md)。自动化测试和需求追溯均通过 149/149，实机待核项见 [M10 验收记录](docs/m10_report.md)。
 - 自由推演（17 枚算子，M2 交付）：双击 [game/tactics.html](game/tactics.html)（[M2 验收记录](docs/m2_report.md)）。
 - 碾庄集快速演练（7 枚算子，M1 交付）：双击 [game/index.html](game/index.html)（[M1 验收记录](docs/m1_report.md)）。
 

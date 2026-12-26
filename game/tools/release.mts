@@ -245,7 +245,7 @@ export function buildRelease() {
   const webpUri = (p: string) => 'data:image/webp;base64,' + readFileSync(new URL('../' + p, import.meta.url)).toString('base64')
 
   const data = buildScenario3Data()
-  const campaignSrc = stripTypeScriptTypes(['../scenarios/scen_3','../scenarios/catalog','actions','field','opening','events','fullrules','campaign']
+  const campaignSrc = stripTypeScriptTypes(['../scenarios/scen_3','../scenarios/catalog','actions','field','opening','events','fullrules','campaign','../ai/owner','../ai/legal','../ai/evaluate','../ai/planner']
     .map(name=>read('core/'+name+'.mts').replace(/^import .*$/gm,'')).join('\n'))
     .replace(/^export (function|const) /gm, '$1 ')
     .replace(/[ \t]+$/gm, '')
@@ -264,10 +264,11 @@ export function buildRelease() {
     'const campaignData=' + JSON.stringify(data) + ';',
     read('core/tactics.mts').replace(/^export function /gm,'function '),
     campaignSrc,
-    'window.campaignApi={createCampaign,exportSave,importSave,safeImportSave,createCampaignStorage,SCENARIO_SPECS};',
+    'window.campaignApi={createCampaign,exportSave,importSave,safeImportSave,createCampaignStorage,SCENARIO_SPECS,STRATEGY_VERSION,resolveOwner,createSessionState,makeToken,checkToken,canSubmit,publicView,stateFingerprint,createCpuEnvelope,parseCpuEnvelope,createCpuStorage,planDecision,planBaselineB0,runAiLoop};',
     'window.campaignData=campaignData;',
     'const soundBank=' + JSON.stringify(sounds) + ';',
     read('ui/sound.js'),
+    read('ui/opponent.js'),
     uiSrc,
   ].join('\n')
 

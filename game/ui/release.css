@@ -69,9 +69,15 @@ body.blue #action .unit.on{background:#e6f0fb}
 .setup>.primary{width:100%;margin:4px 0}
 .setup small{display:block;line-height:1.6;color:#605840}
 #steps li{white-space:nowrap}
-#scenarioSelect{background:#21403e;color:#f5ebd0;border:1px solid #6b887d;border-radius:4px;padding:4px 8px;font:inherit;font-size:13px;max-width:250px}
-@media(max-width:1100px){#scenarioSelect{max-width:190px;font-size:12px}}
-@media(max-width:780px){#scenarioSelect{max-width:170px}}
+#scenarioSelect,#opponentMode{background:#21403e;color:#f5ebd0;border:1px solid #6b887d;border-radius:4px;padding:4px 8px;font:inherit;font-size:13px;max-width:220px}
+#aiPanel{margin:0;padding:10px 16px;background:#eef3f7;border-left:4px solid #235989;border-bottom:1px solid #c5d2dd;font-size:12px}
+#aiPanel .ai-head strong{display:block;color:#1b456b;font-size:13px;margin-bottom:2px}
+#aiPanel .ai-head span{display:block;color:#4a5864;line-height:1.4;margin-bottom:6px}
+#aiPanel .ai-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#aiPanel .ai-controls button{padding:4px 6px;font-size:12px;border:1px solid #9ab0c4;background:#fff;border-radius:4px;cursor:pointer}
+#aiPanel .ai-controls button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:1100px){#scenarioSelect,#opponentMode{max-width:170px;font-size:12px}}
+@media(max-width:780px){#scenarioSelect,#opponentMode{max-width:150px}}
 .audio-panel{width:min(355px,72vw)}
 .audio-panel label{display:flex;justify-content:space-between;margin-top:20px;font-weight:bold}
 .audio-panel input{width:100%;margin:14px 0;accent-color:#21564f}
@@ -83,4 +89,12 @@ body.blue #action .unit.on{background:#e6f0fb}
 .audio-panel small{display:block;margin-top:16px;color:#615b4d}
 @media(max-width:1100px){header{gap:8px;padding-inline:12px}nav{gap:4px}nav button{padding-inline:7px}}
 @media(max-width:910px){header{height:auto;min-height:62px;flex-wrap:wrap;padding-block:6px}nav{flex-wrap:wrap}}
+#intent:not([hidden]){position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;background:#203b3b;color:#fffaf0;border-bottom:2px solid #c7a565;font-size:13px}
+#intent small{display:block;color:#e6d3a1;font-size:12px}
+#intent button{border-color:#aebfaf;color:inherit;padding:5px 10px;white-space:nowrap}
+#intent button:hover{background:#ffffff20}
+#intent:not([hidden])~#action .battle-strip{top:60px}
+#action button:disabled,header :disabled{cursor:not-allowed}
+#board *{cursor:inherit!important}
+@media(max-width:780px){#intent:not([hidden]){position:static}}
 

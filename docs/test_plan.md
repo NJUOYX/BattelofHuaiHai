@@ -1,6 +1,6 @@
 # 测试计划 · HH 0.1
 
-索引保留设计基线。WA（11 项，[M0](m0_report.md)）、WB（9 项，[M1](m1_report.md)）、WC–WF（34 项，[M2](m2_report.md)）、WG–WK（34 项，[M3](m3_report.md) / [WG](m3_wg_report.md)）、WL（7 项，[M4](m4_handoff.md)）、WM（7 项，[M5](m5_report.md)）、WN（8 项，[M6](m6_report.md)）、WO（9 项，[M7](m7_report.md)）、WP（9 项，[M8](m8_report.md)）、WQ（8 项，[M9](m9_report.md)）、WR（6 项，[M10](m10_report.md)）和 WS（3 项，[M11](m11_report.md)）共 **145/145 项**已全部通过自动化测试与追溯核验。原图复核见 [M5 验收记录](m5_report.md)，最新走查见 [M10 验收记录](m10_report.md)。[用例索引](test_cases.md) 的每一行与 [XML](design.xml) 中 test 属性一一对应。
+索引保留设计基线。WA（11 项，[M0](m0_report.md)）、WB（9 项，[M1](m1_report.md)）、WC–WF（34 项，[M2](m2_report.md)）、WG–WK（34 项，[M3](m3_report.md) / [WG](m3_wg_report.md)）、WL（7 项，[M4](m4_handoff.md)）、WM（7 项，[M5](m5_report.md)）、WN（8 项，[M6](m6_report.md)）、WO（9 项，[M7](m7_report.md)）、WP（9 项，[M8](m8_report.md)）、WQ（8 项，[M9](m9_report.md)）、WR（6 项，[M10](m10_report.md)）、WS（3 项，[M11](m11_report.md)）和 WT（4 项，[M12](m12_report.md)）共 **149/149 项**已全部通过自动化测试与追溯核验。原图复核见 [M5 验收记录](m5_report.md)，最新交互走查见 [M12 验收记录](m12_report.md)。[用例索引](test_cases.md) 的每一行与 [XML](design.xml) 中 test 属性一一对应。
 
 ## 执行条件
 
@@ -62,3 +62,7 @@ if ($LASTEXITCODE -ne 0) { throw '设计导出失败' }
 ## M11 离线音效
 
 核对包内许可，逐个解码 MP3。验证内嵌内容、事件优先级、首次交互、取消不播放、独立偏好、静音与播放失败后的游戏状态。实际设备试听记录与模拟调用分开。
+
+## M12 操作焦点
+
+在离线脚本模拟指针、右键菜单与 Esc。验证移动、部署、进攻、待援和待决撤退。比较取消前后存档，检查菜单、拖拽、冲突按钮及键盘焦点。

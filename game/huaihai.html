@@ -199,9 +199,15 @@ body.blue #action .unit.on{background:#e6f0fb}
 .setup>.primary{width:100%;margin:4px 0}
 .setup small{display:block;line-height:1.6;color:#605840}
 #steps li{white-space:nowrap}
-#scenarioSelect{background:#21403e;color:#f5ebd0;border:1px solid #6b887d;border-radius:4px;padding:4px 8px;font:inherit;font-size:13px;max-width:250px}
-@media(max-width:1100px){#scenarioSelect{max-width:190px;font-size:12px}}
-@media(max-width:780px){#scenarioSelect{max-width:170px}}
+#scenarioSelect,#opponentMode{background:#21403e;color:#f5ebd0;border:1px solid #6b887d;border-radius:4px;padding:4px 8px;font:inherit;font-size:13px;max-width:220px}
+#aiPanel{margin:0;padding:10px 16px;background:#eef3f7;border-left:4px solid #235989;border-bottom:1px solid #c5d2dd;font-size:12px}
+#aiPanel .ai-head strong{display:block;color:#1b456b;font-size:13px;margin-bottom:2px}
+#aiPanel .ai-head span{display:block;color:#4a5864;line-height:1.4;margin-bottom:6px}
+#aiPanel .ai-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#aiPanel .ai-controls button{padding:4px 6px;font-size:12px;border:1px solid #9ab0c4;background:#fff;border-radius:4px;cursor:pointer}
+#aiPanel .ai-controls button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:1100px){#scenarioSelect,#opponentMode{max-width:170px;font-size:12px}}
+@media(max-width:780px){#scenarioSelect,#opponentMode{max-width:150px}}
 .audio-panel{width:min(355px,72vw)}
 .audio-panel label{display:flex;justify-content:space-between;margin-top:20px;font-weight:bold}
 .audio-panel input{width:100%;margin:14px 0;accent-color:#21564f}
@@ -213,6 +219,14 @@ body.blue #action .unit.on{background:#e6f0fb}
 .audio-panel small{display:block;margin-top:16px;color:#615b4d}
 @media(max-width:1100px){header{gap:8px;padding-inline:12px}nav{gap:4px}nav button{padding-inline:7px}}
 @media(max-width:910px){header{height:auto;min-height:62px;flex-wrap:wrap;padding-block:6px}nav{flex-wrap:wrap}}
+#intent:not([hidden]){position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;background:#203b3b;color:#fffaf0;border-bottom:2px solid #c7a565;font-size:13px}
+#intent small{display:block;color:#e6d3a1;font-size:12px}
+#intent button{border-color:#aebfaf;color:inherit;padding:5px 10px;white-space:nowrap}
+#intent button:hover{background:#ffffff20}
+#intent:not([hidden])~#action .battle-strip{top:60px}
+#action button:disabled,header :disabled{cursor:not-allowed}
+#board *{cursor:inherit!important}
+@media(max-width:780px){#intent:not([hidden]){position:static}}
 
 </style>
 <header>
@@ -224,7 +238,11 @@ body.blue #action .unit.on{background:#e6f0fb}
   <option value="scen_4">剧本 4 · 鏖战津浦线（长 · 10 回合）</option>
   <option value="scen_5">剧本 5 · 大决战（长 · 18 回合）</option>
   <option value="scen_6">剧本 6 · 大决战（巨 · 33 回合）</option>
- </select><span class="version">M10</span>
+ </select><select id="opponentMode" aria-label="对手模式">
+  <option value="human" selected>同机双人</option>
+  <option value="cpu_kmt">执红打电脑（蒋军）</option>
+  <option value="cpu_pla">执蓝打电脑（解放军）</option>
+ </select><span class="version">M12</span>
  <nav><button id="sound" aria-label="音效设置">音效</button><button id="report">战报</button><button id="help">规则说明</button><button id="undo">撤销</button><button id="load">导入存档</button><button id="save">导出存档</button><button id="reset">新局</button></nav>
  <input type="file" accept=".json" hidden id="file">
 </header>
@@ -246,6 +264,11 @@ body.blue #action .unit.on{background:#e6f0fb}
   </section>
   <aside id="panel">
     <section id="guide" aria-live="polite"></section>
+    <section id="aiPanel" hidden>
+      <div class="ai-head"><strong id="aiStatus"></strong><span id="aiReason"></span></div>
+      <div class="ai-controls"><button id="aiToggle">继续</button><button id="aiStep">单步</button><button id="aiSpeed">正常</button><button id="aiTakeover">接管</button></div>
+    </section>
+    <div id="intent" hidden><div><strong id="intentText"></strong><small>右键或 Esc 取消</small></div><button id="cancelAction">取消指令</button></div>
     <div id="supply"></div>
     <section id="action"></section>
     <div id="notice" role="alert"></div>
@@ -3869,7 +3892,912 @@ function createCampaignStorage(db     , game     , scenarioId = game?.scenarioId
     },
   }
 }
-window.campaignApi={createCampaign,exportSave,importSave,safeImportSave,createCampaignStorage,SCENARIO_SPECS};
+
+// AI session ownership, public whitelist view, tokens, fingerprints, and isolated CPU storage (A1, A3).
+
+const AI_STRATEGY_VERSION = 'hh-ai-1.0.0'
+const CPU_SAVE_SLOT = 'huaihai.cpu.scen3.v1'
+
+function createSessionState(mode                 , humanSeat        , gameId        ) {
+  // lobster-trace: hh.ai.owner
+  // lobster-trace: hh.ai.resume
+  return {
+    mode,
+    humanSeat,
+    gameId,
+    sessionRev: 0,
+    paused: false,
+    speed: 'normal',
+    autoFollow: true,
+    difficulty: 'standard',
+    strategyVersion: AI_STRATEGY_VERSION,
+    sharedDone: { KMT: false, PLA: false },
+    lastReason: null       ,
+  }
+}
+
+function resolveOwner(game     , state     , session     ) {
+  // lobster-trace: hh.ai.owner
+  if (!state || state.outcome) return 'finished'
+  if (state.pending) return state.pending.side
+  if (state.opening) return state.opening.stage === 'PLA' ? 'PLA' : 'KMT'
+  const actSide = game.side(state)
+  if (actSide) return actSide
+  if (state.phase === 1) return 'KMT'
+  if (state.phase === 2) {
+    if (!session?.sharedDone?.KMT) return 'KMT'
+    if (!session?.sharedDone?.PLA) return 'PLA'
+    return 'system'
+  }
+  return 'system'
+}
+
+function makeToken(session     , state     , jobId        ) {
+  // lobster-trace: hh.ai.legal
+  return {
+    gameId: String(session.gameId),
+    rev: Number(state.rev),
+    sessionRev: Number(session.sessionRev ?? 0),
+    jobId: Number(jobId),
+  }
+}
+
+function checkToken(proposed     , current     ) {
+  // lobster-trace: hh.ai.legal
+  // lobster-trace: hh.ai.session
+  if (!proposed || !current) return false
+  return proposed.gameId === current.gameId &&
+    proposed.rev === current.rev &&
+    proposed.sessionRev === current.sessionRev &&
+    proposed.jobId === current.jobId
+}
+
+function canSubmit(game     , state     , session     , actor        , command     ) {
+  // lobster-trace: hh.ai.legal
+  // lobster-trace: hh.ai.owner
+  if (!command || typeof command !== 'object' || command.version !== state.rev) return false
+  const owner = resolveOwner(game, state, session)
+  if (owner === 'finished' || owner !== actor) return false
+  if (actor !== 'system' && ['undo', 'cancel', 'reset', 'toggleOption', 'order'].includes(command.type)) return false
+  if (command.type === 'next' && state.phase === 2 && actor !== 'system') return false
+  if (state.phase === 4 && command.type === 'move') return false
+  return true
+}
+
+function publicView(state     ) {
+  // lobster-trace: hh.ai.fair
+  const units                      = {}
+  for (const [id, u] of Object.entries(state.units ?? {})                        ) {
+    units[id] = {
+      id: u.id, name: u.name, side: u.side, formation: u.formation, independent: !!u.independent,
+      parentCode: u.parentCode, type: u.type, small: !!u.small, mode: u.mode,
+      hex: u.hex, steps: u.steps, maxSteps: u.maxSteps,
+      attack: u.attack, defense: u.defense, support: u.support, range: u.range,
+      quality: u.quality, move: u.move, mp: u.mp, status: u.status,
+      done: !!u.done, walked: u.walked ?? 0, spent: !!u.spent, isolated: !!u.isolated,
+      fatigue: u.fatigue ?? 0, perpetual: !!u.perpetual, returnTurn: u.returnTurn,
+    }
+  }
+  return {
+    schema: state.schema,
+    scenarioId: state.scenarioId,
+    turn: state.turn,
+    maxTurns: state.maxTurns,
+    date: structuredClone(state.date),
+    phase: state.phase,
+    rev: state.rev,
+    air: state.air,
+    replacements: state.replacements,
+    rail: state.rail,
+    vp: structuredClone(state.vp),
+    liquidation: state.liquidation,
+    supplyMax: structuredClone(state.supplyMax),
+    supply: structuredClone(state.supply),
+    options: structuredClone(state.options),
+    events: structuredClone(state.events),
+    queue: structuredClone(state.queue),
+    combat: !!state.combat,
+    moving: state.moving,
+    formations: [...(state.formations ?? [])],
+    control: structuredClone(state.control),
+    forts: structuredClone(state.forts),
+    pending: structuredClone(state.pending),
+    battle: state.battle ? { to: state.battle.to, side: state.battle.side, attackers: [...(state.battle.attackers ?? [])], defenders: [...(state.battle.defenders ?? [])] } : null,
+    opening: structuredClone(state.opening ?? null),
+    outcome: structuredClone(state.outcome ?? null),
+    ledger: structuredClone(state.ledger ?? []),
+    formationLosses: structuredClone(state.formationLosses ?? {}),
+    surroundedSince: structuredClone(state.surroundedSince ?? {}),
+    siegeTriggers: structuredClone(state.siegeTriggers ?? []),
+    broken: [...(state.broken ?? [])],
+    transportUsed: !!state.transportUsed,
+    tempSupplied: [...(state.tempSupplied ?? [])],
+    units,
+  }
+}
+
+function stateFingerprint(state     ) {
+  // lobster-trace: hh.ai.progress
+  const us = Object.keys(state.units ?? {}).sort().map(id => {
+    const u = state.units[id]
+    return [id, u.hex, u.steps, u.status, u.mp, u.done ? 1 : 0, u.spent ? 1 : 0, u.isolated ? 1 : 0, u.mode ?? ''].join(':')
+  }).join('|')
+  return JSON.stringify([
+    state.turn, state.phase, state.combat ? 1 : 0, state.air, state.replacements, state.rail,
+    state.liquidation, state.vp?.PLA ?? 0, state.vp?.KMT ?? 0,
+    state.formations ?? [], state.pending ?? null, state.opening ?? null,
+    Object.keys(state.control ?? {}).sort().map(h => h + ':' + state.control[h]),
+    Object.keys(state.forts ?? {}).sort().map(h => h + ':' + state.forts[h]),
+    state.queue?.bengbu ?? [], state.queue?.reinforcement296 ?? [],
+    us,
+  ])
+}
+
+function createCpuEnvelope(state     , session     ) {
+  // lobster-trace: hh.ai.resume
+  return JSON.stringify({
+    format: CPU_SAVE_SLOT,
+    strategyVersion: AI_STRATEGY_VERSION,
+    rulesVersion: state?.rules ?? 'HH-0.1-SCEN3',
+    scenarioId: state?.scenarioId ?? 'scen_3',
+    gameId: String(session.gameId),
+    mode: session.mode,
+    humanSeat: session.humanSeat,
+    sessionRev: Number(session.sessionRev ?? 0),
+    paused: !!session.paused,
+    speed: session.speed ?? 'normal',
+    autoFollow: session.autoFollow !== false,
+    difficulty: session.difficulty ?? 'standard',
+    sharedDone: structuredClone(session.sharedDone ?? { KMT: false, PLA: false }),
+    lastReason: structuredClone(session.lastReason ?? null),
+    state,
+  })
+}
+
+function parseCpuEnvelope(raw        , game     ) {
+  // lobster-trace: hh.ai.resume
+  let env
+  try { env = JSON.parse(raw) } catch { throw Error('人机存档 JSON 损坏') }
+  if (!env || env.format !== CPU_SAVE_SLOT || env.scenarioId !== game.scenarioId) {
+    throw Error('人机存档格式或剧本不兼容')
+  }
+  if (!['PLA', 'KMT'].includes(env.humanSeat) || env.mode !== 'cpu') {
+    throw Error('人机存档控制者字段无效')
+  }
+  const state = game.restore(JSON.stringify(env.state))
+  return {
+    strategyVersion: String(env.strategyVersion ?? ''),
+    state,
+    session: {
+      mode: 'cpu'         ,
+      humanSeat: env.humanSeat,
+      gameId: String(env.gameId ?? 'cpu'),
+      sessionRev: Number.isSafeInteger(env.sessionRev) && env.sessionRev >= 0 ? env.sessionRev : 0,
+      paused: true,
+      speed: env.speed === 'fast' ? 'fast' : 'normal',
+      autoFollow: env.autoFollow !== false,
+      difficulty: ['easy', 'standard', 'hard'].includes(env.difficulty) ? env.difficulty : 'standard',
+      strategyVersion: String(env.strategyVersion ?? ''),
+      sharedDone: { KMT: !!env.sharedDone?.KMT, PLA: !!env.sharedDone?.PLA },
+      lastReason: env.lastReason ?? null,
+    },
+  }
+}
+
+function createCpuStorage(db     , game     , slot = CPU_SAVE_SLOT) {
+  // lobster-trace: hh.ai.resume
+  return {
+    slot,
+    save(state     , session     ) {
+      try {
+        const raw = createCpuEnvelope(state, session)
+        db.setItem(slot, raw)
+        return true
+      } catch {
+        return false
+      }
+    },
+    load() {
+      const raw = db.getItem(slot)
+      return raw === null ? null : parseCpuEnvelope(raw, game)
+    },
+  }
+}
+
+// Read-only legal command enumeration reusing engine rules without DOM scraping (A1, A2).
+
+function legalMoves(game     , state     , faction        , maxDestPerUnit = 12) {
+  // lobster-trace: hh.ai.legal
+  if (game.side(state) !== faction || state.combat || state.phase === 4 || state.pending || state.outcome) return []
+  const out        = []
+  for (const u of game.list(state)) {
+    if (!u.hex || u.side !== faction || u.done || u.walked > 0) continue
+    try { game.eligible(state, u, 'move') } catch { continue }
+    if (state.moving && state.moving !== u.id) continue
+    const useSlow = !!(state.options?.fullRules && (u.isolated || ((u.fatigue ?? 0) >= (u.quality ?? 0) && !u.perpetual)))
+    const routes = game.routes(state, u.id, false, useSlow)
+    const entries = Object.values(routes)
+    if (!entries.length) continue
+    entries.sort((a, b) => a.dice - b.dice || a.cost - b.cost || String(a.h).localeCompare(String(b.h)))
+    for (const r of entries.slice(0, maxDestPerUnit)) {
+      out.push({ type: 'move', id: u.id, path: r.path, dest: r.h, cost: r.cost, dice: r.dice, slow: useSlow, version: state.rev })
+    }
+  }
+  return out
+}
+
+function legalAttacks(game     , state     , faction        , maxPerHex = 8) {
+  // lobster-trace: hh.ai.legal
+  // lobster-trace: hh.ai.formation
+  if (game.side(state) !== faction || state.phase === 6 || state.pending || state.outcome) return []
+  const map = game.selectHex(state, '2310') ? null : null
+  void map
+  const allOn = game.list(state).filter((u     ) => u.hex)
+  const foeHexes = [...new Set(allOn.filter((u     ) => u.side !== faction).map((u     ) => u.hex))]
+  const canFight = (u     ) => {
+    try {
+      const checkState = state.combat ? state : { ...state, combat: true }
+      game.eligible(checkState, u, 'attack')
+      return true
+    } catch {
+      return false
+    }
+  }
+  const out        = []
+  for (const to of foeHexes) {
+    const info = game.selectHex(state, to)
+    const neighbors = new Set(Object.values(info.hex.n)            )
+    const attackers = allOn.filter((u     ) => u.side === faction && neighbors.has(u.hex) && canFight(u))
+    if (!attackers.length) continue
+    const combos          = []
+    // Full group
+    combos.push(attackers)
+    // Single-formation subsets (keeps coordination clean and reserves other formations)
+    const byForm = new Map               ()
+    for (const u of attackers) {
+      const fk = u.independent ? u.id : u.formation
+      if (!byForm.has(fk)) byForm.set(fk, [])
+      byForm.get(fk) .push(u)
+    }
+    for (const group of byForm.values()) if (group.length < attackers.length) combos.push(group)
+    // Individual strong attackers (useful for 1-vs-1 comparisons like 2809->2810)
+    for (const u of attackers) {
+      if (combos.length >= maxPerHex * 2) break
+      if (game.stat(u, 'attack') >= 2) combos.push([u])
+    }
+    const seen = new Set        ()
+    let kept = 0
+    for (const group of combos) {
+      if (kept >= maxPerHex) break
+      const ids = group.map(u => u.id).sort()
+      const key = ids.join(',')
+      if (seen.has(key)) continue
+      seen.add(key)
+      try {
+        const probeState = state.combat ? state : { ...state, combat: true }
+        const r = game.odds(probeState, ids, to, {}, {})
+        const supports = game.supporters(probeState, ids, to).map((u     ) => u.id)
+        const armor = r.eligibleArmor ?? []
+        const canAir = faction === 'KMT' && state.air >= 2
+        out.push({
+          type: 'attack',
+          ids,
+          to,
+          armor: armor.slice(0, 1),
+          support: supports.slice(0, 2),
+          air: false,
+          canAir,
+          formations: [...new Set(group.map(u => u.independent ? u.id : u.formation))],
+          version: state.rev,
+        })
+        kept++
+      } catch {
+        continue
+      }
+    }
+  }
+  return out
+}
+
+function legalField(game     , state     , faction        ) {
+  // lobster-trace: hh.ai.legal
+  if (game.side(state) !== faction || state.pending || state.outcome) return []
+  const out        = []
+  for (const u of game.list(state)) {
+    if (!u.hex || u.side !== faction || u.done || u.walked > 0) continue
+    if (u.status > 0 && !u.isolated && !state.broken.includes(u.formation)) {
+      const foe = faction === 'PLA' ? 'KMT' : 'PLA'
+      if (!game.zoc(state, foe).has(u.hex)) {
+        out.push({ type: 'rest', id: u.id, version: state.rev })
+      }
+    }
+    for (const opt of game.field.options(state, u)) {
+      if (opt.type === 'politics' || opt.type === 'sweep' || opt.type === 'build') {
+        out.push({ type: opt.type, id: u.id, to: opt.to, version: state.rev })
+      }
+    }
+  }
+  return out
+}
+
+function legalLogistics(game     , state     ) {
+  // lobster-trace: hh.ai.setup
+  if (state.phase !== 1 || state.pending || state.outcome) return []
+  const out        = []
+  const on = game.list(state).filter((u     ) => u.hex && u.side === 'KMT')
+  if (state.air >= 1) {
+    for (const f of Object.keys(state.supplyMax ?? {})) {
+      const hq = on.find((u     ) => u.type === 'hq' && u.formation === f)
+      if (!hq) continue
+      const cur = state.supply[f] ?? 0
+      const maxVal = state.supplyMax[f] ?? 0
+      if (cur >= maxVal) continue
+      const cost = game.zoc(state, 'PLA').has(hq.hex) ? 2 : 1
+      if (state.air < cost) continue
+      out.push({ type: 'airdrop', formation: f, cost, currentSupply: cur, version: state.rev })
+    }
+  }
+  return out
+}
+
+function legalReinforce(game     , state     , faction        ) {
+  // lobster-trace: hh.ai.setup
+  if (state.phase !== 2 || state.pending || state.outcome) return []
+  const out        = []
+  if (faction === 'KMT') {
+    const occ = game.at(state, '2424')
+    const blocked = occ.some((u     ) => u.side === 'PLA')
+    if (!blocked) {
+      for (const qid of state.queue?.bengbu ?? []) {
+        const u = state.units[qid]
+        if (!u || u.hex) continue
+        const stackNormal = occ.reduce((n        , x     ) => n + (x.small ? 0 : x.steps), 0) + (u.small ? 0 : u.steps)
+        const stackSmall = occ.filter((x     ) => x.small).length + (u.small ? 1 : 0)
+        const mult = state.forts?.['2424'] ? 3 : 1
+        if (stackNormal <= 6 * mult && stackSmall <= 3 * mult) {
+          out.push({ type: 'reinforce', id: qid, version: state.rev })
+        }
+      }
+    }
+    return out
+  }
+  // PLA reinforcements & repairs
+  if ((state.replacements ?? 0) >= 2) {
+    for (const u of game.list(state)) {
+      if (u.hex && u.side === 'PLA' && u.type === 'infantry' && u.steps < u.maxSteps) {
+        out.push({ type: 'repair', id: u.id, version: state.rev })
+      }
+    }
+  }
+  for (const u of game.list(state)) {
+    if (u.type === 'militia' && !u.hex && (u.returnTurn ? u.returnTurn <= state.turn : u.steps === 0 && (state.replacements ?? 0) >= 1)) {
+      const src = ['0002', '0601', '2201', '3401', '0012'].find(h => game.field.canReturn(state, u, h))
+      if (src) out.push({ type: 'rebuild', id: u.id, to: src, version: state.rev })
+    }
+  }
+  return out
+}
+
+function legalOpening(game     , state     , faction        ) {
+  // lobster-trace: hh.ai.setup
+  if (!state.opening) return []
+  const o = state.opening
+  if (o.stage === 'damage' && faction === 'KMT') {
+    const code = o.due[0]
+    return game.list(state)
+      .filter((u     ) => game.setup.eligible(u, code))
+      .map((u     ) => ({ type: 'assign', id: u.id, version: state.rev }))
+  }
+  if (o.stage === faction) {
+    if (faction === 'PLA' && Object.keys(state.control ?? {}).length !== 15) return []
+    return [{ type: 'seal', version: state.rev }]
+  }
+  return []
+}
+
+function legalPending(state     , faction        ) {
+  // lobster-trace: hh.ai.pending
+  const p = state.pending
+  if (!p || p.side !== faction) return []
+  if (p.kind === 'defend') return [{ type: 'defend', version: state.rev }]
+  if (!Array.isArray(p.options) || !p.options.length) return []
+  return p.options.map((v        ) => ({ type: 'choose', value: v, version: state.rev }))
+}
+
+// Position evaluation, exact 6-face CRT expectation, and stable candidate ordering (A2, A4).
+
+const AI_EVAL_WEIGHTS = {
+  P: 0.50,
+  S: 0.20,
+  F: 0.15,
+  C: 0.10,
+  R: 0.05,
+}
+
+function computeLiquidationRisk(liquidation        ) {
+  // lobster-trace: hh.ai.score
+  if (liquidation >= 20) return 1
+  if (liquidation <= 0) return 0
+  return 1 - Math.pow(35 / 36, liquidation)
+}
+
+function evaluatePosition(game     , state     , faction        ) {
+  // lobster-trace: hh.ai.score
+  // lobster-trace: hh.ai.fair
+  const sign = faction === 'PLA' ? 1 : -1
+  if (state.outcome) {
+    if (state.outcome.winner === 'DRAW') return 0
+    return state.outcome.winner === faction ? 1 : -1
+  }
+  const bd = game.breakdown(state)
+  const hasFinalTowns = (state.ledger ?? []).some((e     ) => e.id === 'final_towns')
+  const pendingTowns = hasFinalTowns ? 0 : (bd.townBonus ?? 0)
+  const diff = sign * ((state.vp?.PLA ?? 0) - (state.vp?.KMT ?? 0) + pendingTowns)
+  const P = Math.tanh(diff / 4)
+
+  const units = game.list(state)
+  const plaOn = units.filter(u => u.hex && u.side === 'PLA')
+  const kmtOn = units.filter(u => u.hex && u.side === 'KMT')
+  const plaAllSteps = plaOn.reduce((n, u) => n + u.steps, 0)
+  const kmtAllSteps = kmtOn.reduce((n, u) => n + u.steps, 0)
+  const plaSupRatio = plaAllSteps ? plaOn.filter(u => !u.isolated).reduce((n, u) => n + u.steps, 0) / plaAllSteps : 0
+  const kmtSupRatio = kmtAllSteps ? kmtOn.filter(u => !u.isolated).reduce((n, u) => n + u.steps, 0) / kmtAllSteps : 0
+  const S = Math.max(-1, Math.min(1, sign * (plaSupRatio - kmtSupRatio)))
+
+  const plaInitPow = units.filter(u => u.side === 'PLA').reduce((n, u) => n + (u.attack ?? 0) + (u.defense ?? 0), 0)
+  const kmtInitPow = units.filter(u => u.side === 'KMT').reduce((n, u) => n + (u.attack ?? 0) + (u.defense ?? 0), 0)
+  const plaCurPow = plaOn.reduce((n, u) => n + game.stat(u, 'attack') + game.stat(u, 'defense'), 0)
+  const kmtCurPow = kmtOn.reduce((n, u) => n + game.stat(u, 'attack') + game.stat(u, 'defense'), 0)
+  const F = Math.max(-1, Math.min(1, sign * ((plaInitPow ? plaCurPow / plaInitPow : 0) - (kmtInitPow ? kmtCurPow / kmtInitPow : 0))))
+
+  const kmtSurr = Object.keys(state.surroundedSince ?? {}).length
+  const C = Math.max(-1, Math.min(1, sign * Math.min(1, kmtSurr / 3)))
+  const plaSup = plaOn.filter(u => u.support > 0 && !u.spent && !u.isolated).length
+  const kmtSup = kmtOn.filter(u => u.support > 0 && !u.spent && !u.isolated).length
+  const supDen = plaSup + kmtSup
+  const R = supDen ? Math.max(-1, Math.min(1, sign * ((plaSup - kmtSup) / supDen))) : 0
+
+  let V = AI_EVAL_WEIGHTS.P * P + AI_EVAL_WEIGHTS.S * S + AI_EVAL_WEIGHTS.F * F + AI_EVAL_WEIGHTS.C * C + AI_EVAL_WEIGHTS.R * R
+  if (state.turn >= (state.maxTurns ?? game.spec?.turns ?? 4)) V = 0.8 * P + 0.2 * V
+  const q = state.options?.airdroppedOrder ? 0 : computeLiquidationRisk(state.liquidation ?? 0)
+  return (1 - q) * V + q * sign
+}
+
+function evaluateAttackDist(game     , state     , ids          , to        , off      = {}, def      = {}) {
+  // lobster-trace: hh.ai.odds
+  // lobster-trace: hh.ai.fair
+  const probe = state.combat ? state : { ...state, combat: true }
+  const atkSide = state.units[ids[0]].side
+  const r = game.odds(probe, ids, to, off, def)
+  let atkLoss = 0, defLoss = 0, atkFat = 0, defFat = 0, retreatMarks = 0
+  const faces           = []
+  for (let n = 1; n <= 6; n++) {
+    const die = Math.max(1, Math.min(7, n + r.modifier))
+    const c = game.cell(atkSide, r.column, die)
+    faces.push(c.raw)
+    atkLoss += c.attacker.loss
+    defLoss += c.defender.loss
+    if (c.attacker.fatigue || c.attacker.disorganize) atkFat += 1
+    if (c.defender.fatigue || c.defender.disorganize) defFat += 1
+    if (c.defender.retreat) retreatMarks += 1
+  }
+  const avgAtkLoss = atkLoss / 6
+  const avgDefLoss = defLoss / 6
+  const ev = avgDefLoss * 1.15 + (retreatMarks / 6) * 0.45 + (defFat / 6) * 0.2 - avgAtkLoss - (atkFat / 6) * 0.2
+  return {
+    odds: r,
+    avgAtkLoss,
+    avgDefLoss,
+    retreatMarks: retreatMarks / 6,
+    ev,
+    faces,
+  }
+}
+
+function pickDefendOptions(game     , state     , pending     ) {
+  // lobster-trace: hh.ai.pending
+  // lobster-trace: hh.ai.odds
+  const guards = game.at(state, pending.to)
+  const faction = pending.side
+  const info = game.selectHex(state, pending.to)
+  const def      = {}
+  if (info.hex.town && guards.length) {
+    const best = [...guards].sort((a, b) => game.stat(b, 'defense') - game.stat(a, 'defense') || a.id.localeCompare(b.id))[0]
+    def.town = best.id
+  }
+  const sups = game.supporters(state, guards.map((u     ) => u.id), pending.to)
+  if (sups.length && (info.hex.town || info.fort > 0 || guards.some((u     ) => u.type === 'hq'))) {
+    def.support = [sups[0].id]
+  }
+  if (faction === 'KMT' && state.air >= 2 && (info.hex.town || info.fort > 0 || guards.some((u     ) => u.type === 'hq'))) {
+    try {
+      const noAir = evaluateAttackDist(game, state, pending.ids, pending.to, pending.off ?? {}, def)
+      const withAir = evaluateAttackDist(game, state, pending.ids, pending.to, pending.off ?? {}, { ...def, air: true })
+      if (withAir.ev < noAir.ev - 0.15) def.air = true
+    } catch {}
+  }
+  return def
+}
+
+function compareStable(a     , b     ) {
+  // lobster-trace: hh.ai.fair
+  if (b.score !== a.score) return b.score - a.score
+  return JSON.stringify(a.cmd).localeCompare(JSON.stringify(b.cmd))
+}
+
+// Tactical AI planner (A2), safe loop/progress guards (A3), and paired B0 benchmark (A4).
+
+
+
+
+const STRATEGY_VERSION = AI_STRATEGY_VERSION
+
+function makeReason(goal        , unitIds          , hexes          , evidence          ) {
+  // lobster-trace: hh.ai.session
+  return { goal, unitIds, hexes, evidence }
+}
+
+function wrapCommand(token     , actor        , command     , reason     ) {
+  // lobster-trace: hh.ai.legal
+  return { token, actor, decision: { kind: 'command', command }, reason }
+}
+
+function wrapPassShared(token     , actor        , reason     ) {
+  // lobster-trace: hh.ai.owner
+  return { token, actor, decision: { kind: 'passShared' }, reason }
+}
+
+function scoreDestinationHex(game     , view     , u     , dest        ) {
+  // lobster-trace: hh.ai.score
+  // lobster-trace: hh.ai.formation
+  const info = game.selectHex(view, dest)
+  const foe = u.side === 'PLA' ? 'KMT' : 'PLA'
+  let score = 0
+  // Immediate victory checks
+  if (u.side === 'PLA' && dest === '2424') return 1000
+  if (u.side === 'PLA' && view.events?.mainForcePhobia && game.dist(dest, '2310') === 1) return 1000
+  // KMT must urgently protect/block Bengbu (2424) when PLA is close
+  if (u.side === 'KMT') {
+    const plaNearBengbu = game.list(view).some((v     ) => v.hex && v.side === 'PLA' && game.dist(v.hex, '2424') <= 2)
+    if (plaNearBengbu) {
+      if (dest === '2424') return 900
+      if (game.dist(dest, '2424') < game.dist(u.hex, '2424')) score += 60
+    }
+  }
+  // Uncontrolled town capture value
+  if (info.hex.town && info.control !== u.side) {
+    if (dest === '2310') score += 140
+    else if (dest === '2016') score += 100
+    else score += 75
+  }
+  // Move toward primary strategic objective
+  const enemies = game.list(view).filter((v     ) => v.hex && v.side === foe)
+  if (u.side === 'PLA') {
+    const targets = ['2910', '2310', '2424']
+    const bestOld = Math.min(...targets.map(t => game.dist(u.hex, t)))
+    const bestNew = Math.min(...targets.map(t => game.dist(dest, t)))
+    score += (bestOld - bestNew) * 14
+    if (enemies.length) {
+      const eOld = Math.min(...enemies.map((e     ) => game.dist(u.hex, e.hex)))
+      const eNew = Math.min(...enemies.map((e     ) => game.dist(dest, e.hex)))
+      score += (eOld - eNew) * 8
+    }
+  } else {
+    const relieve = Object.keys(view.surroundedSince ?? {}).length ? '2910' : '2310'
+    score += (game.dist(u.hex, relieve) - game.dist(dest, relieve)) * 10
+    if (u.type === 'hq' && u.formation === '十六兵团' && view.sunYuanliang) {
+      score += (game.dist(u.hex, view.sunYuanliang) - game.dist(dest, view.sunYuanliang)) * 30
+    }
+  }
+  // Avoid leaving forts, Bengbu, or exposing HQ/artillery into enemy ZOC
+  if (view.forts?.[u.hex] && game.at(view, u.hex).length <= 1) score -= 220
+  if (u.hex === '2424' && u.side === 'KMT' && game.at(view, '2424').length <= 1) score -= 300
+  if ((u.type === 'hq' || u.type.startsWith('artillery')) && game.zoc(view, foe).has(dest)) score -= 80
+  if (view.options?.assembly && u.side === 'KMT' && ['第六兵团', '第八兵团'].includes(u.formation) && (view.queue?.bengbu?.length ?? 0) > 0 && game.dist('2424', dest) > 2) {
+    score -= 250
+  }
+  return score
+}
+
+function choosePendingProposal(game     , view     , token     , actor        ) {
+  // lobster-trace: hh.ai.pending
+  const p = view.pending
+  if (!p) return null
+  if (p.kind === 'defend') {
+    const def = pickDefendOptions(game, view, p)
+    return wrapCommand(token, actor, { type: 'defend', ...def, version: token.rev },
+      makeReason('守方确认支援并应战', [], [p.to], ['已按六面表评估守方支援']))
+  }
+  const cands = legalPending(view, actor)
+  if (!cands.length) return null // corrupt empty pending -> pause for human takeover
+  if (p.kind === 'loss') {
+    const sorted = [...cands].sort((a, b) => {
+      const ua = view.units[a.value], ub = view.units[b.value]
+      const cost = (u     ) => (u.type === 'hq' ? 1000 : 0) + (u.attack ?? 0) + (u.defense ?? 0) - (u.status ?? 0) * 1.5
+      return cost(ua) - cost(ub) || a.value.localeCompare(b.value)
+    })
+    return wrapCommand(token, actor, sorted[0],
+      makeReason('分配损失，优先保留指挥部与主力', [sorted[0].value], [], ['按战力与指挥重要性排序']))
+  }
+  if (p.kind === 'retreat' || p.kind === 'evade') {
+    const unit = view.units[p.id ?? p.ids?.[0]]
+    const foe = actor === 'PLA' ? 'KMT' : 'PLA'
+    const enemies = game.list(view).filter((u     ) => u.hex && u.side === foe)
+    const scored = cands.map(cmd => {
+      const h = cmd.value
+      const info = game.selectHex(view, h)
+      const minFoe = enemies.length ? Math.min(...enemies.map((e     ) => game.dist(h, e.hex))) : 10
+      const sc = minFoe * 10 + (info.hex.town && info.control === actor ? 25 : 0) + (info.fort > 0 && actor === 'KMT' ? 20 : 0)
+      return { cmd, score: sc }
+    }).sort(compareStable)
+    return wrapCommand(token, actor, scored[0].cmd,
+      makeReason('选择安全撤退格', unit ? [unit.id] : [], [scored[0].cmd.value], ['远离敌军并靠近友方据点']))
+  }
+  if (p.kind === 'advance') {
+    const to = view.battle?.to
+    const isTown = to ? game.selectHex(view, to).hex.town : false
+    const nonSkip = cands.filter(c => c.value !== 'skip' && view.units[c.value]?.type !== 'hq')
+    if (isTown && nonSkip.length) {
+      nonSkip.sort((a, b) => (view.units[b.value].attack ?? 0) - (view.units[a.value].attack ?? 0))
+      return wrapCommand(token, actor, nonSkip[0],
+        makeReason('挺进占领重镇', [nonSkip[0].value], [to], ['守军已撤空，重镇带来分数或补给']))
+    }
+    const pick = cands.find(c => c.value === 'skip') ?? cands[0]
+    return wrapCommand(token, actor, pick,
+      makeReason('跳过非必要挺进', [], to ? [to] : [], ['避免孤立或暴露指挥部']))
+  }
+  if (p.kind === 'reroll') {
+    const u = view.units[p.id]
+    const val = u && u.mp >= 3 ? 'retry' : 'stop'
+    const cmd = cands.find(c => c.value === val) ?? cands[0]
+    return wrapCommand(token, actor, cmd,
+      makeReason(val === 'retry' ? '工兵协助重掷渡河' : '停止渡河保留单位', u ? [u.id] : [], [p.to], ['依据剩余移动力判断']))
+  }
+  return wrapCommand(token, actor, cands[0], makeReason('响应待决事项', [], [], []))
+}
+
+function planDecision(game     , state     , session     , token     , difficulty = 'standard') {
+  // lobster-trace: hh.ai.fair
+  // lobster-trace: hh.ai.formation
+  // lobster-trace: hh.ai.score
+  // lobster-trace: hh.ai.progress
+  const view = publicView(state)
+  const actor = resolveOwner(game, view, session)
+  if (actor === 'finished') return null
+  if (session?.mode === 'cpu' && actor !== 'system' && actor === session.humanSeat) return null
+  if (actor === 'system') {
+    return wrapCommand(token, 'system', { type: 'next', version: token.rev },
+      makeReason('推进至下一阶段', [], [], ['当前子阶段已完成']))
+  }
+  if (view.pending) return choosePendingProposal(game, view, token, actor)
+  if (view.opening) {
+    const openCands = legalOpening(game, view, actor)
+    if (!openCands.length) return null
+    if (view.opening.stage === 'damage') {
+      openCands.sort((a, b) => {
+        const ua = view.units[a.id], ub = view.units[b.id]
+        return (ua.attack ?? 0) - (ub.attack ?? 0) || ub.steps - ua.steps || a.id.localeCompare(b.id)
+      })
+      return wrapCommand(token, actor, openCands[0],
+        makeReason('分配第七兵团初损', [openCands[0].id], [view.units[openCands[0].id].hex], ['排除 148 师，优先保留高攻单位']))
+    }
+    return wrapCommand(token, actor, openCands[0],
+      makeReason('确认预设部署', [], [], ['保持合规初始部署并进入下一步']))
+  }
+  if (view.phase === 1) {
+    const drops = legalLogistics(game, view)
+    const urgent = drops.filter(d => d.currentSupply <= 1).sort((a, b) => a.currentSupply - b.currentSupply || a.cost - b.cost)
+    if (urgent.length) {
+      const pick = urgent[0]
+      return wrapCommand(token, actor, { type: 'airdrop', formation: pick.formation, version: token.rev },
+        makeReason('向低补给兵团空投补给', [], [], [pick.formation + ' 余量 ' + pick.currentSupply]))
+    }
+    return wrapCommand(token, actor, { type: 'next', version: token.rev },
+      makeReason('推进后勤检查', [], [], ['无急需空投目标，保留空军点']))
+  }
+  if (view.phase === 2) {
+    const cands = legalReinforce(game, view, actor)
+    if (cands.length) {
+      const pick = cands[0]
+      return wrapCommand(token, actor, pick,
+        makeReason(pick.type === 'repair' ? '消耗补员恢复受损步兵' : '放置待援单位', pick.id ? [pick.id] : [], pick.to ? [pick.to] : ['2424'], ['使用当前合法增援资格']))
+    }
+    return wrapPassShared(token, actor, makeReason('完成本方增援', [], [], ['无更多可执行增援或补员']))
+  }
+
+  // Action phases (3, 4, 5, 6, 8, 9)
+  const maxPerUnit = difficulty === 'easy' ? 4 : difficulty === 'hard' ? 10 : 6
+  const maxPerHex = difficulty === 'easy' ? 4 : difficulty === 'hard' ? 10 : 8
+  const isChooseOne = [3, 5, 8, 9].includes(view.phase)
+  const attacks = legalAttacks(game, view, actor, maxPerHex)
+  const scoredAttacks = attacks.map(a => {
+    const evalNoAir = evaluateAttackDist(game, view, a.ids, a.to, { armor: a.armor, support: a.support, air: false }, {})
+    let best = { opt: { armor: a.armor, support: a.support, air: false }, dist: evalNoAir }
+    if (a.canAir) {
+      try {
+        const evalAir = evaluateAttackDist(game, view, a.ids, a.to, { armor: a.armor, support: a.support, air: true }, {})
+        if (evalAir.ev > best.dist.ev + 0.15) best = { opt: { armor: a.armor, support: a.support, air: true }, dist: evalAir }
+      } catch {}
+    }
+    return {
+      cmd: { type: 'attack', ids: a.ids, to: a.to, ...best.opt, version: token.rev },
+      formations: a.formations,
+      ev: best.dist.ev,
+      dist: best.dist,
+      score: best.dist.ev,
+    }
+  }).sort(compareStable)
+
+  if (view.combat || view.phase === 4) {
+    const bestAtk = scoredAttacks[0]
+    if (bestAtk && bestAtk.ev >= -0.25) {
+      return wrapCommand(token, actor, bestAtk.cmd,
+        makeReason('发起有利进攻 ' + bestAtk.cmd.to, bestAtk.cmd.ids, [bestAtk.cmd.to],
+          ['期望攻损 ' + bestAtk.dist.avgAtkLoss.toFixed(2) + ' / 守损 ' + bestAtk.dist.avgDefLoss.toFixed(2) + ' · 迫退 ' + Math.round(bestAtk.dist.retreatMarks * 100) + '%']))
+    }
+    return wrapCommand(token, actor, { type: 'next', version: token.rev },
+      makeReason('结束战斗行动', [], [], ['无正收益交战目标']))
+  }
+
+  // Reserve formations participating in profitable joint attacks before moving other formations.
+  const reserved = new Set        ()
+  if (isChooseOne) {
+    for (const a of scoredAttacks) {
+      if (a.ev >= 0.05) {
+        for (const f of a.formations) reserved.add(f)
+      }
+    }
+  }
+
+  // Immediate winning moves always preempt reservation.
+  const moves = legalMoves(game, view, actor, maxPerUnit)
+  const scoredMoves = moves.map(m => ({
+    cmd: { type: 'move', id: m.id, path: m.path, slow: m.slow, version: token.rev },
+    dest: m.dest,
+    dice: m.dice,
+    score: scoreDestinationHex(game, view, view.units[m.id], m.dest) - m.dice * 12,
+  })).sort(compareStable)
+
+  if (scoredMoves.length && scoredMoves[0].score >= 800) {
+    const winMove = scoredMoves[0]
+    return wrapCommand(token, actor, winMove.cmd,
+      makeReason('执行决定性机动', [winMove.cmd.id], [winMove.dest], ['达成直接胜利或阻断致命威胁']))
+  }
+
+  // Check high-value field actions (politics / rest / sweep)
+  const fieldCands = legalField(game, view, actor)
+  const priField = fieldCands.find(c => c.type === 'politics' || c.type === 'rest')
+  if (priField) {
+    return wrapCommand(token, actor, priField,
+      makeReason(priField.type === 'politics' ? '对孤立敌军执行政治攻势' : '休整恢复受创单位', [priField.id], priField.to ? [priField.to] : [], ['提升战力并节约兵力']))
+  }
+
+  // Pick best non-reserved move
+  const unreservedMoves = scoredMoves.filter(m => {
+    const u = view.units[m.cmd.id]
+    const fk = u.independent ? u.id : u.formation
+    return !reserved.has(fk) && m.score > 2
+  })
+  if (unreservedMoves.length) {
+    const bestMove = unreservedMoves[0]
+    return wrapCommand(token, actor, bestMove.cmd,
+      makeReason('机动至 ' + bestMove.dest, [bestMove.cmd.id], [bestMove.dest], ['推进目标并避开预留合攻编制']))
+  }
+
+  if (isChooseOne && scoredAttacks.some(a => a.ev >= -0.25)) {
+    return wrapCommand(token, actor, { type: 'combat', version: token.rev },
+      makeReason('转入战斗阶段', [], [], ['预留编制已就位，执行合攻']))
+  }
+  return wrapCommand(token, actor, { type: 'next', version: token.rev },
+    makeReason('结束当前行动阶段', [], [], ['无可提升局面的合法动作']))
+}
+
+function planBaselineB0(game     , state     , session     , token     ) {
+  // lobster-trace: hh.ai.strength
+  // Simple fixed B0 baseline: no cross-formation reservation, just immediate win -> first move/attack -> next.
+  return planDecision(game, state, session, token, 'easy')
+}
+
+function runAiLoop(game     , initialState     , session     , opts      = {}) {
+  // lobster-trace: hh.ai.progress
+  const maxSteps = opts.maxSteps ?? 120
+  const difficulty = opts.difficulty ?? 'standard'
+  const planner = opts.planner ?? planDecision
+  let state = initialState
+  let sess = structuredClone(session)
+  const seen = new Set        ()
+  let steps = 0
+  let illegalCommands = 0
+  let haltedReason = ''
+
+  while (steps < maxSteps && !state.outcome) {
+    const actor = resolveOwner(game, state, sess)
+    if (actor === 'finished') { haltedReason = 'finished'; break }
+    if (actor !== 'system' && actor === sess.humanSeat) { haltedReason = 'human_turn'; break }
+    const fp = stateFingerprint(state) + '|' + actor + '|' + sess.sharedDone?.KMT + '|' + sess.sharedDone?.PLA
+    if (seen.has(fp)) {
+      haltedReason = 'cycle_detected'
+      break
+    }
+    seen.add(fp)
+    const tok = makeToken(sess, state, steps + 1)
+    const prop = planner(game, state, sess, tok, difficulty)
+    if (!prop) { haltedReason = 'no_proposal'; break }
+    if (prop.decision.kind === 'passShared') {
+      sess.sharedDone[actor] = true
+      sess.sessionRev++
+      steps++
+      continue
+    }
+    try {
+      const next = game.apply(state, prop.decision.command)
+      if (next.phase !== state.phase && next.phase === 2) sess.sharedDone = { KMT: false, PLA: false }
+      if (next.phase !== 2) sess.sharedDone = { KMT: false, PLA: false }
+      state = next
+      steps++
+    } catch {
+      illegalCommands++
+      haltedReason = 'illegal_command'
+      break
+    }
+  }
+  if (!haltedReason) haltedReason = state.outcome ? 'finished' : 'max_steps'
+  return { state, session: sess, steps, illegalCommands, haltedReason }
+}
+
+function benchmarkStrength(data     , createCampaignFn     , seeds          , difficulty = 'standard', opts      = {}) {
+  // lobster-trace: hh.ai.strength
+  const games        = []
+  const times           = []
+  let illegalCommands = 0
+  let stalledGames = 0
+  for (const seed of seeds) {
+    for (const standardSide of ['PLA', 'KMT']         ) {
+      const g = createCampaignFn(data, [], 'scen_3')
+      let s = g.opening(seed)
+      const sess = createSessionState('cpu', 'none', 'bench-' + seed + '-' + standardSide)
+      const t0 = Date.now()
+      let steps = 0
+      const seen = new Set        ()
+      while (steps < (opts.maxSteps ?? 400) && !s.outcome) {
+        const actor = resolveOwner(g, s, sess)
+        if (actor === 'finished') break
+        const fp = stateFingerprint(s) + '|' + actor + '|' + sess.sharedDone.KMT + '|' + sess.sharedDone.PLA
+        if (seen.has(fp)) { stalledGames++; break }
+        seen.add(fp)
+        const tok = makeToken(sess, s, steps + 1)
+        const useMain = actor === standardSide || actor === 'system'
+        const prop = useMain ? planDecision(g, s, sess, tok, difficulty) : planBaselineB0(g, s, sess, tok)
+        if (!prop) { stalledGames++; break }
+        if (prop.decision.kind === 'passShared') {
+          sess.sharedDone[actor] = true
+          sess.sessionRev++
+          steps++
+          continue
+        }
+        try {
+          s = g.apply(s, prop.decision.command)
+          if (s.phase !== 2) sess.sharedDone = { KMT: false, PLA: false }
+          steps++
+        } catch {
+          illegalCommands++
+          break
+        }
+      }
+      times.push(Date.now() - t0)
+      if (!s.outcome) stalledGames++
+      games.push({ seed, standardSide, winner: s.outcome?.winner ?? null, outcome: s.outcome, diff: (s.vp?.PLA ?? 0) - (s.vp?.KMT ?? 0), steps })
+    }
+  }
+  const sorted = [...times].sort((a, b) => a - b)
+  const p50Ms = sorted[Math.floor(sorted.length * 0.5)] ?? 0
+  const p95Ms = sorted[Math.floor(sorted.length * 0.95)] ?? p50Ms
+  const wins = games.filter(x => x.outcome?.winner === x.standardSide).length
+  const draws = games.filter(x => x.outcome?.winner === 'DRAW').length
+  const losses = games.filter(x => x.outcome?.winner && x.outcome.winner !== 'DRAW' && x.outcome.winner !== x.standardSide).length
+  return { games, wins, draws, losses, illegalCommands, stalledGames, p50Ms, p95Ms }
+}
+window.campaignApi={createCampaign,exportSave,importSave,safeImportSave,createCampaignStorage,SCENARIO_SPECS,STRATEGY_VERSION,resolveOwner,createSessionState,makeToken,checkToken,canSubmit,publicView,stateFingerprint,createCpuEnvelope,parseCpuEnvelope,createCpuStorage,planDecision,planBaselineB0,runAiLoop};
 window.campaignData=campaignData;
 const soundBank={"pick":"data:audio/mpeg;base64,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","place":"data:audio/mpeg;base64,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","move":"data:audio/mpeg;base64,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","dice":"data:audio/mpeg;base64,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","attack":"data:audio/mpeg;base64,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","battle":"data:audio/mpeg;base64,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","loss":"data:audio/mpeg;base64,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qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqhuupKcAt+kwBQODGEBiP2pTSBdKoaWi+/zwhvflkrd1TK+ijZG+/T6pb/6r/0f+z6Uf+upMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqj5YgNYwGQC2MEYB3DCLgG4wDsAdKAAxQdpD/zsXrv/V1SUcgmox//OExIAM0DHwVvbYAAzWOHHEEJ42XGECHbIgwmBabzgd/05KWMjPvvDSqs+Ci2ttl6y7oYh407s2zoc5tFIxNUEizaM7s4q9x6ilzCgux3nIPEB7HFnkJEoiKCvO/r6MGHHch///ILkJ///Ew++gcb///VVMQU1FPtcGfTEyh0AxMgLGMMyA9BUEZMFDA0zAjwHUwA8BAMAyAFAYALEQASj+uuG2s0rlzOFN27YkGES2EYoou7O5aB+ZYoapQspg//OExNkjG5HAAPmK2KSPoeWTMMJiVMl4SBjnDqR5dij8boyqcY5EDrHINS2UtXHtnPJdQ5zyWKCziGo6XHHmPKGsggOLjLKfexEka7i0jVmZ/8bH8ljkTg/mb5Y7/////EhAhjss//////EEdf4jjv/r/1IBDAADCCBAgICAHAYA6NBDnAIAeGAvGxcWiZCIse+1Z0w2wUzBnCn/rtwOYTIFpgeAbfr23uw+c2hmBKBtR1r/916T+mcixpiMBkgy//OExPsrq5G8AV9AAINuf+X1JZFNWB5MMfEzQAgwcpMxFf7zf6lmff3bMEDzJx1Fsx0bDA4xYI////3P/nbw5wORzCBoxoCHQoxYIdExYK/////X6sWPw5nn0vaYiCkxCYSIg4bEYSChdYQxMB//7//3//9529f3XOfhYKoAYYACQUYMECQADAQWBEUwcMCoCBhNB3//////////f/++2/3nr/1hh5goGr8AgahRdgSEwsBA4ITSAwJCQECLpLXk//OExP9P5Dn9l57YAEEA0B7//////////////+G+93nn/91zn4Yf/76GAaf4QBxAFA68gcAIlAQAQoRAQoZ2EBCqYQBpqlk1Yy66o1BKggCEEkAy+wANOhpXAxMPx9+BgYLgYYC/g3RAKURL8NlEoAY0M9/gAkDYKC3QWLBZb/45Q1wb6M6GrRcP/4pEWEOSLozwZGHV//iUiuMcQoei4xogqOn//8ZkoEyaCzlECHOIcQYomX///5mMqYkBJ0mS//OExHImi4oY6ZWQAHSHGJYGWMiLGxNFb/////ICkURzSiRVAonhylE0RYpE8dMkxyVkVIrVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV","phase":"data:audio/mpeg;base64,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","turn":"data:audio/mpeg;base64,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","supply":"data:audio/mpeg;base64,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","error":"data:audio/mpeg;base64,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","end":"data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMQAAAAAAAAAAAAAA//OExAAhK+5N8UkoAHAAAIhDIQhUII0aMVhcEwTFbd7BRBDzRhwOAAAAEDgoQhznOc5znIQhCEDgoQ5znOc5zkIQnkD4uc7nO870IT+c4fOchCEJ+c5znOcjfIQPi53+Qn5DnP+QhCEI2QjanOchCf85znkOd0IT///Ic5/yEIQhCTkIQnOchA4HA4HA4R3BAPrkZgvNtueXOROyVpItKSSaSuGwtxIW4DX2dtTrymTtfh5QUFFV5zwyWNEQslcx//OExC4zw+6WX5h4ASWiamMl3SrCxQ2RhrDU0sR7O/Y58xIDhnWIbG1QNXVlLQH7t/Jad/aPH/lnZ2S2WR5e+GmaNVkvncG+MxGea96s9n8a8+oLI5wb0ntG1L8QL61Dvu+873eHf3i71Xd9X/p9X+tU1reIWr6+tY+74zfdIss+9bt9/N61s1wPbN9fNsb+9zazeSHXG94+cfP9fr+ltW8uvfOvNuMt5Q4q3CYWIAArNJjkUwQgQA0dtd72oCYZ//OExBIry47OVZhoAXjftp5b4Ik/LhswiroqWy22A3BgCUHGPAYdBZ03MDQlCo2GlEySLxiZm45zeQR7GhLLOGy3QYzNx6GpfMTzx2kov1Eoty4aTQkTVbkiamP62pvL7sS54+kcPoGTnEdlN7Ogyi4aFwuIIGyzI+Yl5yRSWXVLXr/oMmpn6mQZ0Fql4lkUlJmTmKy6gSJrX//m603TT1uyb/8nAj2ooCxV4AAkbgUZXShaAUv6VFGcylRM0aU+//OExBUqAwqURdhIABBiPzzRuI9uwbGX9fVuMdmaWQHIl1k2DMigpVXteve3j4NlVvJKpSy3FaprVyMyRJHmoFWZsxhKo+8jKKkqYGh9G5IKwnEsVk/k7a6sZRQWxKPvE1pZ0NNlmpM3HI7dRj6vGl4opQxW6ihzdgg2c3VdStO5ep7bvu3W1lrSDpuaCaWB8rUuh/qbemG5U6ODqK41yMAFlGY8o2nsNAlIBdMKmGQQ/KPsNv3PP2+13HcO2FIj//OExCAsq+6EJMsM3Q7RDZ5yzyxSYrIDxI0cLlqS+Pu609laZaGPnWMh69DFxctRLiZBWrOnlDpvK0mv/RdZ5HE4bslcGSEgh0kopyNAHREJaDB6WXmrpAjKN/0R9sUc/vEEEpmbXQkijCJEq6KlCnTDN6bDdxdfaXU/HmsfHnKO+MXdZrdq+t/9v96/////n8pbm52L3JqaM5V1j/w3MkwAA1LSuHLSElHw8UyN4OMLVggdZa6GJwfJJPjKpFWq//OExCAq2zJ8NMpM/dJK9WrVZMw1q1BJAaPJCdi1TKfhidOpFKoN54yaZUmyaFIjEJouhipqcK7P1TP9QLU8nESJBHWYgMZJ6EVj7Vx50kk10ITU6M1nLQZZOh0/Jx5O1jmfP8laRNlolwUTku1Epmv2IkqXGtG3h09LzT6+at3fH5wHLZV+iejDt/7bpZRdnhQVF1j6bzu1bOAAArrlC4q7FBBTSqqbCSiVzmui+Vapas0vK1rGxbsYLlra552k//OExCcje7KAVsGE/bOigSL9ozP12u0dmP2/yXUeRGiYMP2e/+zL5F5vl1DSMxtlCkJTVOcw2beFCJUXR3IcxhZ3QW5hTM/ZDo2dwoCUBUXOmhipRT+qI7eyP5y8kjdt1RXbf26f7jzugoh31+NCTFzUKfRY4QAumrx5qSPYtKZloWAMQAesVjTyhixO1o1U5hGzjsMDmhM1eS6No1a4bvyrk6ndsn/dbf+eNFEhREgUQ01f9TddYx6c40pyjjCb//OExEwjqn5sVMmQvLB0ODhKSIpMFZSuQLXatas1rG/vxDs0o3xleOWaxVa1KYBAIDQSFiZpY5IkZeh4KuKLWpSyygNV6kraCva208++MLVq9AAChIhG4yskLCOYlzL7Yi50yCDLTSYOViJEnfCEQ0DkpszzKFrlUbHfWaPcUn/83fr9sSOT3cKN3O9V0fbFMhsnmLQNPA8wlaKKVUz59bcYs49AuSHiKN5VbQE+IQs5hkqZJCkkZEwV/QePKbAn//OExHAfUd5oVk4MCP9jzQucNg8CdKQiV2NVB5FFyZm8nK4c1wcQrxjj0o1FHVDVrK2suoT7b2LIRw7Z85WeqmcqvVPONW1TzjVs15liVzOmolEjUf++VTkYBsJEnRkoKErR7yxItGZ/39+VWOrGnzpbRqv//3bL6QZyT8pskqFE2i1oq7+Y5TFVuy3Jq/3n//28qSO/cw0HJN5YzExBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//OExKUgenpABHmG/aqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq","undo":"data:audio/mpeg;base64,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"};
 // Only the presentation layer consumes these events. Never roll or mutate the game here.
@@ -3963,6 +4891,183 @@ function createSounds($,modal,clips){
   return play
 }
 
+// Offline CPU opponent controller integrated with release.js, M11 sounds, and M12 locks (A3).
+function createOpponentController(opts){
+  // lobster-trace: hh.ai.session
+  const {$,api,rawStore,getGame,getState,applyCommand,onSync,onRender,onNote}=opts
+  let session=null,store=null,timer=null,jobId=0,lastFp=''
+  const isActive=()=>!!(session&&session.mode==='cpu')
+  const owner=()=>isActive()?api.resolveOwner(getGame(),getState(),session):null
+  const isCpuTurn=()=>{
+    const o=owner()
+    return isActive()&&o!=='finished'&&o!==null&&(o==='system'||o!==session.humanSeat)
+  }
+  const clearTimer=()=>{if(timer!==null&&typeof clearTimeout==='function'){clearTimeout(timer);timer=null}}
+  const saveCpu=()=>{if(store&&isActive())return store.save(getState(),session);return true}
+
+  function renderPanel(){
+    // lobster-trace: hh.ai.session
+    const panel=$('aiPanel')
+    if(!panel)return
+    if(!isActive()){panel.hidden=true;return}
+    panel.hidden=false
+    const st=getState(),o=owner()
+    const who=o==='finished'?'对局已结束':o==='system'?'系统阶段':o===session.humanSeat?'轮到你 · 请操作':('电脑（'+(o==='PLA'?'解放军':'蒋军')+'）')
+    const statusText=session.paused?'已暂停':isCpuTurn()?'准备执行':'等待玩家'
+    const reason=session.lastReason
+    const info=$('aiStatus'),reasonEl=$('aiReason'),toggle=$('aiToggle'),speedBtn=$('aiSpeed'),stepBtn=$('aiStep')
+    if(info)info.textContent=who+' · '+statusText
+    if(reasonEl)reasonEl.textContent=reason?reason.goal+(reason.evidence?.length?'（'+reason.evidence.join('，')+'）':''):'点击单步或继续让电脑行动。'
+    if(toggle)toggle.textContent=session.paused?'继续':'暂停'
+    if(speedBtn)speedBtn.textContent=session.speed==='fast'?'快速':'正常'
+    if(stepBtn)stepBtn.disabled=!isCpuTurn()
+  }
+
+  function schedule(){
+    // lobster-trace: hh.ai.session
+    clearTimer()
+    if(!isActive()||session.paused||!isCpuTurn()||typeof setTimeout!=='function')return
+    const myJob=++jobId
+    const delay=session.speed==='fast'?60:260
+    timer=setTimeout(()=>{
+      timer=null
+      if(myJob!==jobId||!isActive()||session.paused||!isCpuTurn())return
+      stepOnce(false)
+    },delay)
+  }
+
+  function stepOnce(pauseAfter=true){
+    // lobster-trace: hh.ai.session
+    if(!isActive()||!isCpuTurn())return false
+    const g=getGame(),s=getState()
+    const tok=api.makeToken(session,s,++jobId)
+    const prop=api.planDecision(g,s,session,tok,session.difficulty)
+    if(!prop){
+      session.paused=true
+      saveCpu();renderPanel()
+      onNote('电脑无合法提案，已暂停，可手动接管。')
+      return false
+    }
+    const cur=getState()
+    if(!api.checkToken(prop.token,api.makeToken(session,cur,jobId)))return false
+    const fp=api.stateFingerprint(cur)+'|'+prop.actor+'|'+JSON.stringify(prop.decision)
+    if(fp===lastFp&&prop.decision.kind==='command'){
+      session.paused=true
+      saveCpu();renderPanel()
+      onNote('检测到重复提案，已暂停防循环。')
+      return false
+    }
+    lastFp=fp
+    session.lastReason=prop.reason
+    if(prop.decision.kind==='passShared'){
+      session.sharedDone[prop.actor]=true
+      session.sessionRev++
+      if(pauseAfter)session.paused=true
+      saveCpu();renderPanel();schedule()
+      return true
+    }
+    const cmd=prop.decision.command
+    if(pauseAfter)session.paused=true
+    const ok=applyCommand(cmd.type,cmd,session.speed==='fast')
+    if(!ok){
+      session.paused=true
+      saveCpu();renderPanel()
+      return false
+    }
+    const next=getState()
+    if(next.phase!==2)session.sharedDone={KMT:false,PLA:false}
+    if(next.outcome)session.paused=true
+    saveCpu();onRender();renderPanel()
+    if(!pauseAfter)schedule()
+    return true
+  }
+
+  function setMode(val){
+    // lobster-trace: hh.ai.session
+    clearTimer();jobId++;lastFp=''
+    const picker=$('opponentMode')
+    if(picker)picker.value=val
+    if(val==='human'){
+      session=null;store=null
+      renderPanel();return
+    }
+    const g=getGame()
+    if(g.scenarioId!=='scen_3'){
+      onNote('首版对战电脑仅开放剧本 3《主力对决》，已保持双人模式。')
+      if(picker)picker.value='human'
+      session=null;store=null;renderPanel();return
+    }
+    const humanSeat=val==='cpu_pla'?'KMT':'PLA'
+    store=api.createCpuStorage(rawStore,g)
+    session=api.createSessionState('cpu',humanSeat,'cpu-'+Date.now())
+    session.paused=true
+    saveCpu();onSync();renderPanel()
+  }
+
+  function tryLoadForScenario(g){
+    // lobster-trace: hh.ai.resume
+    if(g.scenarioId!=='scen_3')return null
+    const st=api.createCpuStorage(rawStore,g)
+    try{
+      const loaded=st.load()
+      if(loaded){
+        store=st;session=loaded.session
+        const picker=$('opponentMode')
+        if(picker)picker.value=session.humanSeat==='KMT'?'cpu_pla':'cpu_kmt'
+        return loaded.state
+      }
+    }catch{
+      onNote('人机存档无法读取，已保持默认模式。')
+    }
+    return null
+  }
+
+  function bindControls(){
+    // lobster-trace: hh.ai.session
+    const mode=$('opponentMode'),toggle=$('aiToggle'),step=$('aiStep'),speed=$('aiSpeed'),take=$('aiTakeover')
+    if(mode)mode.onchange=()=>setMode(mode.value)
+    if(toggle)toggle.onclick=()=>{
+      if(!isActive())return
+      session.paused=!session.paused
+      clearTimer();jobId++;saveCpu();renderPanel();schedule()
+    }
+    if(step)step.onclick=()=>stepOnce(true)
+    if(speed)speed.onclick=()=>{
+      if(!isActive())return
+      session.speed=session.speed==='fast'?'normal':'fast'
+      saveCpu();renderPanel();schedule()
+    }
+    if(take)take.onclick=()=>{
+      if(!isActive())return
+      clearTimer();jobId++
+      session.paused=true
+      setMode('human')
+      onNote('已接管当前局面，切换为同机双人操作。')
+    }
+  }
+
+  return {
+    isActive,
+    isCpuTurn,
+    owner,
+    saveCpu,
+    renderPanel,
+    schedule,
+    stepOnce,
+    setMode,
+    tryLoadForScenario,
+    bindControls,
+    reset(){clearTimer();jobId++;lastFp='';if(isActive()){session.sharedDone={KMT:false,PLA:false};session.paused=true;session.lastReason=null;saveCpu();renderPanel()}},
+    onAfterHumanAction(){
+      if(!isActive())return
+      const next=getState()
+      if(next.phase!==2)session.sharedDone={KMT:false,PLA:false}
+      saveCpu();renderPanel();schedule()
+    },
+    isFast(){return isActive()&&session.speed==='fast'},
+  }
+}
+
 function bootRelease(){
   // lobster-trace: hh.release.offline
   // lobster-trace: hh.scenarios.switcher
@@ -3984,8 +5089,31 @@ function bootRelease(){
   const color=f=>f==='PLA'?'#a33326':'#235989'
   const phaseLabels=['准备','后勤','增援','解放军第一行动','蒋军第一行动','解放军第二行动','蒋军第二行动','结束']
   const freshState=()=>g.spec.hasOpening?g.opening():g.start()
+  const note=t=>$('notice').textContent=t
   let s=freshState(),saved='新局 · 行动后自动保存',warn=false
-  try{const loaded=db.load();if(loaded){s=loaded;saved='已恢复上次 '+g.spec.title+' 对局'}}catch{warn=true;saved='本地存档无法读取，已启动新局'}
+  let opponent=null
+  opponent=createOpponentController({
+    $,api:window.campaignApi,rawStore,getGame:()=>g,getState:()=>s,
+    applyCommand:(type,args,quiet)=>{
+      try{
+        const before=s
+        s=g.apply(s,{...args,type,version:s.rev})
+        if(!quiet)playSound(soundCue(type,before,s))
+        fortFrom=selection=null
+        if(type==='place'||type==='fort'||type==='mark')hex=args.to
+        if(type==='seal'||type==='assign'){hex=s.opening?'2910':'2310';center=[map[hex].x,map[hex].y];fitAll=false;zoom=.85}
+        if(s.pending)focusDecision()
+        if(type==='move')hex=s.units[args.id]?.hex??hex
+        id=null;opt={};rail=false;slow=false;to=null;ids=[];ranges={}
+        sync();return true
+      }catch(e){note(e.message);return false}
+    },
+    onSync:sync,onRender:render,onNote:t=>note(t),
+  })
+  const cpuLoaded=opponent.tryLoadForScenario(g)
+  if(cpuLoaded){s=cpuLoaded;saved='已恢复上次人机对局（已暂停）'}
+  else try{const loaded=db.load();if(loaded){s=loaded;saved='已恢复上次 '+g.spec.title+' 对局'}}catch{warn=true;saved='本地存档无法读取，已启动新局'}
+  opponent.bindControls()
   document.title='大决战：淮海战役 · '+g.spec.shortTitle
   let hex='2310',id=null,to=null,ids=[],ranges={},zones=false,rail=false,slow=false,optsOpen=false,opt={}
   let fortFrom=null,pin=null,selection=null,fitAll=false
@@ -4000,6 +5128,7 @@ function bootRelease(){
     try{const loaded=db.load();if(loaded){s=loaded;saved='已恢复上次 '+g.spec.title+' 对局'}}catch{warn=true;saved='本地存档无法读取，已启动新局'}
     if(picker)picker.value=sid
     document.title='大决战：淮海战役 · '+g.spec.shortTitle
+    if(opponent&&sid!=='scen_3')opponent.setMode('human')
     fortFrom=selection=pin=null;opt={};rail=false;slow=false;id=to=null;ids=[];ranges={};hex='2310'
     fitAll=false;center=[2390,1040];zoom=.85
     render()
@@ -4008,7 +5137,6 @@ function bootRelease(){
   const all=()=>g.list(s).filter(u=>u.hex)
   const ready=()=>s.opening?(s.opening.stage==="PLA"?"PLA":"KMT"):s.pending?.side||g.side(s)
   const fighting=()=>s.phase===4||s.combat
-  const note=t=>$('notice').textContent=t
   const thumb=(u,onMap=false)=>{
     const {sheet,col,row}=campaignData.units[u.id].sprite
     const size=onMap?'x="-24" y="-24" width="48" height="48"':'class="sprite-thumb" width="34" height="34"'
@@ -4017,13 +5145,105 @@ function bootRelease(){
       '<text x="50" y="52" font-size="54">M</text><text x="50" y="89" font-size="32">0-0-3</text></g></svg>'
     return '<svg aria-hidden="true" overflow="hidden" '+size+' viewBox="'+col*100+' '+row*100+' 100 100"><use href="#atlas-'+sheet+'"/></svg>'
   }
-  const btn=(k,t,cls='',dis=false)=>'<button data-action="'+k+'" class="'+cls+'" '+(dis?'disabled':'')+'>'+t+'</button>'
+  let hoverHex=null
+  const sites=new Set(),occupied=new Set(),targets=new Set()
+  // All command locks derive from live choices. No second state machine in the save.
+  function focusMode(){
+    // lobster-trace: hh.pointer.lock
+    if(s.pending)return s.pending.kind==='defend'?'defend':selection?'destination':'required'
+    if(s.opening?.stage==='damage')return 'required'
+    if(opt.reserveIds?.length)return 'reserve'
+    if(s.opening&&(fortFrom||id))return 'deploy'
+    if(to&&fighting())return 'attack'
+    if(id&&!fighting())return to?'route':'unit'
+    return ''
+  }
+  function permitted(key){
+    // lobster-trace: hh.pointer.lock
+    const [cmd,k]=key.split(':')
+    switch(focusMode()){
+      case 'unit':
+        if(cmd==='unit'||cmd==='focus')return s.units[k]?.hex===hex
+        return ['rail','slow','rest','flip','build','demolish','politics','sweep','exitBoard'].includes(cmd)
+      case 'route':return cmd==='move'||cmd==='clear'
+      case 'attack':return ['join','attack','clear'].includes(cmd)
+      case 'defend':return cmd==='defend'||cmd==='abort'
+      case 'deploy':
+        if(cmd==='cancelDeploy')return true
+        if(to)return cmd==='place'||cmd==='fort'
+        return !fortFrom&&['face','swap','unit'].includes(cmd)&&s.units[k]?.hex===hex
+      case 'reserve':return ['reservePick','reserveFight'].includes(cmd)&&k===opt.reserveHex
+      case 'destination':return cmd==='confirmHex'||cmd==='cancelHex'
+      case 'required':return cmd==='choose'||cmd==='assign'
+      default:return true
+    }
+  }
+  function updateFocus(){
+    // lobster-trace: hh.pointer.lock
+    const mode=focusMode()
+    const locked=!!mode&&mode!=='required'
+    const caption={
+      unit:'选择移动目标或专项行动',route:'确认路线或点亮起的格子改道',
+      attack:'选择参战部队',defend:'守方确认 · 尚未掷骰',reserve:'编组增援进攻',
+      deploy:to?'确认部署位置':fortFrom?'调整工事':'调整部署',destination:'确认目的地'
+    }[mode]
+    $('intent').hidden=!locked
+    $('intentText').textContent=caption||''
+    $('cancelAction').textContent=mode==='defend'?'取消交战':mode==='route'||mode==='destination'||mode==='deploy'&&to?'取消预选':'取消指令'
+    for(const control of [picker,$('load'),$('reset')])if(control)control.disabled=locked
+    $('undo').disabled=locked||!s.undo||!!s.pending||!!s.outcome
+    board.style.cursor=drag?.moved?'grabbing':mapCursor(hoverHex)
+  }
+  function cancelAction(){
+    // lobster-trace: hh.pointer.cancel
+    // lobster-trace: hh.pointer.pending
+    drag=null
+    if($('modal').open){$('modal').close();return}
+    const mode=focusMode()
+    if(mode==='defend'){act('cancel');return}
+    if(mode==='required'){
+      note('判定已生效，请完成当前选择。')
+      return
+    }
+    if(mode==='destination')selection=null
+    else if(mode==='route'||mode==='deploy'&&to)to=null
+    else if(mode||id){
+      id=to=fortFrom=null;ids=[];opt={};rail=slow=false
+    }else return
+    playSound('undo')
+    render()
+  }
+  $('cancelAction').onclick=cancelAction
+  document.oncontextmenu=e=>{e.preventDefault();cancelAction()}
+  document.onkeydown=e=>{
+    if(e.key!=='Escape'||e.isComposing)return
+    e.preventDefault()
+    if(!e.repeat)cancelAction()
+  }
+  function mapCursor(h){
+    // lobster-trace: hh.pointer.cursor
+    if(!h||s.outcome)return 'grab'
+    if(s.pending)return ['retreat','evade'].includes(s.pending.kind)&&s.pending.options.includes(h)?'move':'not-allowed'
+    const mode=focusMode()
+    if(mode==='deploy')return sites.has(h)?'copy':'not-allowed'
+    if(mode==='unit'||mode==='route')return ranges[h]?'move':'not-allowed'
+    if(mode)return 'not-allowed'
+    if(targets.has(h))return 'crosshair'
+    if(occupied.has(h)||s.phase===2||s.phase===1||s.opening?.stage==='PLA'&&map[h].town)return 'pointer'
+    return 'grab'
+  }
+  const btn=(k,t,cls='',dis=false)=>'<button data-action="'+k+'" class="'+cls+'" '+(dis||!permitted(k)?'disabled':'')+'>'+t+'</button>'
   const label=h=>h+' '+(map[h]?.name??'')
 
   function sync(){
     // lobster-trace: hh.release.export
-    warn=!db.save(s)
-    saved=warn?'未保存 · 请点击重试或导出 JSON 备份':'✓ 已自动保存至独立槽位 '+db.slot
+    if(opponent?.isActive()){
+      warn=!opponent.saveCpu()
+      saved=warn?'未保存 · 请点击重试或导出 JSON 备份':'✓ 已自动保存至人机槽位 huaihai.cpu.scen3.v1'
+    }else{
+      warn=!db.save(s)
+      saved=warn?'未保存 · 请点击重试或导出 JSON 备份':'✓ 已自动保存至独立槽位 '+db.slot
+    }
     $('saveState').textContent=saved
     $('saveState').classList.toggle('warn',warn)
   }
@@ -4050,6 +5270,7 @@ function bootRelease(){
       opt={};rail=false;slow=false
       to=null;ids=[];ranges={}
       sync();render()
+      if(opponent)opponent.onAfterHumanAction()
       $('panel').scrollTop=0
     }catch(e){playSound("error");note(e.message)}
   }
@@ -4373,12 +5594,12 @@ function bootRelease(){
     $('supply').innerHTML='<span>解 VP <b>'+s.vp.PLA+'</b></span><span>蒋 VP <b>'+s.vp.KMT+'</b></span><span>清算 <b>'+s.liquidation+'</b></span>'+
       '<span>空军 <b>'+s.air+'</b></span><span>补员 <b>'+s.replacements+'</b></span><span>骰次 <b>'+s.cursor+'</b></span>'
     ranges=id&&g.side(s)&&!fighting()?g.routes(s,id,rail,slow):{}
-    $('undo').disabled=!s.undo||!!s.pending||!!s.outcome
     $('action').innerHTML=renderSidebar()
     $('log').innerHTML=s.log.length?s.log.slice(-6).reverse().map(t=>'<div class="entry">'+esc(t)+'</div>').join(''):'请按顶栏阶段推进'+esc(g.spec.title)+'。'
     $('saveState').textContent=saved
     $('saveState').classList.toggle('warn',warn)
     draw()
+    updateFocus()
   }
   const pts='60,0 30,52 -30,52 -60,0 -30,-52 30,-52'
   const poly=(h,stroke,fill,w=2)=>'<polygon transform="translate('+map[h].x+' '+map[h].y+')" points="'+pts+'" stroke="'+stroke+'" fill="'+fill+'" stroke-width="'+w+'"/>'
@@ -4400,7 +5621,7 @@ function bootRelease(){
     pin=found[0];center=[map[pin].x,map[pin].y];fitAll=false;zoom=1.3
     $('findStatus').textContent=label(pin)
     $('loc').textContent=label(pin)
-    if(!id&&!to&&!s.pending&&!s.outcome){hex=pin;render()}
+    if(!focusMode()&&!id&&!s.outcome){hex=pin;render()}
     else draw()
   }
   $('finder').onsubmit=e=>{e.preventDefault();locate($('query').value)}
@@ -4417,9 +5638,11 @@ function bootRelease(){
   function draw(){
     view()
     let layer=''
+    sites.clear();occupied.clear();targets.clear()
     if(s.opening){
-      if(id)for(const h of g.setup.sites(s,s.units[id]))layer+=poly(h,'#2a7467','#68b59655',3)
-      if(fortFrom)for(const h of Object.keys(map))if(h!==fortFrom&&(g.dist('2310',fortFrom)===1?g.dist('2310',h)===1:g.dist('2910',h)<=1)&&g.at(s,h).some(v=>v.side==='KMT'))layer+=poly(h,'#2a7467','#68b59655',3)
+      if(id)for(const h of g.setup.sites(s,s.units[id]))sites.add(h)
+      if(fortFrom)for(const h of Object.keys(map))if(h!==fortFrom&&(g.dist('2310',fortFrom)===1?g.dist('2310',h)===1:g.dist('2910',h)<=1)&&g.at(s,h).some(v=>v.side==='KMT'))sites.add(h)
+      for(const h of sites)layer+=poly(h,'#2a7467','#68b59655',3)
       for(const h of Object.keys(s.control))layer+=poly(h,'#a33326','#a3332622',5)
       if(to)layer+=poly(to,'#d99000','#ffcc6633',6)
     }
@@ -4430,7 +5653,9 @@ function bootRelease(){
     for(const [h,lvl] of Object.entries(s.forts))layer+=poly(h,'#6b552a','none',3)+'<text class="badge-fort" x="'+(map[h].x+24)+'" y="'+(map[h].y-22)+'" fill="#4e3410">工'+lvl+'</text>'
     for(const h of new Set(all().map(u=>u.hex))){
       const us=g.at(s,h),a=map[h],ink=color(us[0].side)
-      if(s.pending?s.pending.to===h:h===hex||h===to||us.some(u=>ids.includes(u.id))||(fighting()&&g.side(s)&&us[0].side!==ready()&&candidates(h).length))layer+=poly(h,'#c88400','#ffd86d35',4)
+      occupied.add(h)
+      if(!s.pending&&!to&&fighting()&&g.side(s)&&us[0].side!==ready()&&candidates(h).length)targets.add(h)
+      if(s.pending?s.pending.to===h:h===hex||h===to||us.some(u=>ids.includes(u.id))||targets.has(h))layer+=poly(h,'#c88400','#ffd86d35',4)
       layer+='<g transform="translate('+a.x+' '+a.y+')" data-h="'+h+'">'+
         '<rect x="-26" y="-26" width="52" height="52" rx="4" fill="#ead8b0" stroke="'+ink+'" stroke-width="3"/>'+
         thumb(us.find(u=>u.id===id||ids.includes(u.id))||us[0],true)+
@@ -4446,7 +5671,11 @@ function bootRelease(){
   function selectMapHex(h){
     // lobster-trace: hh.session.retreat
     // lobster-trace: hh.sound.cues
-    if(!s.outcome&&(!s.pending||s.pending.options?.includes(h)))playSound('pick')
+    if(mapCursor(h)==='not-allowed'){
+      note('当前指令不能选择此格。请先完成或取消当前选择。')
+      return
+    }
+    if(!s.outcome)playSound('pick')
     if(s.opening){
       if(id||fortFrom)to=h
       else hex=h
@@ -4470,11 +5699,13 @@ function bootRelease(){
   }
   $('action').onclick=e=>{
     const key=e.target.closest('[data-action]')?.dataset.action;if(!key)return
+    if(!permitted(key)||e.target.closest('[data-action]').disabled)return
     const [cmd,k,dest]=key.split(':')
     if(['unit','focus','join','target','reservePick','pickFort'].includes(cmd))playSound('pick')
     if(cmd==='seal'){modal('<h2>确认部署？</h2><p>'+(ready()==='KMT'?'锁定选项并为第七兵团四个军各掷一骰。':'邻敌部队先掷，掷出 1 损一点，最多损四点。')+'掷骰后无法撤销。</p>',()=>act('seal'));return}
     if(cmd==='assembly'){act(cmd);return}
-    if(cmd==='pickFort'||cmd==='cancelDeploy'){id=to=null;fortFrom=k||null;render();return}
+    if(['clear','cancelHex','cancelDeploy','abort'].includes(cmd)){cancelAction();return}
+    if(cmd==='pickFort'){id=to=null;fortFrom=k||null;render();return}
     if(['assign','place','mark','swap','face','fort'].includes(cmd)){act(cmd,{id:k,from:k,with:dest,to:cmd==='mark'?k:dest});return}
     if(cmd==='unit'||cmd==='focus'){fortFrom=null;if(s.opening)$('panel').scrollTop=0}
     if(cmd==='order'){act('order');return}
@@ -4505,10 +5736,9 @@ function bootRelease(){
     if(cmd==='transferSupply'){act('transferSupply',{formation:k,amount:1});return}
     if(cmd==='restoreTank'){act('restoreTank',{hex});return}
     if(cmd==='slow'){slow=!slow;to=null;render();return}
-    if(cmd==='cancelHex'){selection=null;render();return}
     if(cmd==='confirmHex'){if(selection)act('choose',{value:selection});return}
     if(cmd==='focus'){
-      hex=s.units[k].hex;id=s.units[k].done?null:k;to=null;rail=false;ids=[]
+      hex=s.units[k].hex;id=s.units[k].done?null:k;to=null;slow=rail=false;ids=[]
       fitAll=false;center=[map[hex].x,map[hex].y];zoom=1.1;render()
       $('action').scrollIntoView?.({block:'start'})
       return
@@ -4527,15 +5757,13 @@ function bootRelease(){
     else if(cmd==='move')act(rail?'rail':'move',{id,path:ranges[to].path,slow})
     else if(cmd==='attack')act('attack',{ids,to,...opt,leadId:opt.echelon?ids[0]:null})
     else if(cmd==='defend')act('defend',opt)
-    else if(cmd==='abort')act('cancel')
     else if(cmd==='choose')act('choose',{value:k})
     else if(cmd==='repair')act('repair',{id:k})
     else if(cmd==='reinforce')act('reinforce',{id:k})
     else if(cmd==='airdrop')act('airdrop',{formation:k})
-    else if(cmd==='unit'){id=k;hex=s.units[k].hex;to=null;render()}
+    else if(cmd==='unit'){slow=rail=false;id=k;hex=s.units[k].hex;to=null;render()}
     else if(cmd==='target')selectTarget(k)
     else if(cmd==='join'){opt={};ids=ids.includes(k)?ids.filter(x=>x!==k):[...ids,k];render()}
-    else if(cmd==='clear'){opt={};to=null;ids=[];render()}
   }
   $('action').onchange=e=>{
     const el=e.target,key=el.dataset.key
@@ -4549,16 +5777,36 @@ function bootRelease(){
     const {x,y}=coords(e)
     return Object.keys(map).find(h=>{const a=Math.abs(map[h].x-x),b=Math.abs(map[h].y-y);return b<=52&&a+b/Math.sqrt(3)<=60})
   }
-  board.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,c:[...center],moved:false};board.setPointerCapture(e.pointerId)}
+  board.onpointerdown=e=>{
+    if((e.button??0)!==0||drag||e.isPrimary===false)return
+    drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,c:[...center],moved:false}
+    board.setPointerCapture(e.pointerId)
+  }
   board.onpointermove=e=>{
-    if(!drag){const h=hit(e);if(h)$('loc').textContent=label(h);return}
+    if(!drag){
+      hoverHex=hit(e)
+      board.style.cursor=mapCursor(hoverHex)
+      if(hoverHex)$('loc').textContent=label(hoverHex)
+      return
+    }
+    if(e.pointerId!==drag.pointer)return
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y
-    if(Math.hypot(dx,dy)<4)return
+    if(Math.hypot(dx,dy)<4&&!drag.moved)return
+    board.style.cursor='grabbing'
     drag.moved=true;const sc=view();center=[drag.c[0]-dx/sc,drag.c[1]-dy/sc];view()
   }
-  board.onpointerup=e=>{if(drag&&!drag.moved){const h=hit(e);if(h)selectMapHex(h)}drag=null}
-  board.onpointercancel=()=>{drag=null}
-  board.onlostpointercapture=()=>{drag=null}
+  board.onpointerup=e=>{
+    if(!drag||drag.pointer!==e.pointerId||(e.button??0)!==0)return
+    const tap=!drag.moved
+    drag=null
+    hoverHex=hit(e)
+    if(tap&&hoverHex)selectMapHex(hoverHex)
+    board.style.cursor=mapCursor(hoverHex)
+  }
+  board.onpointerleave=()=>{if(!drag)hoverHex=null}
+  board.onpointercancel=board.onlostpointercapture=e=>{
+    if(drag&&drag.pointer===e.pointerId){drag=null;board.style.cursor='grab'}
+  }
   function zoomAt(e){
     // lobster-trace: hh.session.zoom
     e.preventDefault()
@@ -4581,7 +5829,7 @@ function bootRelease(){
   $('save').onclick=exportFile
   $('load').onclick=()=>$('file').click()
   $('file').onchange=e=>importFile(e.target)
-  $('reset').onclick=()=>modal('<h2>开启新的 '+esc(g.spec.title)+' 对局？</h2><p>当前独立存档槽位将被覆盖，请先导出备份。</p>',()=>{s=freshState();fortFrom=selection=pin=null;fitAll=false;center=[2390,1040];zoom=.85;opt={};rail=false;id=to=null;ids=[];hex='2310';sync();render()})
+  $('reset').onclick=()=>modal('<h2>开启新的 '+esc(g.spec.title)+' 对局？</h2><p>当前独立存档槽位将被覆盖，请先导出备份。</p>',()=>{s=freshState();opponent?.reset();fortFrom=selection=pin=null;fitAll=false;center=[2390,1040];zoom=.85;opt={};rail=false;id=to=null;ids=[];hex='2310';sync();render()})
   function openReport(){
     // lobster-trace: hh.preflight.matrix
     // lobster-trace: hh.session.report
@@ -4618,6 +5866,7 @@ function bootRelease(){
   }
   $('history').onclick=$('report').onclick=openReport
   $('help').onclick=()=>modal('<h2>'+esc(g.spec.shortTitle)+' · 同机双人</h2><p>本局计划 '+(s.maxTurns??g.spec.turns)+' 回合。依次推进准备、后勤和增援，按顶栏提示交换操作。红色为解放军，蓝色为蒋军。算子角标表示堆叠数量。</p>'+
+    '<h3>选择与取消</h3><p>手形可拖动地图，十字准星可进攻，四向箭头可移动，加号可部署。斜线圆圈表示当前不能选择。右键或 Esc 先关闭弹窗，再逐层取消预选。掷骰后必须完成裁决。撤销已执行的动作请用顶栏的撤销按钮。</p>'+
     '<h3>地图和战报</h3><p>输入四位格号或完整地名定位。拖动地图平移，滚轮以鼠标位置缩放。战报按回合筛选，导出文本只包含当前筛选内容和全局总分。继续对局请使用导出存档。</p>'+
     '<h3>移动与交战</h3><p>点己方算子，在右侧选部队，再点亮起的格子预览路线并确认。转入战斗后，点金框敌格或目标列表，选择相邻部队和支援。交给守方确认后，由守方选择支援并掷骰，依提示处理损失、撤退和挺进。结束行动会跳过剩余操作。</p>'+
     '<h3>专项行动</h3><p>展开定位部队，或点地图上的己方单位。政攻须先于本编制移动，目标为相邻孤立蒋军。蒋军指挥部可修工事，工兵可在本格升级。民团可翻面为地方武装，下一行动阶段可移动。蒋军两级单位可扫荡相邻民兵。</p>'+
@@ -4626,6 +5875,7 @@ function bootRelease(){
     (g.spec.hasOpening?'<p>蒋军先调整预设，再交给解放军。点击驻军卡部署，选择第六、八兵团部队可与同兵团等兵力待援单位交换。红框为占领标记。第 63 军背面数值待核。</p>':''))
   window.onresize=view
   focusDecision()
+  opponent?.renderPanel()
   render()
 }
 bootRelease()

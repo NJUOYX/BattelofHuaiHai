@@ -19,8 +19,31 @@ function bootRelease(){
   const color=f=>f==='PLA'?'#a33326':'#235989'
   const phaseLabels=['准备','后勤','增援','解放军第一行动','蒋军第一行动','解放军第二行动','蒋军第二行动','结束']
   const freshState=()=>g.spec.hasOpening?g.opening():g.start()
+  const note=t=>$('notice').textContent=t
   let s=freshState(),saved='新局 · 行动后自动保存',warn=false
-  try{const loaded=db.load();if(loaded){s=loaded;saved='已恢复上次 '+g.spec.title+' 对局'}}catch{warn=true;saved='本地存档无法读取，已启动新局'}
+  let opponent=null
+  opponent=createOpponentController({
+    $,api:window.campaignApi,rawStore,getGame:()=>g,getState:()=>s,
+    applyCommand:(type,args,quiet)=>{
+      try{
+        const before=s
+        s=g.apply(s,{...args,type,version:s.rev})
+        if(!quiet)playSound(soundCue(type,before,s))
+        fortFrom=selection=null
+        if(type==='place'||type==='fort'||type==='mark')hex=args.to
+        if(type==='seal'||type==='assign'){hex=s.opening?'2910':'2310';center=[map[hex].x,map[hex].y];fitAll=false;zoom=.85}
+        if(s.pending)focusDecision()
+        if(type==='move')hex=s.units[args.id]?.hex??hex
+        id=null;opt={};rail=false;slow=false;to=null;ids=[];ranges={}
+        sync();return true
+      }catch(e){note(e.message);return false}
+    },
+    onSync:sync,onRender:render,onNote:t=>note(t),
+  })
+  const cpuLoaded=opponent.tryLoadForScenario(g)
+  if(cpuLoaded){s=cpuLoaded;saved='已恢复上次人机对局（已暂停）'}
+  else try{const loaded=db.load();if(loaded){s=loaded;saved='已恢复上次 '+g.spec.title+' 对局'}}catch{warn=true;saved='本地存档无法读取，已启动新局'}
+  opponent.bindControls()
   document.title='大决战：淮海战役 · '+g.spec.shortTitle
   let hex='2310',id=null,to=null,ids=[],ranges={},zones=false,rail=false,slow=false,optsOpen=false,opt={}
   let fortFrom=null,pin=null,selection=null,fitAll=false
@@ -35,6 +58,7 @@ function bootRelease(){
     try{const loaded=db.load();if(loaded){s=loaded;saved='已恢复上次 '+g.spec.title+' 对局'}}catch{warn=true;saved='本地存档无法读取，已启动新局'}
     if(picker)picker.value=sid
     document.title='大决战：淮海战役 · '+g.spec.shortTitle
+    if(opponent&&sid!=='scen_3')opponent.setMode('human')
     fortFrom=selection=pin=null;opt={};rail=false;slow=false;id=to=null;ids=[];ranges={};hex='2310'
     fitAll=false;center=[2390,1040];zoom=.85
     render()
@@ -43,7 +67,6 @@ function bootRelease(){
   const all=()=>g.list(s).filter(u=>u.hex)
   const ready=()=>s.opening?(s.opening.stage==="PLA"?"PLA":"KMT"):s.pending?.side||g.side(s)
   const fighting=()=>s.phase===4||s.combat
-  const note=t=>$('notice').textContent=t
   const thumb=(u,onMap=false)=>{
     const {sheet,col,row}=campaignData.units[u.id].sprite
     const size=onMap?'x="-24" y="-24" width="48" height="48"':'class="sprite-thumb" width="34" height="34"'
@@ -52,13 +75,105 @@ function bootRelease(){
       '<text x="50" y="52" font-size="54">M</text><text x="50" y="89" font-size="32">0-0-3</text></g></svg>'
     return '<svg aria-hidden="true" overflow="hidden" '+size+' viewBox="'+col*100+' '+row*100+' 100 100"><use href="#atlas-'+sheet+'"/></svg>'
   }
-  const btn=(k,t,cls='',dis=false)=>'<button data-action="'+k+'" class="'+cls+'" '+(dis?'disabled':'')+'>'+t+'</button>'
+  let hoverHex=null
+  const sites=new Set(),occupied=new Set(),targets=new Set()
+  // All command locks derive from live choices. No second state machine in the save.
+  function focusMode(){
+    // lobster-trace: hh.pointer.lock
+    if(s.pending)return s.pending.kind==='defend'?'defend':selection?'destination':'required'
+    if(s.opening?.stage==='damage')return 'required'
+    if(opt.reserveIds?.length)return 'reserve'
+    if(s.opening&&(fortFrom||id))return 'deploy'
+    if(to&&fighting())return 'attack'
+    if(id&&!fighting())return to?'route':'unit'
+    return ''
+  }
+  function permitted(key){
+    // lobster-trace: hh.pointer.lock
+    const [cmd,k]=key.split(':')
+    switch(focusMode()){
+      case 'unit':
+        if(cmd==='unit'||cmd==='focus')return s.units[k]?.hex===hex
+        return ['rail','slow','rest','flip','build','demolish','politics','sweep','exitBoard'].includes(cmd)
+      case 'route':return cmd==='move'||cmd==='clear'
+      case 'attack':return ['join','attack','clear'].includes(cmd)
+      case 'defend':return cmd==='defend'||cmd==='abort'
+      case 'deploy':
+        if(cmd==='cancelDeploy')return true
+        if(to)return cmd==='place'||cmd==='fort'
+        return !fortFrom&&['face','swap','unit'].includes(cmd)&&s.units[k]?.hex===hex
+      case 'reserve':return ['reservePick','reserveFight'].includes(cmd)&&k===opt.reserveHex
+      case 'destination':return cmd==='confirmHex'||cmd==='cancelHex'
+      case 'required':return cmd==='choose'||cmd==='assign'
+      default:return true
+    }
+  }
+  function updateFocus(){
+    // lobster-trace: hh.pointer.lock
+    const mode=focusMode()
+    const locked=!!mode&&mode!=='required'
+    const caption={
+      unit:'选择移动目标或专项行动',route:'确认路线或点亮起的格子改道',
+      attack:'选择参战部队',defend:'守方确认 · 尚未掷骰',reserve:'编组增援进攻',
+      deploy:to?'确认部署位置':fortFrom?'调整工事':'调整部署',destination:'确认目的地'
+    }[mode]
+    $('intent').hidden=!locked
+    $('intentText').textContent=caption||''
+    $('cancelAction').textContent=mode==='defend'?'取消交战':mode==='route'||mode==='destination'||mode==='deploy'&&to?'取消预选':'取消指令'
+    for(const control of [picker,$('load'),$('reset')])if(control)control.disabled=locked
+    $('undo').disabled=locked||!s.undo||!!s.pending||!!s.outcome
+    board.style.cursor=drag?.moved?'grabbing':mapCursor(hoverHex)
+  }
+  function cancelAction(){
+    // lobster-trace: hh.pointer.cancel
+    // lobster-trace: hh.pointer.pending
+    drag=null
+    if($('modal').open){$('modal').close();return}
+    const mode=focusMode()
+    if(mode==='defend'){act('cancel');return}
+    if(mode==='required'){
+      note('判定已生效，请完成当前选择。')
+      return
+    }
+    if(mode==='destination')selection=null
+    else if(mode==='route'||mode==='deploy'&&to)to=null
+    else if(mode||id){
+      id=to=fortFrom=null;ids=[];opt={};rail=slow=false
+    }else return
+    playSound('undo')
+    render()
+  }
+  $('cancelAction').onclick=cancelAction
+  document.oncontextmenu=e=>{e.preventDefault();cancelAction()}
+  document.onkeydown=e=>{
+    if(e.key!=='Escape'||e.isComposing)return
+    e.preventDefault()
+    if(!e.repeat)cancelAction()
+  }
+  function mapCursor(h){
+    // lobster-trace: hh.pointer.cursor
+    if(!h||s.outcome)return 'grab'
+    if(s.pending)return ['retreat','evade'].includes(s.pending.kind)&&s.pending.options.includes(h)?'move':'not-allowed'
+    const mode=focusMode()
+    if(mode==='deploy')return sites.has(h)?'copy':'not-allowed'
+    if(mode==='unit'||mode==='route')return ranges[h]?'move':'not-allowed'
+    if(mode)return 'not-allowed'
+    if(targets.has(h))return 'crosshair'
+    if(occupied.has(h)||s.phase===2||s.phase===1||s.opening?.stage==='PLA'&&map[h].town)return 'pointer'
+    return 'grab'
+  }
+  const btn=(k,t,cls='',dis=false)=>'<button data-action="'+k+'" class="'+cls+'" '+(dis||!permitted(k)?'disabled':'')+'>'+t+'</button>'
   const label=h=>h+' '+(map[h]?.name??'')
 
   function sync(){
     // lobster-trace: hh.release.export
-    warn=!db.save(s)
-    saved=warn?'未保存 · 请点击重试或导出 JSON 备份':'✓ 已自动保存至独立槽位 '+db.slot
+    if(opponent?.isActive()){
+      warn=!opponent.saveCpu()
+      saved=warn?'未保存 · 请点击重试或导出 JSON 备份':'✓ 已自动保存至人机槽位 huaihai.cpu.scen3.v1'
+    }else{
+      warn=!db.save(s)
+      saved=warn?'未保存 · 请点击重试或导出 JSON 备份':'✓ 已自动保存至独立槽位 '+db.slot
+    }
     $('saveState').textContent=saved
     $('saveState').classList.toggle('warn',warn)
   }
@@ -85,6 +200,7 @@ function bootRelease(){
       opt={};rail=false;slow=false
       to=null;ids=[];ranges={}
       sync();render()
+      if(opponent)opponent.onAfterHumanAction()
       $('panel').scrollTop=0
     }catch(e){playSound("error");note(e.message)}
   }
@@ -408,12 +524,12 @@ function bootRelease(){
     $('supply').innerHTML='<span>解 VP <b>'+s.vp.PLA+'</b></span><span>蒋 VP <b>'+s.vp.KMT+'</b></span><span>清算 <b>'+s.liquidation+'</b></span>'+
       '<span>空军 <b>'+s.air+'</b></span><span>补员 <b>'+s.replacements+'</b></span><span>骰次 <b>'+s.cursor+'</b></span>'
     ranges=id&&g.side(s)&&!fighting()?g.routes(s,id,rail,slow):{}
-    $('undo').disabled=!s.undo||!!s.pending||!!s.outcome
     $('action').innerHTML=renderSidebar()
     $('log').innerHTML=s.log.length?s.log.slice(-6).reverse().map(t=>'<div class="entry">'+esc(t)+'</div>').join(''):'请按顶栏阶段推进'+esc(g.spec.title)+'。'
     $('saveState').textContent=saved
     $('saveState').classList.toggle('warn',warn)
     draw()
+    updateFocus()
   }
   const pts='60,0 30,52 -30,52 -60,0 -30,-52 30,-52'
   const poly=(h,stroke,fill,w=2)=>'<polygon transform="translate('+map[h].x+' '+map[h].y+')" points="'+pts+'" stroke="'+stroke+'" fill="'+fill+'" stroke-width="'+w+'"/>'
@@ -435,7 +551,7 @@ function bootRelease(){
     pin=found[0];center=[map[pin].x,map[pin].y];fitAll=false;zoom=1.3
     $('findStatus').textContent=label(pin)
     $('loc').textContent=label(pin)
-    if(!id&&!to&&!s.pending&&!s.outcome){hex=pin;render()}
+    if(!focusMode()&&!id&&!s.outcome){hex=pin;render()}
     else draw()
   }
   $('finder').onsubmit=e=>{e.preventDefault();locate($('query').value)}
@@ -452,9 +568,11 @@ function bootRelease(){
   function draw(){
     view()
     let layer=''
+    sites.clear();occupied.clear();targets.clear()
     if(s.opening){
-      if(id)for(const h of g.setup.sites(s,s.units[id]))layer+=poly(h,'#2a7467','#68b59655',3)
-      if(fortFrom)for(const h of Object.keys(map))if(h!==fortFrom&&(g.dist('2310',fortFrom)===1?g.dist('2310',h)===1:g.dist('2910',h)<=1)&&g.at(s,h).some(v=>v.side==='KMT'))layer+=poly(h,'#2a7467','#68b59655',3)
+      if(id)for(const h of g.setup.sites(s,s.units[id]))sites.add(h)
+      if(fortFrom)for(const h of Object.keys(map))if(h!==fortFrom&&(g.dist('2310',fortFrom)===1?g.dist('2310',h)===1:g.dist('2910',h)<=1)&&g.at(s,h).some(v=>v.side==='KMT'))sites.add(h)
+      for(const h of sites)layer+=poly(h,'#2a7467','#68b59655',3)
       for(const h of Object.keys(s.control))layer+=poly(h,'#a33326','#a3332622',5)
       if(to)layer+=poly(to,'#d99000','#ffcc6633',6)
     }
@@ -465,7 +583,9 @@ function bootRelease(){
     for(const [h,lvl] of Object.entries(s.forts))layer+=poly(h,'#6b552a','none',3)+'<text class="badge-fort" x="'+(map[h].x+24)+'" y="'+(map[h].y-22)+'" fill="#4e3410">工'+lvl+'</text>'
     for(const h of new Set(all().map(u=>u.hex))){
       const us=g.at(s,h),a=map[h],ink=color(us[0].side)
-      if(s.pending?s.pending.to===h:h===hex||h===to||us.some(u=>ids.includes(u.id))||(fighting()&&g.side(s)&&us[0].side!==ready()&&candidates(h).length))layer+=poly(h,'#c88400','#ffd86d35',4)
+      occupied.add(h)
+      if(!s.pending&&!to&&fighting()&&g.side(s)&&us[0].side!==ready()&&candidates(h).length)targets.add(h)
+      if(s.pending?s.pending.to===h:h===hex||h===to||us.some(u=>ids.includes(u.id))||targets.has(h))layer+=poly(h,'#c88400','#ffd86d35',4)
       layer+='<g transform="translate('+a.x+' '+a.y+')" data-h="'+h+'">'+
         '<rect x="-26" y="-26" width="52" height="52" rx="4" fill="#ead8b0" stroke="'+ink+'" stroke-width="3"/>'+
         thumb(us.find(u=>u.id===id||ids.includes(u.id))||us[0],true)+
@@ -481,7 +601,11 @@ function bootRelease(){
   function selectMapHex(h){
     // lobster-trace: hh.session.retreat
     // lobster-trace: hh.sound.cues
-    if(!s.outcome&&(!s.pending||s.pending.options?.includes(h)))playSound('pick')
+    if(mapCursor(h)==='not-allowed'){
+      note('当前指令不能选择此格。请先完成或取消当前选择。')
+      return
+    }
+    if(!s.outcome)playSound('pick')
     if(s.opening){
       if(id||fortFrom)to=h
       else hex=h
@@ -505,11 +629,13 @@ function bootRelease(){
   }
   $('action').onclick=e=>{
     const key=e.target.closest('[data-action]')?.dataset.action;if(!key)return
+    if(!permitted(key)||e.target.closest('[data-action]').disabled)return
     const [cmd,k,dest]=key.split(':')
     if(['unit','focus','join','target','reservePick','pickFort'].includes(cmd))playSound('pick')
     if(cmd==='seal'){modal('<h2>确认部署？</h2><p>'+(ready()==='KMT'?'锁定选项并为第七兵团四个军各掷一骰。':'邻敌部队先掷，掷出 1 损一点，最多损四点。')+'掷骰后无法撤销。</p>',()=>act('seal'));return}
     if(cmd==='assembly'){act(cmd);return}
-    if(cmd==='pickFort'||cmd==='cancelDeploy'){id=to=null;fortFrom=k||null;render();return}
+    if(['clear','cancelHex','cancelDeploy','abort'].includes(cmd)){cancelAction();return}
+    if(cmd==='pickFort'){id=to=null;fortFrom=k||null;render();return}
     if(['assign','place','mark','swap','face','fort'].includes(cmd)){act(cmd,{id:k,from:k,with:dest,to:cmd==='mark'?k:dest});return}
     if(cmd==='unit'||cmd==='focus'){fortFrom=null;if(s.opening)$('panel').scrollTop=0}
     if(cmd==='order'){act('order');return}
@@ -540,10 +666,9 @@ function bootRelease(){
     if(cmd==='transferSupply'){act('transferSupply',{formation:k,amount:1});return}
     if(cmd==='restoreTank'){act('restoreTank',{hex});return}
     if(cmd==='slow'){slow=!slow;to=null;render();return}
-    if(cmd==='cancelHex'){selection=null;render();return}
     if(cmd==='confirmHex'){if(selection)act('choose',{value:selection});return}
     if(cmd==='focus'){
-      hex=s.units[k].hex;id=s.units[k].done?null:k;to=null;rail=false;ids=[]
+      hex=s.units[k].hex;id=s.units[k].done?null:k;to=null;slow=rail=false;ids=[]
       fitAll=false;center=[map[hex].x,map[hex].y];zoom=1.1;render()
       $('action').scrollIntoView?.({block:'start'})
       return
@@ -562,15 +687,13 @@ function bootRelease(){
     else if(cmd==='move')act(rail?'rail':'move',{id,path:ranges[to].path,slow})
     else if(cmd==='attack')act('attack',{ids,to,...opt,leadId:opt.echelon?ids[0]:null})
     else if(cmd==='defend')act('defend',opt)
-    else if(cmd==='abort')act('cancel')
     else if(cmd==='choose')act('choose',{value:k})
     else if(cmd==='repair')act('repair',{id:k})
     else if(cmd==='reinforce')act('reinforce',{id:k})
     else if(cmd==='airdrop')act('airdrop',{formation:k})
-    else if(cmd==='unit'){id=k;hex=s.units[k].hex;to=null;render()}
+    else if(cmd==='unit'){slow=rail=false;id=k;hex=s.units[k].hex;to=null;render()}
     else if(cmd==='target')selectTarget(k)
     else if(cmd==='join'){opt={};ids=ids.includes(k)?ids.filter(x=>x!==k):[...ids,k];render()}
-    else if(cmd==='clear'){opt={};to=null;ids=[];render()}
   }
   $('action').onchange=e=>{
     const el=e.target,key=el.dataset.key
@@ -584,16 +707,36 @@ function bootRelease(){
     const {x,y}=coords(e)
     return Object.keys(map).find(h=>{const a=Math.abs(map[h].x-x),b=Math.abs(map[h].y-y);return b<=52&&a+b/Math.sqrt(3)<=60})
   }
-  board.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,c:[...center],moved:false};board.setPointerCapture(e.pointerId)}
+  board.onpointerdown=e=>{
+    if((e.button??0)!==0||drag||e.isPrimary===false)return
+    drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,c:[...center],moved:false}
+    board.setPointerCapture(e.pointerId)
+  }
   board.onpointermove=e=>{
-    if(!drag){const h=hit(e);if(h)$('loc').textContent=label(h);return}
+    if(!drag){
+      hoverHex=hit(e)
+      board.style.cursor=mapCursor(hoverHex)
+      if(hoverHex)$('loc').textContent=label(hoverHex)
+      return
+    }
+    if(e.pointerId!==drag.pointer)return
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y
-    if(Math.hypot(dx,dy)<4)return
+    if(Math.hypot(dx,dy)<4&&!drag.moved)return
+    board.style.cursor='grabbing'
     drag.moved=true;const sc=view();center=[drag.c[0]-dx/sc,drag.c[1]-dy/sc];view()
   }
-  board.onpointerup=e=>{if(drag&&!drag.moved){const h=hit(e);if(h)selectMapHex(h)}drag=null}
-  board.onpointercancel=()=>{drag=null}
-  board.onlostpointercapture=()=>{drag=null}
+  board.onpointerup=e=>{
+    if(!drag||drag.pointer!==e.pointerId||(e.button??0)!==0)return
+    const tap=!drag.moved
+    drag=null
+    hoverHex=hit(e)
+    if(tap&&hoverHex)selectMapHex(hoverHex)
+    board.style.cursor=mapCursor(hoverHex)
+  }
+  board.onpointerleave=()=>{if(!drag)hoverHex=null}
+  board.onpointercancel=board.onlostpointercapture=e=>{
+    if(drag&&drag.pointer===e.pointerId){drag=null;board.style.cursor='grab'}
+  }
   function zoomAt(e){
     // lobster-trace: hh.session.zoom
     e.preventDefault()
@@ -616,7 +759,7 @@ function bootRelease(){
   $('save').onclick=exportFile
   $('load').onclick=()=>$('file').click()
   $('file').onchange=e=>importFile(e.target)
-  $('reset').onclick=()=>modal('<h2>开启新的 '+esc(g.spec.title)+' 对局？</h2><p>当前独立存档槽位将被覆盖，请先导出备份。</p>',()=>{s=freshState();fortFrom=selection=pin=null;fitAll=false;center=[2390,1040];zoom=.85;opt={};rail=false;id=to=null;ids=[];hex='2310';sync();render()})
+  $('reset').onclick=()=>modal('<h2>开启新的 '+esc(g.spec.title)+' 对局？</h2><p>当前独立存档槽位将被覆盖，请先导出备份。</p>',()=>{s=freshState();opponent?.reset();fortFrom=selection=pin=null;fitAll=false;center=[2390,1040];zoom=.85;opt={};rail=false;id=to=null;ids=[];hex='2310';sync();render()})
   function openReport(){
     // lobster-trace: hh.preflight.matrix
     // lobster-trace: hh.session.report
@@ -653,6 +796,7 @@ function bootRelease(){
   }
   $('history').onclick=$('report').onclick=openReport
   $('help').onclick=()=>modal('<h2>'+esc(g.spec.shortTitle)+' · 同机双人</h2><p>本局计划 '+(s.maxTurns??g.spec.turns)+' 回合。依次推进准备、后勤和增援，按顶栏提示交换操作。红色为解放军，蓝色为蒋军。算子角标表示堆叠数量。</p>'+
+    '<h3>选择与取消</h3><p>手形可拖动地图，十字准星可进攻，四向箭头可移动，加号可部署。斜线圆圈表示当前不能选择。右键或 Esc 先关闭弹窗，再逐层取消预选。掷骰后必须完成裁决。撤销已执行的动作请用顶栏的撤销按钮。</p>'+
     '<h3>地图和战报</h3><p>输入四位格号或完整地名定位。拖动地图平移，滚轮以鼠标位置缩放。战报按回合筛选，导出文本只包含当前筛选内容和全局总分。继续对局请使用导出存档。</p>'+
     '<h3>移动与交战</h3><p>点己方算子，在右侧选部队，再点亮起的格子预览路线并确认。转入战斗后，点金框敌格或目标列表，选择相邻部队和支援。交给守方确认后，由守方选择支援并掷骰，依提示处理损失、撤退和挺进。结束行动会跳过剩余操作。</p>'+
     '<h3>专项行动</h3><p>展开定位部队，或点地图上的己方单位。政攻须先于本编制移动，目标为相邻孤立蒋军。蒋军指挥部可修工事，工兵可在本格升级。民团可翻面为地方武装，下一行动阶段可移动。蒋军两级单位可扫荡相邻民兵。</p>'+
@@ -661,6 +805,7 @@ function bootRelease(){
     (g.spec.hasOpening?'<p>蒋军先调整预设，再交给解放军。点击驻军卡部署，选择第六、八兵团部队可与同兵团等兵力待援单位交换。红框为占领标记。第 63 军背面数值待核。</p>':''))
   window.onresize=view
   focusDecision()
+  opponent?.renderPanel()
   render()
 }
 bootRelease()

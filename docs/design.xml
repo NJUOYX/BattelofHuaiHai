@@ -618,4 +618,72 @@
       <acceptance>可试听、调音量和静音，设置独立持久化，存储或音频不可用时仍能对局。</acceptance>
     </requirement>
   </capability>
+  <capability id="hh.pointer" title="鼠标指引与指令取消">
+    <requirement id="hh.pointer.cursor" source="体验需求：指针、锁定与右键取消" work="WT" test="T.pointer.cursor">
+      <statement>地图指针</statement>
+      <acceptance>空地可拖拽，拖动显示抓取，部队、合法移动、部署、进攻与禁止目标有对应指针。右键不触发左键或拖拽。</acceptance>
+    </requirement>
+    <requirement id="hh.pointer.lock" source="体验需求：指针、锁定与右键取消" work="WT" test="T.pointer.lock">
+      <statement>专注操作</statement>
+      <acceptance>选择部队、路线、战斗目标或待援编组后锁定冲突命令，保留定位、平移和缩放。无效点击保留当前选择。</acceptance>
+    </requirement>
+    <requirement id="hh.pointer.cancel" source="体验需求：指针、锁定与右键取消" work="WT" test="T.pointer.cancel">
+      <statement>逐层取消</statement>
+      <acceptance>游戏右键屏蔽默认菜单，与 Esc 和取消按钮共用逻辑。先关弹窗，再取消目的地、单位或整组进攻，空闲时不撤销。</acceptance>
+    </requirement>
+    <requirement id="hh.pointer.pending" source="体验需求：指针、锁定与右键取消" work="WT" test="T.pointer.pending">
+      <statement>裁决边界</statement>
+      <acceptance>掷骰前可取消交战，掷骰后只取消撤退或转移预选，不跳过强制选择，不更改骰次、存档与损失。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.ai" title="离线电脑对手">
+    <requirement id="hh.ai.fair" work="A1" test="T.ai.fair" source="P3、P4">
+      <statement>公平视图。策略只能读取桌面公开信息，不能探查真实骰序。</statement>
+      <acceptance>保持公开局面不变，只换真实种子、后续脚本和撤销快照。标准档的候选排序、首条命令、理由相同，规划前后原存档逐字节一致。</acceptance>
+    </requirement>
+    <requirement id="hh.ai.owner" work="A1" test="T.ai.owner" source="基3.1–3.42、淮4.2–4.3">
+      <statement>决策归属。按终局、待决、部署、共享阶段、行动方依次确定操作者。</statement>
+      <acceptance>交换玩家阵营各测一次。蒋军先增援，解放军后增援，只推进一次。人的初损、守方支援或分损出现后，连续调度仍不代选。</acceptance>
+    </requirement>
+    <requirement id="hh.ai.legal" work="A1" test="T.ai.legal" source="P3、基3.42">
+      <statement>合法命令。人机共用命令约束，提交携带当前版本且一次只提交一个动作。</statement>
+      <acceptance>测试越区、超叠、同编制先移后攻、蒋军第一行动移动、过期提案。均不落盘、不耗骰。已接受指令可用同局面及同骰序独立重放。</acceptance>
+    </requirement>
+    <requirement id="hh.ai.setup" work="A2" test="T.ai.setup" source="淮4.2–4.5、基3.2–3.3">
+      <statement>部署和资源。AI 处理己方预设、初损和资源选择，使用实际可用增援和补给。</statement>
+      <acceptance>固定四次命中排除148师。解放军确认前有15个有效标记。补员不足不提交，敌占蚌埠不普通入场，空投后按实际余额重算。</acceptance>
+    </requirement>
+    <requirement id="hh.ai.formation" work="A2" test="T.ai.formation" source="基3.41–3.42">
+      <statement>编制计划。保留有利交战编制，先移动其他编制，再统一转战斗。</statement>
+      <acceptance>构造甲编制两枚可合攻、乙编制可安全占镇的局面。乙先移动，甲不移动并保留合攻。独立单位不占用甲的编制。</acceptance>
+    </requirement>
+    <requirement id="hh.ai.score" work="A2" test="T.ai.score" source="淮1.2、1.4、4.6">
+      <statement>战役取舍。按阵营和回合比较立即胜负、得分及补给风险。</statement>
+      <acceptance>可确定占蚌埠获胜时先于一般得分。蒋军可挡住确定失利时先阻断。徐州只加2分，有效镇3到4加1，边缘镇不计，终局无重复计分。</acceptance>
+    </requirement>
+    <requirement id="hh.ai.odds" work="A2" test="T.ai.odds" source="基战斗表、淮1.22">
+      <statement>战斗风险。对可行支援和进攻组合核算六面结果，考虑守方合理应对。</statement>
+      <acceptance>2809攻2810无支援样例，单枚和双枚期望攻损为5/6与4/6，期望守损为2/6与3/6。双枚迫退标记4/6，单枚2/6。搜索不改真实骰次。</acceptance>
+    </requirement>
+    <requirement id="hh.ai.pending" work="A2" test="T.ai.pending" source="基战斗、移动与民兵">
+      <statement>战斗交接。覆盖应战、损失、撤退、转移、挺进和重掷，待决优先。</statement>
+      <acceptance>逐一安排两方担任六种待决的操作者。AI只提交合法响应，人的选择原样等待。守方不得撤销对方进攻，挺进允许跳过，重掷允许停止。</acceptance>
+    </requirement>
+    <requirement id="hh.ai.session" work="A3" test="T.ai.session" source="P3、P4、M12">
+      <statement>离线交互。支持单文件离线、暂停、单步、速度、解释与接管。</statement>
+      <acceptance>AI思考时保留地图浏览，拦截越权操作。暂停或切局后旧结果不生效。单步只落一次决定，右键不代替玩家、不回滚已提交结果。</acceptance>
+    </requirement>
+    <requirement id="hh.ai.resume" work="A3" test="T.ai.resume" source="P3、M10">
+      <statement>保存恢复。人机设置和共享阶段进度与盘面一致保存，保留现有双人档。</statement>
+      <acceptance>部署、共享阶段交接、攻防交接、损失分配和结算前分别重载。继续与连续执行的局面、骰次、计分一致。旧双人档仍按双人模式载入。</acceptance>
+    </requirement>
+    <requirement id="hh.ai.progress" work="A3" test="T.ai.progress" source="P3、P4">
+      <statement>故障与终止。防止循环、重复提交和无声跳过。</statement>
+      <acceptance>注入无路可走、重复提案、超预算、工作线程失败和必选项为空。普通阶段能合法结束，异常待决暂停并可接管。终局无后续命令。</acceptance>
+    </requirement>
+    <requirement id="hh.ai.strength" work="A4" test="T.ai.strength" source="P4、淮4.6">
+      <statement>双向对局验收。分别评价两阵营的操作质量、对局可靠性和响应时间。</statement>
+      <acceptance>冻结对手与留出种子，每个种子交换先后阵营。分别记录合法率、卡局、胜平负、分差、决策耗时及失败回放。未达到标定条件不宣称棋力等级。</acceptance>
+    </requirement>
+  </capability>
 </design>

@@ -125,7 +125,7 @@ test('T.preflight.promote',()=>{
 test('T.preflight.matrix',()=>{
   // lobster-trace: hh.preflight.matrix
   const html=readFileSync(new URL('../../huaihai.html',import.meta.url),'utf8')
-  assert.ok(html===buildRelease()&&html.includes('>M10<'))
+  assert.ok(html===buildRelease()&&html.includes('class="version">M12<'))
   for(const full of [false,true]){
     const slots=new Map()
     for(const sid of ['scen_1','scen_2','scen_3','scen_4','scen_5','scen_6']){
