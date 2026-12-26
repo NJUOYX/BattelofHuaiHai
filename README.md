@@ -82,7 +82,7 @@ BattelofHuaiHai/
 ## 快速开始
 
 **双人试玩（全离线单文件）**
-- **全六大历史剧本 + 完整规则与可选条款（M9）**：双击 [game/huaihai.html](game/huaihai.html)（含剧本 1–6、15 项战役事件、整编、完整规则疲劳/永动机/十阶段第三行动及全部可选战术/战役条款，按剧本独立存档并记住上次剧本；136/136 自动化测试与追溯通过，[M9 验收记录](docs/m9_report.md)）。
+- **M10 六剧本 Beta 试玩版**　双击 [game/huaihai.html](game/huaihai.html)。支持同机双人、完整规则和分剧本存档。增援阶段可操作荣升主力与增援战斗。自动化测试和需求追溯均通过 142/142，实机待核项见 [M10 验收记录](docs/m10_report.md)。
 - 自由推演（17 枚算子，M2 交付）：双击 [game/tactics.html](game/tactics.html)（[M2 验收记录](docs/m2_report.md)）。
 - 碾庄集快速演练（7 枚算子，M1 交付）：双击 [game/index.html](game/index.html)（[M1 验收记录](docs/m1_report.md)）。
 

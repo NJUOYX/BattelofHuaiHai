@@ -1,6 +1,6 @@
 # 测试计划 · HH 0.1
 
-索引保留设计基线。WA（11 项，[M0](m0_report.md)）、WB（9 项，[M1](m1_report.md)）、WC–WF（34 项，[M2](m2_report.md)）、WG–WK（34 项，[M3](m3_report.md) / [WG](m3_wg_report.md)）、WL（7 项，[M4](m4_handoff.md)）、WM（7 项，[M5](m5_report.md)）、WN（8 项，[M6](m6_report.md)）、WO（9 项，[M7](m7_report.md)）、WP（9 项，[M8](m8_report.md)）和 WQ（8 项，[M9](m9_report.md)）共 **136/136 项**已全部通过自动化测试与追溯核验。原图复核见 [M5 验收记录](m5_report.md)，最新走查见 [M9 验收记录](m9_report.md)。[用例索引](test_cases.md) 的每一行与 [XML](design.xml) 中 test 属性一一对应。
+索引保留设计基线。WA（11 项，[M0](m0_report.md)）、WB（9 项，[M1](m1_report.md)）、WC–WF（34 项，[M2](m2_report.md)）、WG–WK（34 项，[M3](m3_report.md) / [WG](m3_wg_report.md)）、WL（7 项，[M4](m4_handoff.md)）、WM（7 项，[M5](m5_report.md)）、WN（8 项，[M6](m6_report.md)）、WO（9 项，[M7](m7_report.md)）、WP（9 项，[M8](m8_report.md)）、WQ（8 项，[M9](m9_report.md)）和 WR（6 项，[M10](m10_report.md)）共 **142/142 项**已全部通过自动化测试与追溯核验。原图复核见 [M5 验收记录](m5_report.md)，最新走查见 [M10 验收记录](m10_report.md)。[用例索引](test_cases.md) 的每一行与 [XML](design.xml) 中 test 属性一一对应。
 
 ## 执行条件
 
@@ -54,3 +54,7 @@ if ($LASTEXITCODE -ne 0) { throw '设计导出失败' }
 ## M7 正式开局
 
 以专属规则实拍页为判据。固定骰序，检查越界拒绝无副作用、四军点数、148 师排除、邻敌优先、兵团损失阈值、蚌埠越界触发及导入不重掷。单文件模拟 DOM 验证双方交接，浏览器复查新局。执行 WO、ALL 与全量 Node 回归。
+
+## M10 发布前验收
+
+固定骰序复现蚌埠待援误攻 2506，核对 2424、波次起始日期、剩余兵力、补员与得分。用单文件模拟 DOM 确认和取消操作，逐步存读六剧本双规则流程。复验全量测试、WR、ALL、XML 和手工项，区分提前胜利与满回合终局。

@@ -578,4 +578,30 @@
       <acceptance>离线包支持开启完整规则及可选条款，正确显示十阶段时间线、疲劳/永动机徽标、缓速行军开关及战术选项，存档恢复保留全部设置。</acceptance>
     </requirement>
   </capability>
+  <capability id="hh.preflight" title="发布前缺陷回归">
+    <requirement id="hh.preflight.access" source="完8.1、淮2.51、4.51" work="WR" test="T.preflight.access">
+      <statement>增援资格</statement>
+      <acceptance>普通进场与增援战斗共享到达日期、在册单位和目标格。拒绝提前、已移除、非待援、错误格号且不消耗骰次。</acceptance>
+    </requirement>
+    <requirement id="hh.preflight.resolve" source="完8.1、淮6.51" work="WR" test="T.preflight.resolve">
+      <statement>增援战斗结算</statement>
+      <acceptance>同一单位每个增援阶段至多进攻一次或场外休整一次。清空则幸存者入场，受阻留队，阵亡出队，存档保持限制，预备军只扣一次分。</acceptance>
+    </requirement>
+    <requirement id="hh.preflight.attack" source="完8.1、P4" work="WR" test="T.preflight.attack">
+      <statement>离线增援操作</statement>
+      <acceptance>离线包列出受阻增援格，可选同阵营多枚待援、确认战斗或取消，超叠拒绝，提供场外休整入口。</acceptance>
+    </requirement>
+    <requirement id="hh.preflight.promote" source="完9.1、P4" work="WR" test="T.preflight.promote">
+      <statement>荣升主力操作</statement>
+      <acceptance>完整规则增援阶段可确认移除同格民兵，消耗一点补员，受损步兵恢复一级。取消、跨格、缺资源均不扣点。</acceptance>
+    </requirement>
+    <requirement id="hh.preflight.matrix" source="P4、M4" work="WR" test="T.preflight.matrix">
+      <statement>六剧本发布回归</statement>
+      <acceptance>离线包与构建一致，六剧本两套规则逐步存读可到终局，独立槽位隔离，终局锁定。规则说明和战报标明实际剧本，扣分显示负号。</acceptance>
+    </requirement>
+    <requirement id="hh.preflight.files" source="P4、M4" work="WR" test="T.preflight.files">
+      <statement>离线文件与异常存储恢复</statement>
+      <acceptance>中文路径下导出的存档由独立页面实例读回。文件读取异常不覆盖当前局，禁用本地存储仍能启动及导出。</acceptance>
+    </requirement>
+  </capability>
 </design>

@@ -112,6 +112,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
         huaiheRetreat: false,
       },
       queue: structuredClone(pack.queue ?? data.queue),
+      reserveUsed: [] as string[],
       wavesDone: [] as string[],
       earlyFlankUsed: false,
       reserve35Done: false,
@@ -355,6 +356,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
       if (s.outcome) return
     }
     if (s.phase === 2) {
+      s.reserveUsed=[]
       if (spec.roll296Threshold && ct >= (spec.roll296FromCampaignTurn ?? 1) && s.queue.reinforcement296.length) {
         const r = roll(s)
         const id = s.queue.reinforcement296[0]
@@ -414,7 +416,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
   }
 
   // Share the M2 action state machine while keeping scenario scoring and D4 roads.
-  const full=createFullRules({data,map,list,at,dist,zoc,hasSupplyLine,capacity,roll,damage:applyStepLoss,check,add,cell:(f:string,c:string,r:number)=>tactics.cell(f,c,r),column:(a:number,d:number,sh=0,ft=0)=>tactics.column(a,d,sh,ft)})
+  const full=createFullRules({pack,spec,get setup(){return setup},occupy:(s:any,u:any)=>tactics.occupy(s,u),data,map,list,at,dist,zoc,hasSupplyLine,capacity,roll,damage:applyStepLoss,check,add,cell:(f:string,c:string,r:number)=>tactics.cell(f,c,r),column:(a:number,d:number,sh=0,ft=0)=>tactics.column(a,d,sh,ft)})
   const field=createField({data,list,at,side,adjacent,zoc,capacity,hasSupplyLine,check,add,roll,damage:applyStepLoss,addFatigue:full.addFatigue})
   const setup=createOpening({data,start,list,at,capacity,dist,zoc,roll,damage:applyStepLoss,check,add})
   const events=createEvents({data,map,list,at,adjacent,dist,zoc,hasSupplyLine,capacity,roll,damage:applyStepLoss,check,add,spec,breakdown})
@@ -537,6 +539,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
       case 'promote': full.promoteMilitia(s, cmd.militiaId, cmd.targetId); break
       case 'transferSupply': full.transferXuzhouSupply(s, cmd.formation, cmd.amount ?? 1); break
       case 'restoreTank': full.restorePlaTank(s, cmd.hex); break
+      case 'reserveRest': full.reserveRest(s,cmd.id); break
       case 'reinforceCombat': full.reinforceCombat(s, cmd); break
       case 'transport': events.transportDetach(s, cmd.hex); break
       case 'reorg': events.deployReorg(s, cmd); break
@@ -546,24 +549,14 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
         s.truceVotes[cmd.side]=!s.truceVotes[cmd.side]
         add(s,army[cmd.side]+(s.truceVotes[cmd.side]?'宣告休战':'取消休战'))
         break
-      case 'wave': {
-        check(s.phase===2,'增援波次仅限增援阶段')
-        const ct=s.date?.campaignTurn??s.turn
-        const w=(pack.waves??[]).find((x:any)=>x.key===cmd.key)
-        check(w && ct>=w.campaignTurn && !s.wavesDone.includes(w.key),'该增援波次尚未抵达或已入场')
-        const target=cmd.hex && w.hexes.includes(cmd.hex)?cmd.hex:w.hexes[0]
+      case 'wave':
+      case 'reinforce': {
+        const w=full.reserveFor(s,cmd.id,cmd.type==='wave'?cmd.hex:'2424')
+        check(w.key===(cmd.type==='wave'?cmd.key:'bengbu'),'非本波次待援单位')
+        const target=cmd.type==='wave'?(cmd.hex??w.hexes[0]):'2424'
         const u=s.units[cmd.id]
-        check(u && !u.hex && w.ids.includes(u.id),'非本波次待援单位')
-        check(!at(s,target).some(x=>x.side!==u.side) && capacity(s,target,[u]),'目标增援格不可放置')
-        u.hex=target
-        if(w.key==='bengbu')s.queue.bengbu=s.queue.bengbu.filter((x:string)=>x!==u.id)
-        if(w.vpPenalty && !s.reserve35Done){
-          s.reserve35Done=true;s.vp.PLA-=w.vpPenalty
-          s.ledger.push({id:'reserve35',turn:s.turn,side:'PLA',delta:-w.vpPenalty,clause:'淮6.51'})
-          add(s,'预备第 35 军启用，解放军 VP -'+w.vpPenalty)
-        }
-        add(s,'增援 · '+u.name+' 于 '+target+' 入场')
-        if(w.ids.every((id:string)=>s.units[id].hex))s.wavesDone.push(w.key)
+        check(capacity(s,target,[u]),'目标增援格不可放置')
+        full.finishReserve(s,w,u,target)
         break
       }
       case 'earlyFlank': {
@@ -609,15 +602,6 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
         add(s, '空投补给 ' + cmd.formation + ' · 骰 ' + r + (r === 6 ? ' 成功' : ' 失败'))
         break
       }
-      case 'reinforce': {
-        check(s.phase === 2 && s.queue.bengbu.includes(cmd.id), '非蚌埠待援单位')
-        const u = s.units[cmd.id]
-        check(!at(s, '2424').some(x => x.side === 'PLA') && capacity(s, '2424', [u]), '蚌埠不可放置')
-        u.hex = '2424'
-        s.queue.bengbu = s.queue.bengbu.filter((x: string) => x !== cmd.id)
-        add(s, '蚌埠增援 · ' + u.name)
-        break
-      }
       default: throw Error('未知命令')
     }
     return s
@@ -656,11 +640,15 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
     for (const id of Object.keys(data.units)) {
       if (!Object.hasOwn(s.units, id)) throw Error('缺少单位 ID：' + id)
     }
-    check(s.date?.days===calendar[s.turn-1].days && s.date?.month===calendar[s.turn-1].month,'存档日期不匹配')
+    check(s.date?.days===calendar[s.turn-1].days && s.date?.month===calendar[s.turn-1].month&&
+      (s.date.campaignTurn===undefined||s.date.campaignTurn===calendar[s.turn-1].campaignTurn),'存档日期不匹配')
+    s.date=structuredClone(calendar[s.turn-1])
     check(Array.isArray(s.log)&&Array.isArray(s.ledger)&&Array.isArray(s.formations)&&Array.isArray(s.broken),'存档记录不完整')
     field.migrate(s)
     s.kmtReorgReady=Array.isArray(s.kmtReorgReady)?s.kmtReorgReady:[]
     s.tankTrack=Array.isArray(s.tankTrack)?s.tankTrack:[]
+    s.reserveUsed??=[]
+    check(Array.isArray(s.reserveUsed)&&new Set(s.reserveUsed).size===s.reserveUsed.length&&s.reserveUsed.every((id:string)=>s.phase===2&&Object.hasOwn(s.units,id)),'增援行动记录无效')
     s.wavesDone=Array.isArray(s.wavesDone)?s.wavesDone:[]
     s.tempSupplied=Array.isArray(s.tempSupplied)?s.tempSupplied:[]
     s.breakoutHexes=Array.isArray(s.breakoutHexes)?s.breakoutHexes:[]
@@ -741,6 +729,7 @@ export function safeImportSave(raw: string, currentState: any, store: any, game:
 export function createCampaignStorage(db: any, game: any, scenarioId = game?.scenarioId ?? 'scen_3') {
   // lobster-trace: hh.release.export
   // lobster-trace: hh.release.reject
+  // lobster-trace: hh.preflight.matrix
   // lobster-trace: hh.release.viewer
   // lobster-trace: hh.scenarios.switcher
   const slot = scenarioId === 'scen_3' ? 'huaihai.scen3.v2' : 'huaihai.' + scenarioId + '.v2'

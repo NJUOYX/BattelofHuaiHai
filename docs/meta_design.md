@@ -4,7 +4,7 @@
 
 ## 从规则到验收
 
-[设计 XML](design.xml) 是需求与验收条件的手写源。[开发计划](development_plan.md) 定义实施顺序，[测试计划](test_plan.md) 定义执行方法，[用例索引](test_cases.md) 逐项列出输入。M0（[m0_report.md](m0_report.md)）、M1（[m1_report.md](m1_report.md)）、M2（[m2_report.md](m2_report.md)）、M3（[m3_report.md](m3_report.md) / [m3_wg_report.md](m3_wg_report.md)）、[M4](m4_handoff.md)、[M5](m5_report.md)、[M6](m6_report.md)、[M7](m7_report.md)、[M8](m8_report.md) 和 [M9](m9_report.md) 均已完成自动化实现与核验，累计 **136/136** 项通过测试与双向追溯。离线全六剧本 + 完整规则交付入口为 `game/huaihai.html`（剧本 3 槽位 `huaihai.scen3.v2`）。原图复核与手工验收进度见 M5/M7/M8/M9 记录。查看器保持独立，不承担正式裁决。
+[设计 XML](design.xml) 是需求与验收条件的手写源。[开发计划](development_plan.md) 定义实施顺序，[测试计划](test_plan.md) 定义执行方法，[用例索引](test_cases.md) 逐项列出输入。M0（[m0_report.md](m0_report.md)）、M1（[m1_report.md](m1_report.md)）、M2（[m2_report.md](m2_report.md)）、M3（[m3_report.md](m3_report.md) / [m3_wg_report.md](m3_wg_report.md)）、[M4](m4_handoff.md)、[M5](m5_report.md)、[M6](m6_report.md)、[M7](m7_report.md)、[M8](m8_report.md)、[M9](m9_report.md) 和 [M10](m10_report.md) 均已完成自动化实现与核验，累计 **142/142** 项通过测试与双向追溯。离线全六剧本 + 完整规则交付入口为 `game/huaihai.html`（剧本 3 槽位 `huaihai.scen3.v2`）。原图复核与手工验收进度见 [M10 记录](m10_report.md)。查看器保持独立，不承担正式裁决。
 
 | XML 来源 | 依据与使用边界 |
 |---|---|
@@ -68,3 +68,7 @@
 ## M7 正式开局
 
 正式新局从 opening 阶段开始。蒋军调整并确认后掷四骰，依次分配命中军的损失。再由解放军调整、确认 15 枚占领标记并按邻敌优先判定初损。同优先级用固定算子编号顺序，保证复现。预设视为已放置的建议位置，先手方调整不受对方未锁定位置阻挡。双方确认后进入首回合准备。继续使用 v2，旧档没有 opening 即保持已开局状态，禁止追补计分。规则依据为 resources 下 IMG_20261226_104505、104524、104532 三张实拍页。
+
+## M10 增援边界
+
+以当前剧本的波次及蚌埠实际队列为准。未通过专属入场骰的 296 师不属于可直接选择的待援。增援操作按单位记录本阶段进攻或休整，进入下一阶段清除。界面从引擎查询资格，确认时再次校验。旧 v2 缺少增援行动记录时按空表恢复。

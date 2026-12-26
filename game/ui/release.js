@@ -5,7 +5,8 @@ function bootRelease(){
   if(!$('board'))return
   let sid='scen_3'
   const picker=$('scenarioSelect')
-  const lastSid=localStorage.getItem('huaihai.lastScenario')
+  let lastSid
+  try{lastSid=localStorage.getItem('huaihai.lastScenario')}catch{}
   if(lastSid&&window.campaignApi.SCENARIO_SPECS?.[lastSid])sid=lastSid
   else if(picker?.value&&window.campaignApi.SCENARIO_SPECS?.[picker.value])sid=picker.value
   if(picker)picker.value=sid
@@ -91,9 +92,13 @@ function bootRelease(){
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
   }
   async function importFile(input){
+    // lobster-trace: hh.preflight.files
     // lobster-trace: hh.release.reject
     const file=input.files[0];if(!file)return
-    const raw=await file.text()
+    const original=s
+    let raw
+    try{raw=await file.text()}catch{note('导入失败，无法读取文件。当前局与旧存档未改动。');input.value='';return}
+    if(s!==original){note('局面已更新，请重新选择存档。');input.value='';return}
     const res=window.campaignApi.safeImportSave(raw,s,db,g)
     if(!res.ok){note('导入失败：'+res.error+'（当前局与旧存档未改动）');input.value='';return}
     s=res.state;fortFrom=selection=pin=null;focusDecision();opt={};rail=false;id=null;to=null;ids=[];ranges={}
@@ -274,6 +279,46 @@ function bootRelease(){
     if(!kmt&&(towns.includes(hex)||marked.includes(hex)))html+=btn('mark:'+hex,marked.includes(hex)?'移除占领标记':'添加占领标记','next')
     return html+'<details><summary>定位部队 · '+us.length+' 枚</summary>'+us.map(v=>btn('focus:'+v.id,v.hex+' · '+esc(v.formation+' '+v.name),'next')).join('')+'</details></section>'
   }
+  function reservePanel(){
+    // lobster-trace: hh.preflight.attack
+    // lobster-trace: hh.preflight.promote
+    const waves=g.full.reserves(s),battles=new Map()
+    let entries='',rest=''
+    for(const w of waves){
+      const available=w.ids.filter(k=>!s.reserveUsed?.includes(k))
+      if(!available.length)continue
+      const target=w.hexes.includes(hex)?hex:w.hexes[0]
+      const enemy=h=>g.at(s,h).some(v=>v.side!==w.side)
+      if(s.options.reinforceCombat){
+        for(const h of w.hexes.filter(enemy)){
+          if(!battles.has(h))battles.set(h,[])
+          battles.get(h).push(...available)
+        }
+        if(s.options.fullRules)for(const k of available){
+          const v=s.units[k]
+          if(v.status||v.fatigue)rest+=btn('reserveRest:'+k,'场外休整 · '+esc(v.name),'next')
+        }
+      }
+      entries+='<details class="quick"><summary>'+esc(w.label)+' · '+available.length+' 枚 → '+target+'</summary>'+
+        (w.hexes.length>1?'<p>点地图选择增援格 · '+w.hexes.join('、')+'</p>':'')+
+        (enemy(target)?'<p>敌军占领，无法直接入场。</p>':'')+
+        available.map(k=>btn('wave:'+w.key+':'+k,esc(s.units[k].name)+' → '+target,'next',enemy(target))).join('')+'</details>'
+    }
+    let fights=''
+    for(const [h,team] of battles){
+      const picks=opt.reserveHex===h?opt.reserveIds:[]
+      const stack=picks.map(k=>s.units[k])
+      const small=stack.filter(v=>v.small).length
+      const power=stack.reduce((n,v)=>n+(v.small?0:v.steps),0)
+      fights+='<section class="field"><h3>增援战斗 · '+label(h)+'</h3><p>守军 · '+g.at(s,h).map(v=>esc(v.name)).join('、')+'</p>'+
+        '<p>选定进攻部队 · 兵力 '+power+'/6 · 小单位 '+small+'/3</p>'+
+        btn('reserveFight:'+h,'确认进攻 '+h+'（'+stack.length+' 枚）','primary',!stack.length||small>3||power>6)+
+        team.map(k=>btn('reservePick:'+h+':'+k,(picks.includes(k)?'✓ ':'')+esc(s.units[k].name)+' · 攻 '+s.units[k].attack+' · '+(s.units[k].small?'小单位':'兵 '+s.units[k].steps),'next')).join('')+'</section>'
+    }
+    const promotions=g.full.promotionPairs(s).map(({m,t})=>btn('promote:'+m.id+':'+t.id,
+      '荣升主力 · '+m.hex+' · '+esc(m.name)+' → '+esc(t.name)+'（耗 1 点）','next')).join('')
+    return fights+promotions+rest+entries
+  }
   function renderSidebar(){
     // lobster-trace: hh.session.order
     // lobster-trace: hh.fullrules.ui
@@ -305,20 +350,14 @@ function bootRelease(){
     }
     if(s.phase===2){
       const ct=s.date?.campaignTurn??s.turn
-      html+='<h2>增援与补员</h2><p>推进时自动判定第 296 师。蚌埠待援 '+s.queue.bengbu.length+' 枚。</p>'
-      for(const w of (g.pack.waves??[])){
-        if(ct<w.campaignTurn||s.wavesDone?.includes(w.key))continue
-        const pend=w.ids.filter(qid=>!s.units[qid].hex)
-        if(!pend.length)continue
-        html+='<h4>'+esc(w.label)+'（余 '+pend.length+' 枚）</h4>'+pend.slice(0,4).map(qid=>btn('wave:'+w.key+':'+qid,esc(s.units[qid].name)+' → '+(w.hexes.includes(hex)?hex:w.hexes[0]),'next')).join('')
-      }
+      html+='<h2>增援与补员</h2><p>'+(s.queue.reinforcement296.length?'推进时按日历判定第 296 师。':'')+'蚌埠待援 '+s.queue.bengbu.length+' 枚。</p>'
+      html+=reservePanel()
       if(ct===2&&!s.earlyFlankUsed&&(g.pack.earlyFlankEligible??[]).length)html+='<div class="two">'+btn('earlyFlank:中野二纵','二纵提前急进(疲惫)')+btn('earlyFlank:中野六纵','六纵提前急进(疲惫)')+'</div>'
       for(const u of g.list(s).filter(u=>u.type==='militia'&&!u.hex&&(u.returnTurn||!u.steps))){
         html+='<h4>'+esc(u.name)+' · '+(u.returnTurn?'第 '+u.returnTurn+' 回合免费增援':'重建需 1 补员')+'</h4>'
         if(u.returnTurn>s.turn)continue
         html+='<p>全图查看红框补给源，选格后确认。</p>'+btn('rebuild:'+u.id+':'+hex,'在 '+hex+' 入场','next',!g.field.canReturn(s,u,hex))
       }
-      for(const qid of s.queue.bengbu)if(!(g.pack.waves??[]).some(w=>w.key==='bengbu'&&ct>=w.campaignTurn))html+=btn('reinforce:'+qid,'蚌埠入场 · '+esc(s.units[qid].name),'next')
       for(const u of all().filter(x=>x.side==='PLA'&&x.type==='infantry'&&x.steps<x.maxSteps))html+=btn('repair:'+u.id,'补员 '+esc(u.name)+'（耗 2 点）','next',s.replacements<2)
       const plaReorg=g.list(s).filter(u=>!u.hex&&u.side==='PLA'&&u.setup.formation==='整编')
       const plaHq=all().find(u=>u.side==='PLA'&&u.type==='hq')
@@ -469,7 +508,24 @@ function bootRelease(){
     if(cmd==='order'){act('order');return}
     if(cmd==='toggleOpt'){optsOpen=true;act('toggleOption',{key:k});return}
     if(cmd==='transport'){act('transport',{hex:k});return}
-    if(cmd==='wave'){act('wave',{key:k,id:dest,hex});return}
+    if(cmd==='wave'){
+      const w=g.full.reserves(s).find(v=>v.key===k)
+      if(w)act('wave',{key:k,id:dest,hex:w.hexes.includes(hex)?hex:w.hexes[0]})
+      return
+    }
+    if(cmd==='reservePick'){
+      const picks=opt.reserveHex===k?opt.reserveIds:[]
+      opt={reserveHex:k,reserveIds:picks.includes(dest)?picks.filter(q=>q!==dest):[...picks,dest]}
+      render();return
+    }
+    if(cmd==='reserveFight'){
+      const team=opt.reserveIds.slice()
+      modal('<h2>进攻 '+label(k)+'？</h2><p>'+team.map(q=>esc(s.units[q].name)).join('、')+'</p><p>掷骰后不可撤销。未清空敌军时，幸存单位留待下回合再进场。</p>',()=>act('reinforceCombat',{to:k,ids:team}));return
+    }
+    if(cmd==='reserveRest'){act('reserveRest',{id:k});return}
+    if(cmd==='promote'){
+      modal('<h2>确认荣升主力？</h2><p>消耗 1 点补员，移除 '+esc(s.units[k].name)+'，使 '+esc(s.units[dest].name)+' 恢复 1 级兵力。</p>',()=>act('promote',{militiaId:k,targetId:dest}));return
+    }
     if(cmd==='earlyFlank'){act('earlyFlank',{formation:k,hex});return}
     if(cmd==='truce'){act('truce',{side:k});return}
     if(cmd==='exitBoard'){act('exitBoard',{id:k});return}
@@ -555,6 +611,7 @@ function bootRelease(){
   $('file').onchange=e=>importFile(e.target)
   $('reset').onclick=()=>modal('<h2>开启新的 '+esc(g.spec.title)+' 对局？</h2><p>当前独立存档槽位将被覆盖，请先导出备份。</p>',()=>{s=freshState();fortFrom=selection=pin=null;fitAll=false;center=[2390,1040];zoom=.85;opt={};rail=false;id=to=null;ids=[];hex='2310';sync();render()})
   function openReport(){
+    // lobster-trace: hh.preflight.matrix
     // lobster-trace: hh.session.report
     const winner=s.outcome?(s.outcome.label||(s.outcome.winner==='DRAW'?'平局':g.army[s.outcome.winner]+'获胜')):'进行中'
     const summary='全局 · '+winner+'　解放军 '+s.vp.PLA+' : '+s.vp.KMT+' 蒋军　清算 '+s.liquidation
@@ -564,7 +621,7 @@ function bootRelease(){
     }
     const lines=turn=>{
       const scores=s.ledger.filter(e=>e&&(!turn||String(e.turn)===turn)).map(e=>
-        '第 '+e.turn+' 回合 · '+g.army[e.side]+' · '+eventName(e.id)+' +'+e.delta+' VP · '+e.clause)
+        '第 '+e.turn+' 回合 · '+g.army[e.side]+' · '+eventName(e.id)+' '+(e.delta>=0?'+':'')+e.delta+' VP · '+e.clause)
       const events=s.log.filter(t=>!turn||String(t).startsWith('第 '+turn+' 回合'))
       return {scores,events}
     }
@@ -574,12 +631,12 @@ function bootRelease(){
       return section('得分来源',scores)+section('行动记录',events.slice().reverse())
     }
     const turns=Array.from({length:s.turn},(_,i)=>'<option value="'+(i+1)+'">第 '+(i+1)+' 回合</option>').join('')
-    modal('<h2>主力对决 · 战报</h2><p class="scoreline">'+esc(summary)+'</p><div class="report-tools"><select id="filterTurn" aria-label="战报回合"><option value="">全部回合</option>'+turns+'</select><button id="downloadReport">导出文本</button></div><div id="reportLines">'+contents('')+'</div>')
+    modal('<h2>'+esc(g.spec.shortTitle)+' · 战报</h2><p class="scoreline">'+esc(summary)+'</p><div class="report-tools"><select id="filterTurn" aria-label="战报回合"><option value="">全部回合</option>'+turns+'</select><button id="downloadReport">导出文本</button></div><div id="reportLines">'+contents('')+'</div>')
     const filter=$('filterTurn')
     filter.onchange=()=>{$('reportLines').innerHTML=contents(filter.value)}
     $('downloadReport').onclick=()=>{
       const turn=filter.value,{scores,events}=lines(turn)
-      const text=['淮海战役 · 主力对决 · '+(turn?'第 '+turn+' 回合':'全部回合'),summary,'','得分来源',...scores,'','行动记录',...events].join('\r\n')
+      const text=['淮海战役 · '+g.spec.shortTitle+' · '+(turn?'第 '+turn+' 回合':'全部回合'),summary,'','得分来源',...scores,'','行动记录',...events].join('\r\n')
       const a=document.createElement('a')
       a.download='淮海战役-战报-'+(turn||'全部')+'.txt'
       a.href=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}))
@@ -587,11 +644,13 @@ function bootRelease(){
     }
   }
   $('history').onclick=$('report').onclick=openReport
-  $('help').onclick=()=>modal('<h2>主力对决 · 同机双人</h2><p>1948 年 11 月 11 至 18 日，共四回合。依次推进准备、后勤和增援，按顶栏提示交换操作。红色为解放军，蓝色为蒋军。算子角标表示堆叠数量。</p>'+
+  $('help').onclick=()=>modal('<h2>'+esc(g.spec.shortTitle)+' · 同机双人</h2><p>本局计划 '+(s.maxTurns??g.spec.turns)+' 回合。依次推进准备、后勤和增援，按顶栏提示交换操作。红色为解放军，蓝色为蒋军。算子角标表示堆叠数量。</p>'+
     '<h3>地图和战报</h3><p>输入四位格号或完整地名定位。拖动地图平移，滚轮以鼠标位置缩放。战报按回合筛选，导出文本只包含当前筛选内容和全局总分。继续对局请使用导出存档。</p>'+
     '<h3>移动与交战</h3><p>点己方算子，在右侧选部队，再点亮起的格子预览路线并确认。转入战斗后，点金框敌格或目标列表，选择相邻部队和支援。交给守方确认后，由守方选择支援并掷骰，依提示处理损失、撤退和挺进。结束行动会跳过剩余操作。</p>'+
     '<h3>专项行动</h3><p>展开定位部队，或点地图上的己方单位。政攻须先于本编制移动，目标为相邻孤立蒋军。蒋军指挥部可修工事，工兵可在本格升级。民团可翻面为地方武装，下一行动阶段可移动。蒋军两级单位可扫荡相邻民兵。</p>'+
-    '<h3>结束与续局</h3><p>第四回合结束时结算胜负。解放军控制徐州得 2 分，其他有效重镇每 4 座得 1 分。游戏自动保存，换设备或开新局前可导出存档。</p><p>新局先由蒋军调整预设，再交给解放军。点击驻军卡部署，选择第六、八兵团部队可与同兵团等兵力待援单位交换。红框为占领标记。第 63 军背面数值待核。</p>')
+    '<h3>增援与补员</h3><p>展开已到达的波次，点地图选择增援格。开启增援战斗后，敌占增援格会列出可参战单位。勾选后确认进攻，受阻的参战单位下回合可再尝试。完整规则下，民兵与受损步兵同格可消耗 1 点补员荣升主力。</p>'+
+    '<h3>结束与续局</h3><p>'+esc(g.spec.victoryText)+'。换设备或开新局前可导出存档。</p>'+
+    (g.spec.hasOpening?'<p>蒋军先调整预设，再交给解放军。点击驻军卡部署，选择第六、八兵团部队可与同兵团等兵力待援单位交换。红框为占领标记。第 63 军背面数值待核。</p>':''))
   window.onresize=view
   focusDecision()
   render()

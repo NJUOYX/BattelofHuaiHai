@@ -192,3 +192,9 @@
 | T.fullrules.campaign_opts | hh.fullrules.campaign_opts | WQ | I | 校验协同、维护交通、徐剿物资转配与坦克大队补充。 | planned |
 | T.fullrules.reinforce_combat | hh.fullrules.reinforce_combat | WQ | I | 校验场外增援战斗清空入场与受阻留队。 | planned |
 | T.fullrules.ui | hh.fullrules.ui | WQ | I | 校验离线包十阶段时间线、疲劳/永动机显示、缓速与存档恢复。 | planned |
+| T.preflight.access | hh.preflight.access | WR | I | 普通进场与增援战斗共享到达日期、在册单位和目标格。拒绝提前、已移除、非待援、错误格号且不消耗骰次。 | planned |
+| T.preflight.resolve | hh.preflight.resolve | WR | I | 同一单位每个增援阶段至多进攻一次或场外休整一次。清空则幸存者入场，受阻留队，阵亡出队，存档保持限制，预备军只扣一次分。 | planned |
+| T.preflight.attack | hh.preflight.attack | WR | I | 离线包列出受阻增援格，可选同阵营多枚待援、确认战斗或取消，超叠拒绝，提供场外休整入口。 | planned |
+| T.preflight.promote | hh.preflight.promote | WR | I | 完整规则增援阶段可确认移除同格民兵，消耗一点补员，受损步兵恢复一级。取消、跨格、缺资源均不扣点。 | planned |
+| T.preflight.matrix | hh.preflight.matrix | WR | I | 离线包与构建一致，六剧本两套规则逐步存读可到终局，独立槽位隔离，终局锁定。核对各剧本帮助、战报与扣分符号。 | planned |
+| T.preflight.files | hh.preflight.files | WR | I | 中文路径离线脚本跨实例存读，拒绝不可读文件，关闭本地存储后导出。 | planned |

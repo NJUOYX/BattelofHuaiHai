@@ -1,6 +1,6 @@
 # 《大决战·淮海战役》可玩版开发计划
 
-HH 0.1 · [M0](m0_report.md)（WA 11）、[M1](m1_report.md)（WB 9）、[M2](m2_report.md)（WC–WF 34）、[M3](m3_report.md)（WG–WK 34，含 [WG 核验](m3_wg_report.md) 与 D4 决议）及 [M4](m4_handoff.md)（WL 7）、[M5](m5_report.md)（WM 7）、[M6](m6_report.md)（WN 8）、[M7](m7_report.md)（WO 9）、[M8](m8_report.md)（WP 9）、[M9](m9_report.md)（WQ 8）已完成自动化回归：**`136/136` 需求测试与 `lobster-trace` 关联全绿**。交付入口为 [game/huaihai.html](../game/huaihai.html)（全六大历史剧本 + 完整规则与可选条款），并保留 [game/index.html](../game/index.html)（M1 演练）与 [game/tactics.html](../game/tactics.html)（M2 自由推演）。待手工项见 [M9 验收记录](m9_report.md)。
+HH 0.1 · [M0](m0_report.md)（WA 11）、[M1](m1_report.md)（WB 9）、[M2](m2_report.md)（WC–WF 34）、[M3](m3_report.md)（WG–WK 34，含 [WG 核验](m3_wg_report.md) 与 D4 决议）及 [M4](m4_handoff.md)（WL 7）、[M5](m5_report.md)（WM 7）、[M6](m6_report.md)（WN 8）、[M7](m7_report.md)（WO 9）、[M8](m8_report.md)（WP 9）、[M9](m9_report.md)（WQ 8）、[M10](m10_report.md)（WR 6）已完成自动化回归：**`142/142` 需求测试与 `lobster-trace` 关联全绿**。交付入口为 [game/huaihai.html](../game/huaihai.html)（全六大历史剧本 + 完整规则与可选条款），并保留 [game/index.html](../game/index.html)（M1 演练）与 [game/tactics.html](../game/tactics.html)（M2 自由推演）。待手工项见 [M10 验收记录](m10_report.md)。
 
 ## 工作包与依赖
 
@@ -20,6 +20,9 @@ HH 0.1 · [M0](m0_report.md)（WA 11）、[M1](m1_report.md)（WB 9）、[M2](m2
 | WM | M5 | WL | 同名编制、政攻、工事、民兵、离线交互 | hh.field，存档迁移与全量回归 |
 | WN | M6 | WM | 地图、引导、交战、战报及 4.42 选项 | hh.session，离线包交互与历史存档回归 |
 | WO | M7 | WN | 预设校正、分方部署、初损及手谕以外的 4.41 | hh.opening，正式开局至终局回归 |
+| WP | M8 | WO | 战役事件与六剧本 | hh.events、hh.scenarios，日历、增援与槽位隔离 |
+| WQ | M9 | WP | 完整规则与可选条款 | hh.fullrules，十阶段与战术回归 |
+| WR | M10 | WQ | 增援合法性、荣升主力、离线包 | hh.preflight，六剧本双规则与发布门槛 |
 
 各包先完成元设计列出的缺口分析，再写失败用例、实现、回归并归档证据。D4 由 WG 首项处理，关闭后才能实现道路事件。每阶段复核未决项和剩余工期，新增规则按影响重新估算。
 
@@ -112,3 +115,7 @@ HH 0.1 · [M0](m0_report.md)（WA 11）、[M1](m1_report.md)（WB 9）、[M2](m2
 ## M7 实施顺序
 
 核对专属规则实拍第 6–8 页。先校验预设、名册及标记，再接通开局掷骰和损失账本。最后接入历史选项、地图调整、存档迁移及两种配置的四回合测试。
+
+## M10 发布前验收
+
+先复现越界增援和界面缺口，再统一资格判断与结算，补齐离线操作。重建后分别检查关联和行为。实物、双人试玩和文件恢复单独记证。

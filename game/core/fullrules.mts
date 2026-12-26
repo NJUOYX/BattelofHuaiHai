@@ -62,13 +62,21 @@ export function createFullRules(ctx: any) {
     u.done = true
   }
 
+  function promotionPairs(s: any) {
+    // lobster-trace: hh.preflight.promote
+    if(!s.options.fullRules || s.phase!==2 || s.replacements<1)return []
+    return list(s).filter((m:any)=>m.hex&&m.side==='PLA'&&m.type==='militia').flatMap((m:any)=>
+      at(s,m.hex).filter((t:any)=>t.side==='PLA'&&t.type==='infantry'&&t.steps>0&&t.steps<t.maxSteps)
+        .map((t:any)=>({m,t})))
+  }
+
   function promoteMilitia(s: any, militiaId: string, targetId: string) {
     // lobster-trace: hh.fullrules.rest
     check(s.options?.fullRules && s.phase === 2 && s.replacements >= 1, '荣升主力仅限完整规则增援阶段且需 1 点补员')
     const m = s.units[militiaId]
     const t = s.units[targetId]
     check(m?.hex && m.side === 'PLA' && m.type === 'militia', '请选择在场解放军民兵')
-    check(t?.hex && t.hex === m.hex && t.side === 'PLA' && t.type === 'infantry' && t.steps < t.maxSteps, '同格无受损步兵单位')
+    check(promotionPairs(s).some((pair:any)=>pair.m===m&&pair.t===t), '同格无受损步兵单位')
     m.hex = null; m.steps = 0
     t.steps++
     s.replacements--
@@ -203,11 +211,64 @@ export function createFullRules(ctx: any) {
     return res
   }
 
+  function reserves(s:any) {
+    // lobster-trace: hh.preflight.access
+    if(s.phase!==2)return []
+    const waves=[...(ctx.pack.waves??[])]
+    if(!waves.some(w=>w.key==='bengbu')&&ctx.spec.hasOpening){
+      waves.push({key:'bengbu',side:'KMT',label:'蚌埠待援',hexes:['2424'],campaignTurn:2,ids:ctx.pack.queue.bengbu})
+    }
+    const ct=s.date.campaignTurn??s.turn
+    return waves.filter(w=>ct>=w.campaignTurn&&!s.wavesDone.includes(w.key)).map(w=>{
+      const roster=w.key==='bengbu'?s.queue.bengbu:w.ids
+      return {...w,ids:roster.filter((id:string)=>{
+        const u=s.units[id]
+        return u&&!u.hex&&u.steps>0&&u.side===w.side&&!s.assemblyRemoved?.includes(id)&&
+          (w.key!=='bengbu'||w.ids.includes(id)||ctx.setup.pool(u))
+      })}
+    }).filter(w=>w.ids.length)
+  }
+
+  function reserveFor(s:any,id:string,to?:string){
+    // lobster-trace: hh.preflight.access
+    const wave=reserves(s).find(w=>w.ids.includes(id))
+    check(wave,'非本阶段待援单位或尚未到达')
+    check(!s.reserveUsed?.includes(id),'本阶段已经进攻或休整')
+    if(to!==undefined)check(wave.hexes.includes(to),'目标不属于该单位增援格')
+    return wave
+  }
+
+  function reserveRest(s:any,id:string){
+    // lobster-trace: hh.preflight.resolve
+    check(s.options.reinforceCombat&&s.options.fullRules,'请开启完整规则和增援战斗')
+    reserveFor(s,id)
+    restFull(s,s.units[id])
+    ;(s.reserveUsed??=[]).push(id)
+  }
+
+  function finishReserve(s:any,w:any,u:any,hex?:string){
+    // lobster-trace: hh.preflight.resolve
+    if(w.vpPenalty&&!s.reserve35Done){
+      s.reserve35Done=true
+      s.vp.PLA-=w.vpPenalty
+      s.ledger.push({id:'reserve35',turn:s.turn,side:'PLA',delta:-w.vpPenalty,clause:'淮6.51'})
+      add(s,'预备第 35 军启用，解放军 VP -'+w.vpPenalty)
+    }
+    if(hex&&u.steps>0){
+      u.hex=hex
+      ctx.occupy(s,u)
+      add(s,'增援 · '+u.name+' 于 '+hex+' 入场')
+    }
+    if(w.key==='bengbu'&&(u.hex||!u.steps))s.queue.bengbu=s.queue.bengbu.filter((id:string)=>id!==u.id)
+    if(!s.wavesDone.includes(w.key)&&!reserves(s).some(x=>x.key===w.key))s.wavesDone.push(w.key)
+  }
+
   function reinforceCombat(s: any, cmd: any) {
     // lobster-trace: hh.fullrules.reinforce_combat
     check(s.options?.reinforceCombat && s.phase === 2, '未开启增援战斗或非增援阶段')
     const ids: string[] = cmd.ids ?? []
     check(Array.isArray(ids) && ids.length > 0 && new Set(ids).size === ids.length, '请选择待援进攻单位')
+    const waves=ids.map(id=>reserveFor(s,id,cmd.to))
     const attackers = ids.map(id => s.units[id])
     check(attackers.every(u => u && !u.hex && u.steps > 0), '参战单位须为场外待援单位')
     const faction = attackers[0].side
@@ -221,6 +282,7 @@ export function createFullRules(ctx: any) {
     const atkPow = attackers.reduce((n, u) => n + (u.status >= 2 ? 0 : Math.floor(u.attack / (u.status ? 2 : 1))), 0)
     const defPow = defenders.reduce((n, u) => n + (u.status >= 2 ? 1 : Math.floor(u.defense / (u.status ? 2 : 1))), 0) + (map[to].village ? 1 : 0)
     const col = column(atkPow, defPow, map[to].terrain === 'mountain' ? -1 : 0, s.forts[to] ?? 0)
+    s.reserveUsed=[...(s.reserveUsed??[]),...ids]
     const raw = roll(s)
     const outcome = cell(faction, col, raw)
     add(s, '增援战斗 · ' + to + ' · ' + atkPow + ' 对 ' + defPow + ' · ' + col + ' · 骰 ' + raw + ' · ' + outcome.raw)
@@ -235,24 +297,16 @@ export function createFullRules(ctx: any) {
       if (u.steps > 0 && outcome.defender.fatigue) addFatigue(s, u, 1, 'combat')
     }
     const cleared = !at(s, to).length
-    if (cleared) {
-      delete s.forts[to]
-      for (const u of attackers) {
-        if (u.steps > 0) {
-          u.hex = to
-          s.queue.bengbu = s.queue.bengbu.filter((x: string) => x !== u.id)
-        }
-      }
-      add(s, '增援战斗清空 ' + to + '，幸存待援部队进场')
-    } else {
-      add(s, '增援战斗未清空 ' + to + '，部队留待援池')
-    }
+    if(cleared)delete s.forts[to]
+    attackers.forEach((u,i)=>finishReserve(s,waves[i],u,cleared?to:undefined))
+    add(s,cleared?'增援战斗清空 '+to+'，幸存待援部队进场':'增援战斗未清空 '+to+'，幸存部队留待援池')
     return { cleared, column: col, roll: raw, result: outcome.raw }
   }
 
   return {
     addFatigue,
     restFull,
+    promotionPairs,reserves,reserveFor,reserveRest,finishReserve,
     promoteMilitia,
     transferXuzhouSupply,
     recordTankKill,

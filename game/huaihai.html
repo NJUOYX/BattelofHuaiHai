@@ -213,7 +213,7 @@ body.blue #action .unit.on{background:#e6f0fb}
   <option value="scen_4">剧本 4 · 鏖战津浦线（长 · 10 回合）</option>
   <option value="scen_5">剧本 5 · 大决战（长 · 18 回合）</option>
   <option value="scen_6">剧本 6 · 大决战（巨 · 33 回合）</option>
- </select><span class="version">M9</span>
+ </select><span class="version">M10</span>
  <nav><button id="report">战报</button><button id="help">规则说明</button><button id="undo">撤销</button><button id="load">导入存档</button><button id="save">导出存档</button><button id="reset">新局</button></nav>
  <input type="file" accept=".json" hidden id="file">
 </header>
@@ -808,7 +808,7 @@ function createGame(data,script=[],hooks={}){
     }
     return s
   }
-  return {start,apply,phases,side,enemy,army,stat,list,at,dist,zoc,routes,column,cell,prisoners,odds,supporters,roll,restore,eligible}
+  return {occupy,start,apply,phases,side,enemy,army,stat,list,at,dist,zoc,routes,column,cell,prisoners,odds,supporters,roll,restore,eligible}
 }
 
 // Scenario 3 (主力对决 / 短) setup, calendar (D4), deployment validation, initial damage,
@@ -2849,13 +2849,21 @@ function createFullRules(ctx     ) {
     u.done = true
   }
 
+  function promotionPairs(s     ) {
+    // lobster-trace: hh.preflight.promote
+    if(!s.options.fullRules || s.phase!==2 || s.replacements<1)return []
+    return list(s).filter((m    )=>m.hex&&m.side==='PLA'&&m.type==='militia').flatMap((m    )=>
+      at(s,m.hex).filter((t    )=>t.side==='PLA'&&t.type==='infantry'&&t.steps>0&&t.steps<t.maxSteps)
+        .map((t    )=>({m,t})))
+  }
+
   function promoteMilitia(s     , militiaId        , targetId        ) {
     // lobster-trace: hh.fullrules.rest
     check(s.options?.fullRules && s.phase === 2 && s.replacements >= 1, '荣升主力仅限完整规则增援阶段且需 1 点补员')
     const m = s.units[militiaId]
     const t = s.units[targetId]
     check(m?.hex && m.side === 'PLA' && m.type === 'militia', '请选择在场解放军民兵')
-    check(t?.hex && t.hex === m.hex && t.side === 'PLA' && t.type === 'infantry' && t.steps < t.maxSteps, '同格无受损步兵单位')
+    check(promotionPairs(s).some((pair    )=>pair.m===m&&pair.t===t), '同格无受损步兵单位')
     m.hex = null; m.steps = 0
     t.steps++
     s.replacements--
@@ -2990,11 +2998,64 @@ function createFullRules(ctx     ) {
     return res
   }
 
+  function reserves(s    ) {
+    // lobster-trace: hh.preflight.access
+    if(s.phase!==2)return []
+    const waves=[...(ctx.pack.waves??[])]
+    if(!waves.some(w=>w.key==='bengbu')&&ctx.spec.hasOpening){
+      waves.push({key:'bengbu',side:'KMT',label:'蚌埠待援',hexes:['2424'],campaignTurn:2,ids:ctx.pack.queue.bengbu})
+    }
+    const ct=s.date.campaignTurn??s.turn
+    return waves.filter(w=>ct>=w.campaignTurn&&!s.wavesDone.includes(w.key)).map(w=>{
+      const roster=w.key==='bengbu'?s.queue.bengbu:w.ids
+      return {...w,ids:roster.filter((id       )=>{
+        const u=s.units[id]
+        return u&&!u.hex&&u.steps>0&&u.side===w.side&&!s.assemblyRemoved?.includes(id)&&
+          (w.key!=='bengbu'||w.ids.includes(id)||ctx.setup.pool(u))
+      })}
+    }).filter(w=>w.ids.length)
+  }
+
+  function reserveFor(s    ,id       ,to        ){
+    // lobster-trace: hh.preflight.access
+    const wave=reserves(s).find(w=>w.ids.includes(id))
+    check(wave,'非本阶段待援单位或尚未到达')
+    check(!s.reserveUsed?.includes(id),'本阶段已经进攻或休整')
+    if(to!==undefined)check(wave.hexes.includes(to),'目标不属于该单位增援格')
+    return wave
+  }
+
+  function reserveRest(s    ,id       ){
+    // lobster-trace: hh.preflight.resolve
+    check(s.options.reinforceCombat&&s.options.fullRules,'请开启完整规则和增援战斗')
+    reserveFor(s,id)
+    restFull(s,s.units[id])
+    ;(s.reserveUsed??=[]).push(id)
+  }
+
+  function finishReserve(s    ,w    ,u    ,hex        ){
+    // lobster-trace: hh.preflight.resolve
+    if(w.vpPenalty&&!s.reserve35Done){
+      s.reserve35Done=true
+      s.vp.PLA-=w.vpPenalty
+      s.ledger.push({id:'reserve35',turn:s.turn,side:'PLA',delta:-w.vpPenalty,clause:'淮6.51'})
+      add(s,'预备第 35 军启用，解放军 VP -'+w.vpPenalty)
+    }
+    if(hex&&u.steps>0){
+      u.hex=hex
+      ctx.occupy(s,u)
+      add(s,'增援 · '+u.name+' 于 '+hex+' 入场')
+    }
+    if(w.key==='bengbu'&&(u.hex||!u.steps))s.queue.bengbu=s.queue.bengbu.filter((id       )=>id!==u.id)
+    if(!s.wavesDone.includes(w.key)&&!reserves(s).some(x=>x.key===w.key))s.wavesDone.push(w.key)
+  }
+
   function reinforceCombat(s     , cmd     ) {
     // lobster-trace: hh.fullrules.reinforce_combat
     check(s.options?.reinforceCombat && s.phase === 2, '未开启增援战斗或非增援阶段')
     const ids           = cmd.ids ?? []
     check(Array.isArray(ids) && ids.length > 0 && new Set(ids).size === ids.length, '请选择待援进攻单位')
+    const waves=ids.map(id=>reserveFor(s,id,cmd.to))
     const attackers = ids.map(id => s.units[id])
     check(attackers.every(u => u && !u.hex && u.steps > 0), '参战单位须为场外待援单位')
     const faction = attackers[0].side
@@ -3008,6 +3069,7 @@ function createFullRules(ctx     ) {
     const atkPow = attackers.reduce((n, u) => n + (u.status >= 2 ? 0 : Math.floor(u.attack / (u.status ? 2 : 1))), 0)
     const defPow = defenders.reduce((n, u) => n + (u.status >= 2 ? 1 : Math.floor(u.defense / (u.status ? 2 : 1))), 0) + (map[to].village ? 1 : 0)
     const col = column(atkPow, defPow, map[to].terrain === 'mountain' ? -1 : 0, s.forts[to] ?? 0)
+    s.reserveUsed=[...(s.reserveUsed??[]),...ids]
     const raw = roll(s)
     const outcome = cell(faction, col, raw)
     add(s, '增援战斗 · ' + to + ' · ' + atkPow + ' 对 ' + defPow + ' · ' + col + ' · 骰 ' + raw + ' · ' + outcome.raw)
@@ -3022,24 +3084,16 @@ function createFullRules(ctx     ) {
       if (u.steps > 0 && outcome.defender.fatigue) addFatigue(s, u, 1, 'combat')
     }
     const cleared = !at(s, to).length
-    if (cleared) {
-      delete s.forts[to]
-      for (const u of attackers) {
-        if (u.steps > 0) {
-          u.hex = to
-          s.queue.bengbu = s.queue.bengbu.filter((x        ) => x !== u.id)
-        }
-      }
-      add(s, '增援战斗清空 ' + to + '，幸存待援部队进场')
-    } else {
-      add(s, '增援战斗未清空 ' + to + '，部队留待援池')
-    }
+    if(cleared)delete s.forts[to]
+    attackers.forEach((u,i)=>finishReserve(s,waves[i],u,cleared?to:undefined))
+    add(s,cleared?'增援战斗清空 '+to+'，幸存待援部队进场':'增援战斗未清空 '+to+'，幸存部队留待援池')
     return { cleared, column: col, roll: raw, result: outcome.raw }
   }
 
   return {
     addFatigue,
     restFull,
+    promotionPairs,reserves,reserveFor,reserveRest,finishReserve,
     promoteMilitia,
     transferXuzhouSupply,
     recordTankKill,
@@ -3165,6 +3219,7 @@ function createCampaign(data     , script           = [], scenarioId = 'scen_3')
         huaiheRetreat: false,
       },
       queue: structuredClone(pack.queue ?? data.queue),
+      reserveUsed: []            ,
       wavesDone: []            ,
       earlyFlankUsed: false,
       reserve35Done: false,
@@ -3408,6 +3463,7 @@ function createCampaign(data     , script           = [], scenarioId = 'scen_3')
       if (s.outcome) return
     }
     if (s.phase === 2) {
+      s.reserveUsed=[]
       if (spec.roll296Threshold && ct >= (spec.roll296FromCampaignTurn ?? 1) && s.queue.reinforcement296.length) {
         const r = roll(s)
         const id = s.queue.reinforcement296[0]
@@ -3467,7 +3523,7 @@ function createCampaign(data     , script           = [], scenarioId = 'scen_3')
   }
 
   // Share the M2 action state machine while keeping scenario scoring and D4 roads.
-  const full=createFullRules({data,map,list,at,dist,zoc,hasSupplyLine,capacity,roll,damage:applyStepLoss,check,add,cell:(f       ,c       ,r       )=>tactics.cell(f,c,r),column:(a       ,d       ,sh=0,ft=0)=>tactics.column(a,d,sh,ft)})
+  const full=createFullRules({pack,spec,get setup(){return setup},occupy:(s    ,u    )=>tactics.occupy(s,u),data,map,list,at,dist,zoc,hasSupplyLine,capacity,roll,damage:applyStepLoss,check,add,cell:(f       ,c       ,r       )=>tactics.cell(f,c,r),column:(a       ,d       ,sh=0,ft=0)=>tactics.column(a,d,sh,ft)})
   const field=createField({data,list,at,side,adjacent,zoc,capacity,hasSupplyLine,check,add,roll,damage:applyStepLoss,addFatigue:full.addFatigue})
   const setup=createOpening({data,start,list,at,capacity,dist,zoc,roll,damage:applyStepLoss,check,add})
   const events=createEvents({data,map,list,at,adjacent,dist,zoc,hasSupplyLine,capacity,roll,damage:applyStepLoss,check,add,spec,breakdown})
@@ -3590,6 +3646,7 @@ function createCampaign(data     , script           = [], scenarioId = 'scen_3')
       case 'promote': full.promoteMilitia(s, cmd.militiaId, cmd.targetId); break
       case 'transferSupply': full.transferXuzhouSupply(s, cmd.formation, cmd.amount ?? 1); break
       case 'restoreTank': full.restorePlaTank(s, cmd.hex); break
+      case 'reserveRest': full.reserveRest(s,cmd.id); break
       case 'reinforceCombat': full.reinforceCombat(s, cmd); break
       case 'transport': events.transportDetach(s, cmd.hex); break
       case 'reorg': events.deployReorg(s, cmd); break
@@ -3599,24 +3656,14 @@ function createCampaign(data     , script           = [], scenarioId = 'scen_3')
         s.truceVotes[cmd.side]=!s.truceVotes[cmd.side]
         add(s,army[cmd.side]+(s.truceVotes[cmd.side]?'宣告休战':'取消休战'))
         break
-      case 'wave': {
-        check(s.phase===2,'增援波次仅限增援阶段')
-        const ct=s.date?.campaignTurn??s.turn
-        const w=(pack.waves??[]).find((x    )=>x.key===cmd.key)
-        check(w && ct>=w.campaignTurn && !s.wavesDone.includes(w.key),'该增援波次尚未抵达或已入场')
-        const target=cmd.hex && w.hexes.includes(cmd.hex)?cmd.hex:w.hexes[0]
+      case 'wave':
+      case 'reinforce': {
+        const w=full.reserveFor(s,cmd.id,cmd.type==='wave'?cmd.hex:'2424')
+        check(w.key===(cmd.type==='wave'?cmd.key:'bengbu'),'非本波次待援单位')
+        const target=cmd.type==='wave'?(cmd.hex??w.hexes[0]):'2424'
         const u=s.units[cmd.id]
-        check(u && !u.hex && w.ids.includes(u.id),'非本波次待援单位')
-        check(!at(s,target).some(x=>x.side!==u.side) && capacity(s,target,[u]),'目标增援格不可放置')
-        u.hex=target
-        if(w.key==='bengbu')s.queue.bengbu=s.queue.bengbu.filter((x       )=>x!==u.id)
-        if(w.vpPenalty && !s.reserve35Done){
-          s.reserve35Done=true;s.vp.PLA-=w.vpPenalty
-          s.ledger.push({id:'reserve35',turn:s.turn,side:'PLA',delta:-w.vpPenalty,clause:'淮6.51'})
-          add(s,'预备第 35 军启用，解放军 VP -'+w.vpPenalty)
-        }
-        add(s,'增援 · '+u.name+' 于 '+target+' 入场')
-        if(w.ids.every((id       )=>s.units[id].hex))s.wavesDone.push(w.key)
+        check(capacity(s,target,[u]),'目标增援格不可放置')
+        full.finishReserve(s,w,u,target)
         break
       }
       case 'earlyFlank': {
@@ -3662,15 +3709,6 @@ function createCampaign(data     , script           = [], scenarioId = 'scen_3')
         add(s, '空投补给 ' + cmd.formation + ' · 骰 ' + r + (r === 6 ? ' 成功' : ' 失败'))
         break
       }
-      case 'reinforce': {
-        check(s.phase === 2 && s.queue.bengbu.includes(cmd.id), '非蚌埠待援单位')
-        const u = s.units[cmd.id]
-        check(!at(s, '2424').some(x => x.side === 'PLA') && capacity(s, '2424', [u]), '蚌埠不可放置')
-        u.hex = '2424'
-        s.queue.bengbu = s.queue.bengbu.filter((x        ) => x !== cmd.id)
-        add(s, '蚌埠增援 · ' + u.name)
-        break
-      }
       default: throw Error('未知命令')
     }
     return s
@@ -3709,11 +3747,15 @@ function createCampaign(data     , script           = [], scenarioId = 'scen_3')
     for (const id of Object.keys(data.units)) {
       if (!Object.hasOwn(s.units, id)) throw Error('缺少单位 ID：' + id)
     }
-    check(s.date?.days===calendar[s.turn-1].days && s.date?.month===calendar[s.turn-1].month,'存档日期不匹配')
+    check(s.date?.days===calendar[s.turn-1].days && s.date?.month===calendar[s.turn-1].month&&
+      (s.date.campaignTurn===undefined||s.date.campaignTurn===calendar[s.turn-1].campaignTurn),'存档日期不匹配')
+    s.date=structuredClone(calendar[s.turn-1])
     check(Array.isArray(s.log)&&Array.isArray(s.ledger)&&Array.isArray(s.formations)&&Array.isArray(s.broken),'存档记录不完整')
     field.migrate(s)
     s.kmtReorgReady=Array.isArray(s.kmtReorgReady)?s.kmtReorgReady:[]
     s.tankTrack=Array.isArray(s.tankTrack)?s.tankTrack:[]
+    s.reserveUsed??=[]
+    check(Array.isArray(s.reserveUsed)&&new Set(s.reserveUsed).size===s.reserveUsed.length&&s.reserveUsed.every((id       )=>s.phase===2&&Object.hasOwn(s.units,id)),'增援行动记录无效')
     s.wavesDone=Array.isArray(s.wavesDone)?s.wavesDone:[]
     s.tempSupplied=Array.isArray(s.tempSupplied)?s.tempSupplied:[]
     s.breakoutHexes=Array.isArray(s.breakoutHexes)?s.breakoutHexes:[]
@@ -3794,6 +3836,7 @@ function safeImportSave(raw        , currentState     , store     , game     ) {
 function createCampaignStorage(db     , game     , scenarioId = game?.scenarioId ?? 'scen_3') {
   // lobster-trace: hh.release.export
   // lobster-trace: hh.release.reject
+  // lobster-trace: hh.preflight.matrix
   // lobster-trace: hh.release.viewer
   // lobster-trace: hh.scenarios.switcher
   const slot = scenarioId === 'scen_3' ? 'huaihai.scen3.v2' : 'huaihai.' + scenarioId + '.v2'
@@ -3824,7 +3867,8 @@ function bootRelease(){
   if(!$('board'))return
   let sid='scen_3'
   const picker=$('scenarioSelect')
-  const lastSid=localStorage.getItem('huaihai.lastScenario')
+  let lastSid
+  try{lastSid=localStorage.getItem('huaihai.lastScenario')}catch{}
   if(lastSid&&window.campaignApi.SCENARIO_SPECS?.[lastSid])sid=lastSid
   else if(picker?.value&&window.campaignApi.SCENARIO_SPECS?.[picker.value])sid=picker.value
   if(picker)picker.value=sid
@@ -3910,9 +3954,13 @@ function bootRelease(){
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
   }
   async function importFile(input){
+    // lobster-trace: hh.preflight.files
     // lobster-trace: hh.release.reject
     const file=input.files[0];if(!file)return
-    const raw=await file.text()
+    const original=s
+    let raw
+    try{raw=await file.text()}catch{note('导入失败，无法读取文件。当前局与旧存档未改动。');input.value='';return}
+    if(s!==original){note('局面已更新，请重新选择存档。');input.value='';return}
     const res=window.campaignApi.safeImportSave(raw,s,db,g)
     if(!res.ok){note('导入失败：'+res.error+'（当前局与旧存档未改动）');input.value='';return}
     s=res.state;fortFrom=selection=pin=null;focusDecision();opt={};rail=false;id=null;to=null;ids=[];ranges={}
@@ -4093,6 +4141,46 @@ function bootRelease(){
     if(!kmt&&(towns.includes(hex)||marked.includes(hex)))html+=btn('mark:'+hex,marked.includes(hex)?'移除占领标记':'添加占领标记','next')
     return html+'<details><summary>定位部队 · '+us.length+' 枚</summary>'+us.map(v=>btn('focus:'+v.id,v.hex+' · '+esc(v.formation+' '+v.name),'next')).join('')+'</details></section>'
   }
+  function reservePanel(){
+    // lobster-trace: hh.preflight.attack
+    // lobster-trace: hh.preflight.promote
+    const waves=g.full.reserves(s),battles=new Map()
+    let entries='',rest=''
+    for(const w of waves){
+      const available=w.ids.filter(k=>!s.reserveUsed?.includes(k))
+      if(!available.length)continue
+      const target=w.hexes.includes(hex)?hex:w.hexes[0]
+      const enemy=h=>g.at(s,h).some(v=>v.side!==w.side)
+      if(s.options.reinforceCombat){
+        for(const h of w.hexes.filter(enemy)){
+          if(!battles.has(h))battles.set(h,[])
+          battles.get(h).push(...available)
+        }
+        if(s.options.fullRules)for(const k of available){
+          const v=s.units[k]
+          if(v.status||v.fatigue)rest+=btn('reserveRest:'+k,'场外休整 · '+esc(v.name),'next')
+        }
+      }
+      entries+='<details class="quick"><summary>'+esc(w.label)+' · '+available.length+' 枚 → '+target+'</summary>'+
+        (w.hexes.length>1?'<p>点地图选择增援格 · '+w.hexes.join('、')+'</p>':'')+
+        (enemy(target)?'<p>敌军占领，无法直接入场。</p>':'')+
+        available.map(k=>btn('wave:'+w.key+':'+k,esc(s.units[k].name)+' → '+target,'next',enemy(target))).join('')+'</details>'
+    }
+    let fights=''
+    for(const [h,team] of battles){
+      const picks=opt.reserveHex===h?opt.reserveIds:[]
+      const stack=picks.map(k=>s.units[k])
+      const small=stack.filter(v=>v.small).length
+      const power=stack.reduce((n,v)=>n+(v.small?0:v.steps),0)
+      fights+='<section class="field"><h3>增援战斗 · '+label(h)+'</h3><p>守军 · '+g.at(s,h).map(v=>esc(v.name)).join('、')+'</p>'+
+        '<p>选定进攻部队 · 兵力 '+power+'/6 · 小单位 '+small+'/3</p>'+
+        btn('reserveFight:'+h,'确认进攻 '+h+'（'+stack.length+' 枚）','primary',!stack.length||small>3||power>6)+
+        team.map(k=>btn('reservePick:'+h+':'+k,(picks.includes(k)?'✓ ':'')+esc(s.units[k].name)+' · 攻 '+s.units[k].attack+' · '+(s.units[k].small?'小单位':'兵 '+s.units[k].steps),'next')).join('')+'</section>'
+    }
+    const promotions=g.full.promotionPairs(s).map(({m,t})=>btn('promote:'+m.id+':'+t.id,
+      '荣升主力 · '+m.hex+' · '+esc(m.name)+' → '+esc(t.name)+'（耗 1 点）','next')).join('')
+    return fights+promotions+rest+entries
+  }
   function renderSidebar(){
     // lobster-trace: hh.session.order
     // lobster-trace: hh.fullrules.ui
@@ -4124,20 +4212,14 @@ function bootRelease(){
     }
     if(s.phase===2){
       const ct=s.date?.campaignTurn??s.turn
-      html+='<h2>增援与补员</h2><p>推进时自动判定第 296 师。蚌埠待援 '+s.queue.bengbu.length+' 枚。</p>'
-      for(const w of (g.pack.waves??[])){
-        if(ct<w.campaignTurn||s.wavesDone?.includes(w.key))continue
-        const pend=w.ids.filter(qid=>!s.units[qid].hex)
-        if(!pend.length)continue
-        html+='<h4>'+esc(w.label)+'（余 '+pend.length+' 枚）</h4>'+pend.slice(0,4).map(qid=>btn('wave:'+w.key+':'+qid,esc(s.units[qid].name)+' → '+(w.hexes.includes(hex)?hex:w.hexes[0]),'next')).join('')
-      }
+      html+='<h2>增援与补员</h2><p>'+(s.queue.reinforcement296.length?'推进时按日历判定第 296 师。':'')+'蚌埠待援 '+s.queue.bengbu.length+' 枚。</p>'
+      html+=reservePanel()
       if(ct===2&&!s.earlyFlankUsed&&(g.pack.earlyFlankEligible??[]).length)html+='<div class="two">'+btn('earlyFlank:中野二纵','二纵提前急进(疲惫)')+btn('earlyFlank:中野六纵','六纵提前急进(疲惫)')+'</div>'
       for(const u of g.list(s).filter(u=>u.type==='militia'&&!u.hex&&(u.returnTurn||!u.steps))){
         html+='<h4>'+esc(u.name)+' · '+(u.returnTurn?'第 '+u.returnTurn+' 回合免费增援':'重建需 1 补员')+'</h4>'
         if(u.returnTurn>s.turn)continue
         html+='<p>全图查看红框补给源，选格后确认。</p>'+btn('rebuild:'+u.id+':'+hex,'在 '+hex+' 入场','next',!g.field.canReturn(s,u,hex))
       }
-      for(const qid of s.queue.bengbu)if(!(g.pack.waves??[]).some(w=>w.key==='bengbu'&&ct>=w.campaignTurn))html+=btn('reinforce:'+qid,'蚌埠入场 · '+esc(s.units[qid].name),'next')
       for(const u of all().filter(x=>x.side==='PLA'&&x.type==='infantry'&&x.steps<x.maxSteps))html+=btn('repair:'+u.id,'补员 '+esc(u.name)+'（耗 2 点）','next',s.replacements<2)
       const plaReorg=g.list(s).filter(u=>!u.hex&&u.side==='PLA'&&u.setup.formation==='整编')
       const plaHq=all().find(u=>u.side==='PLA'&&u.type==='hq')
@@ -4288,7 +4370,24 @@ function bootRelease(){
     if(cmd==='order'){act('order');return}
     if(cmd==='toggleOpt'){optsOpen=true;act('toggleOption',{key:k});return}
     if(cmd==='transport'){act('transport',{hex:k});return}
-    if(cmd==='wave'){act('wave',{key:k,id:dest,hex});return}
+    if(cmd==='wave'){
+      const w=g.full.reserves(s).find(v=>v.key===k)
+      if(w)act('wave',{key:k,id:dest,hex:w.hexes.includes(hex)?hex:w.hexes[0]})
+      return
+    }
+    if(cmd==='reservePick'){
+      const picks=opt.reserveHex===k?opt.reserveIds:[]
+      opt={reserveHex:k,reserveIds:picks.includes(dest)?picks.filter(q=>q!==dest):[...picks,dest]}
+      render();return
+    }
+    if(cmd==='reserveFight'){
+      const team=opt.reserveIds.slice()
+      modal('<h2>进攻 '+label(k)+'？</h2><p>'+team.map(q=>esc(s.units[q].name)).join('、')+'</p><p>掷骰后不可撤销。未清空敌军时，幸存单位留待下回合再进场。</p>',()=>act('reinforceCombat',{to:k,ids:team}));return
+    }
+    if(cmd==='reserveRest'){act('reserveRest',{id:k});return}
+    if(cmd==='promote'){
+      modal('<h2>确认荣升主力？</h2><p>消耗 1 点补员，移除 '+esc(s.units[k].name)+'，使 '+esc(s.units[dest].name)+' 恢复 1 级兵力。</p>',()=>act('promote',{militiaId:k,targetId:dest}));return
+    }
     if(cmd==='earlyFlank'){act('earlyFlank',{formation:k,hex});return}
     if(cmd==='truce'){act('truce',{side:k});return}
     if(cmd==='exitBoard'){act('exitBoard',{id:k});return}
@@ -4374,6 +4473,7 @@ function bootRelease(){
   $('file').onchange=e=>importFile(e.target)
   $('reset').onclick=()=>modal('<h2>开启新的 '+esc(g.spec.title)+' 对局？</h2><p>当前独立存档槽位将被覆盖，请先导出备份。</p>',()=>{s=freshState();fortFrom=selection=pin=null;fitAll=false;center=[2390,1040];zoom=.85;opt={};rail=false;id=to=null;ids=[];hex='2310';sync();render()})
   function openReport(){
+    // lobster-trace: hh.preflight.matrix
     // lobster-trace: hh.session.report
     const winner=s.outcome?(s.outcome.label||(s.outcome.winner==='DRAW'?'平局':g.army[s.outcome.winner]+'获胜')):'进行中'
     const summary='全局 · '+winner+'　解放军 '+s.vp.PLA+' : '+s.vp.KMT+' 蒋军　清算 '+s.liquidation
@@ -4383,7 +4483,7 @@ function bootRelease(){
     }
     const lines=turn=>{
       const scores=s.ledger.filter(e=>e&&(!turn||String(e.turn)===turn)).map(e=>
-        '第 '+e.turn+' 回合 · '+g.army[e.side]+' · '+eventName(e.id)+' +'+e.delta+' VP · '+e.clause)
+        '第 '+e.turn+' 回合 · '+g.army[e.side]+' · '+eventName(e.id)+' '+(e.delta>=0?'+':'')+e.delta+' VP · '+e.clause)
       const events=s.log.filter(t=>!turn||String(t).startsWith('第 '+turn+' 回合'))
       return {scores,events}
     }
@@ -4393,12 +4493,12 @@ function bootRelease(){
       return section('得分来源',scores)+section('行动记录',events.slice().reverse())
     }
     const turns=Array.from({length:s.turn},(_,i)=>'<option value="'+(i+1)+'">第 '+(i+1)+' 回合</option>').join('')
-    modal('<h2>主力对决 · 战报</h2><p class="scoreline">'+esc(summary)+'</p><div class="report-tools"><select id="filterTurn" aria-label="战报回合"><option value="">全部回合</option>'+turns+'</select><button id="downloadReport">导出文本</button></div><div id="reportLines">'+contents('')+'</div>')
+    modal('<h2>'+esc(g.spec.shortTitle)+' · 战报</h2><p class="scoreline">'+esc(summary)+'</p><div class="report-tools"><select id="filterTurn" aria-label="战报回合"><option value="">全部回合</option>'+turns+'</select><button id="downloadReport">导出文本</button></div><div id="reportLines">'+contents('')+'</div>')
     const filter=$('filterTurn')
     filter.onchange=()=>{$('reportLines').innerHTML=contents(filter.value)}
     $('downloadReport').onclick=()=>{
       const turn=filter.value,{scores,events}=lines(turn)
-      const text=['淮海战役 · 主力对决 · '+(turn?'第 '+turn+' 回合':'全部回合'),summary,'','得分来源',...scores,'','行动记录',...events].join('\r\n')
+      const text=['淮海战役 · '+g.spec.shortTitle+' · '+(turn?'第 '+turn+' 回合':'全部回合'),summary,'','得分来源',...scores,'','行动记录',...events].join('\r\n')
       const a=document.createElement('a')
       a.download='淮海战役-战报-'+(turn||'全部')+'.txt'
       a.href=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}))
@@ -4406,11 +4506,13 @@ function bootRelease(){
     }
   }
   $('history').onclick=$('report').onclick=openReport
-  $('help').onclick=()=>modal('<h2>主力对决 · 同机双人</h2><p>1948 年 11 月 11 至 18 日，共四回合。依次推进准备、后勤和增援，按顶栏提示交换操作。红色为解放军，蓝色为蒋军。算子角标表示堆叠数量。</p>'+
+  $('help').onclick=()=>modal('<h2>'+esc(g.spec.shortTitle)+' · 同机双人</h2><p>本局计划 '+(s.maxTurns??g.spec.turns)+' 回合。依次推进准备、后勤和增援，按顶栏提示交换操作。红色为解放军，蓝色为蒋军。算子角标表示堆叠数量。</p>'+
     '<h3>地图和战报</h3><p>输入四位格号或完整地名定位。拖动地图平移，滚轮以鼠标位置缩放。战报按回合筛选，导出文本只包含当前筛选内容和全局总分。继续对局请使用导出存档。</p>'+
     '<h3>移动与交战</h3><p>点己方算子，在右侧选部队，再点亮起的格子预览路线并确认。转入战斗后，点金框敌格或目标列表，选择相邻部队和支援。交给守方确认后，由守方选择支援并掷骰，依提示处理损失、撤退和挺进。结束行动会跳过剩余操作。</p>'+
     '<h3>专项行动</h3><p>展开定位部队，或点地图上的己方单位。政攻须先于本编制移动，目标为相邻孤立蒋军。蒋军指挥部可修工事，工兵可在本格升级。民团可翻面为地方武装，下一行动阶段可移动。蒋军两级单位可扫荡相邻民兵。</p>'+
-    '<h3>结束与续局</h3><p>第四回合结束时结算胜负。解放军控制徐州得 2 分，其他有效重镇每 4 座得 1 分。游戏自动保存，换设备或开新局前可导出存档。</p><p>新局先由蒋军调整预设，再交给解放军。点击驻军卡部署，选择第六、八兵团部队可与同兵团等兵力待援单位交换。红框为占领标记。第 63 军背面数值待核。</p>')
+    '<h3>增援与补员</h3><p>展开已到达的波次，点地图选择增援格。开启增援战斗后，敌占增援格会列出可参战单位。勾选后确认进攻，受阻的参战单位下回合可再尝试。完整规则下，民兵与受损步兵同格可消耗 1 点补员荣升主力。</p>'+
+    '<h3>结束与续局</h3><p>'+esc(g.spec.victoryText)+'。换设备或开新局前可导出存档。</p>'+
+    (g.spec.hasOpening?'<p>蒋军先调整预设，再交给解放军。点击驻军卡部署，选择第六、八兵团部队可与同兵团等兵力待援单位交换。红框为占领标记。第 63 军背面数值待核。</p>':''))
   window.onresize=view
   focusDecision()
   render()

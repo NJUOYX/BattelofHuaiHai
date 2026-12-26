@@ -561,5 +561,5 @@ export function createGame(data,script=[],hooks={}){
     }
     return s
   }
-  return {start,apply,phases,side,enemy,army,stat,list,at,dist,zoc,routes,column,cell,prisoners,odds,supporters,roll,restore,eligible}
+  return {occupy,start,apply,phases,side,enemy,army,stat,list,at,dist,zoc,routes,column,cell,prisoners,odds,supporters,roll,restore,eligible}
 }
