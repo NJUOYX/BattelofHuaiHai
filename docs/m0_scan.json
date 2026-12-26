@@ -1,0 +1,5524 @@
+{
+  "version": "hh.m0.1",
+  "errors": [],
+  "scenarios": [
+    {
+      "id": "scen_1",
+      "errors": [],
+      "references": [
+        {
+          "counterId": "SHEET2_KMT_R00C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C02",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C01",
+          "hex": "3013",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C02",
+          "hex": "3013",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C05",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C07",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C08",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C09",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C01",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C02",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C04",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C05",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C06",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C07",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C08",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C02",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C05",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C04",
+          "hex": "4505",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C06",
+          "hex": "4505",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C01",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C00",
+          "hex": "3406",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C01",
+          "hex": "2617",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C09",
+          "hex": "1808",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C00",
+          "hex": "1808",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C01",
+          "hex": "1808",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C02",
+          "hex": "1709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C03",
+          "hex": "1709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C04",
+          "hex": "1709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C05",
+          "hex": "1608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C06",
+          "hex": "1608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C07",
+          "hex": "1608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C08",
+          "hex": "1509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C09",
+          "hex": "1509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C00",
+          "hex": "1509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C00",
+          "hex": "2710",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C01",
+          "hex": "2710",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C02",
+          "hex": "2810",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C03",
+          "hex": "2810",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C04",
+          "hex": "2910",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C05",
+          "hex": "2910",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C06",
+          "hex": "3009",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C09",
+          "hex": "4206",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C00",
+          "hex": "4206",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C07",
+          "hex": "4206",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C03",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C00",
+          "hex": "3409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C01",
+          "hex": "3409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C02",
+          "hex": "3509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C04",
+          "hex": "3509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C05",
+          "hex": "3608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C06",
+          "hex": "3608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C07",
+          "hex": "3708",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C08",
+          "hex": "3708",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C09",
+          "hex": "3908",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C05",
+          "hex": "1620",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C06",
+          "hex": "1620",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C07",
+          "hex": "1620",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C08",
+          "hex": "1619",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C09",
+          "hex": "1619",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C01",
+          "hex": "4117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C02",
+          "hex": "4117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C03",
+          "hex": "4318",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C04",
+          "hex": "4318",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C05",
+          "hex": "4319",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C06",
+          "hex": "4319",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C07",
+          "hex": "4420",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C06",
+          "hex": "2508",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C07",
+          "hex": "2406",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C08",
+          "hex": "2603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C09",
+          "hex": "2806",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C00",
+          "hex": "2304",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C03",
+          "hex": "0608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C06",
+          "hex": "1503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C07",
+          "hex": "1503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C08",
+          "hex": "1503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C09",
+          "hex": "1605",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C01",
+          "hex": "1605",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C02",
+          "hex": "1605",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C03",
+          "hex": "1404",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C04",
+          "hex": "1404",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C05",
+          "hex": "1404",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C00",
+          "hex": "2201",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C01",
+          "hex": "2201",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C02",
+          "hex": "2201",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C03",
+          "hex": "2502",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C09",
+          "hex": "2502",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C07",
+          "hex": "2502",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C08",
+          "hex": "2702",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C00",
+          "hex": "2702",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C01",
+          "hex": "2702",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C02",
+          "hex": "2902",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C03",
+          "hex": "2902",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C02",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C03",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C04",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C05",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C06",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C07",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C08",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C09",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C00",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C01",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C00",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C01",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C02",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C03",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C04",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C05",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C06",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C07",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C08",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C04",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C05",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C06",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C07",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C04",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C05",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C09",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C00",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C01",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C02",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C03",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C04",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C05",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C08",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C09",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C04",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C05",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C06",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C07",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C04",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C05",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C06",
+          "hex": "4203",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C00",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C01",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C02",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C03",
+          "hex": "3313",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C04",
+          "hex": "3313",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C05",
+          "hex": "3313",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C06",
+          "hex": "3414",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C07",
+          "hex": "3414",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C08",
+          "hex": "3414",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C04",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C05",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C06",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C07",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C00",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C01",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C02",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C03",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C03",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C04",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C05",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C06",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C07",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C01",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C02",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C03",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C08",
+          "hex": "0312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C02",
+          "hex": "0312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C03",
+          "hex": "0312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C06",
+          "hex": "4507",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C07",
+          "hex": "4508",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C08",
+          "hex": "4509",
+          "resolved": true
+        }
+      ],
+      "warnings": [],
+      "allowed": true
+    },
+    {
+      "id": "scen_2",
+      "errors": [],
+      "references": [
+        {
+          "counterId": "SHEET2_KMT_R00C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C02",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C01",
+          "hex": "3013",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C02",
+          "hex": "3013",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C05",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C07",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C08",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C09",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C01",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C02",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C04",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C05",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C06",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C07",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C08",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C02",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C05",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C04",
+          "hex": "4505",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C06",
+          "hex": "4505",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C01",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C00",
+          "hex": "3406",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C01",
+          "hex": "2617",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C09",
+          "hex": "1808",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C00",
+          "hex": "1808",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C01",
+          "hex": "1808",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C02",
+          "hex": "1709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C03",
+          "hex": "1709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C04",
+          "hex": "1709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C05",
+          "hex": "1608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C06",
+          "hex": "1608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C07",
+          "hex": "1608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C08",
+          "hex": "1509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C09",
+          "hex": "1509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C00",
+          "hex": "1509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C00",
+          "hex": "2710",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C01",
+          "hex": "2710",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C02",
+          "hex": "2810",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C03",
+          "hex": "2810",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C04",
+          "hex": "2910",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C05",
+          "hex": "2910",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C06",
+          "hex": "3009",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C09",
+          "hex": "4206",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C00",
+          "hex": "4206",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C07",
+          "hex": "4206",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C03",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C00",
+          "hex": "3409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C01",
+          "hex": "3409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C02",
+          "hex": "3509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C04",
+          "hex": "3509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C05",
+          "hex": "3608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C06",
+          "hex": "3608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C07",
+          "hex": "3708",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C08",
+          "hex": "3708",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C09",
+          "hex": "3908",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C05",
+          "hex": "1620",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C06",
+          "hex": "1620",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C07",
+          "hex": "1620",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C08",
+          "hex": "1619",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C09",
+          "hex": "1619",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C01",
+          "hex": "4117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C02",
+          "hex": "4117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C03",
+          "hex": "4318",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C04",
+          "hex": "4318",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C05",
+          "hex": "4319",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C06",
+          "hex": "4319",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C07",
+          "hex": "4420",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C06",
+          "hex": "2508",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C07",
+          "hex": "2406",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C08",
+          "hex": "2603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C09",
+          "hex": "2806",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C00",
+          "hex": "2304",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C03",
+          "hex": "0608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C06",
+          "hex": "1503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C07",
+          "hex": "1503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C08",
+          "hex": "1503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C09",
+          "hex": "1605",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C01",
+          "hex": "1605",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C02",
+          "hex": "1605",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C03",
+          "hex": "1404",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C04",
+          "hex": "1404",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C05",
+          "hex": "1404",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C00",
+          "hex": "2201",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C01",
+          "hex": "2201",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C02",
+          "hex": "2201",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C03",
+          "hex": "2502",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C09",
+          "hex": "2502",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C07",
+          "hex": "2502",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C08",
+          "hex": "2702",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C00",
+          "hex": "2702",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C01",
+          "hex": "2702",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C02",
+          "hex": "2902",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C03",
+          "hex": "2902",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C02",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C03",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C04",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C05",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C06",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C07",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C08",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C09",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C00",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C01",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C00",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C01",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C02",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C03",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C04",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C05",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C06",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C07",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C08",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C04",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C05",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C06",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C07",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C04",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C05",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C09",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C00",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C01",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C02",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C03",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C04",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C05",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C08",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C09",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C04",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C05",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C06",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C07",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C04",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C05",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C06",
+          "hex": "4203",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C00",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C01",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C02",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C03",
+          "hex": "3313",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C04",
+          "hex": "3313",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C05",
+          "hex": "3313",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C06",
+          "hex": "3414",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C07",
+          "hex": "3414",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C08",
+          "hex": "3414",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C04",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C05",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C06",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C07",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C00",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C01",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C02",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C03",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C03",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C04",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C05",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C06",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C07",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C01",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C02",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C03",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C08",
+          "hex": "0312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C02",
+          "hex": "0312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C03",
+          "hex": "0312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C06",
+          "hex": "4507",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C07",
+          "hex": "4508",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C08",
+          "hex": "4509",
+          "resolved": true
+        }
+      ],
+      "warnings": [],
+      "allowed": true
+    },
+    {
+      "id": "scen_3",
+      "errors": [
+        "scenarios.json scen_3 deployments[106] SHEET1_PLA_R04C06 @3011 禁入",
+        "scenarios.json scen_3 deployments[107] SHEET1_PLA_R04C07 @3011 禁入",
+        "scenarios.json scen_3 deployments[108] SHEET1_PLA_R04C08 @3011 禁入",
+        "scenarios.json scen_3 deployments[109] SHEET1_PLA_R00C04 @3011 禁入",
+        "scenarios.json scen_3 SHEET1_PLA_R00C00 @2608 初设越界 华野七纵指挥部（成钧）",
+        "scenarios.json scen_3 SHEET1_PLA_R00C01 @2608 初设越界 七纵 19/7Z",
+        "scenarios.json scen_3 SHEET1_PLA_R00C02 @2608 初设越界 七纵 20/7Z",
+        "scenarios.json scen_3 SHEET1_PLA_R00C03 @2709 初设越界 七纵 21/7Z",
+        "scenarios.json scen_3 SHEET1_PLA_R04C09 @2709 初设越界 华野十纵指挥部（宋时轮）",
+        "scenarios.json scen_3 SHEET1_PLA_R05C07 @2709 初设越界 十纵 28/10Z",
+        "scenarios.json scen_3 SHEET1_PLA_R01C02 @2611 初设越界 十三纵 38/13Z",
+        "scenarios.json scen_3 SHEET1_PLA_R01C03 @2611 初设越界 十三纵 39/13Z",
+        "scenarios.json scen_3 SHEET1_PLA_R03C06 @2007 初设越界 华野三纵指挥部（孙继先）",
+        "scenarios.json scen_3 SHEET1_PLA_R03C07 @2007 初设越界 三纵 8/3Z",
+        "scenarios.json scen_3 SHEET1_PLA_R03C08 @2007 初设越界 三纵 9/3Z",
+        "scenarios.json scen_3 SHEET1_PLA_R05C09 @2007 初设越界 两广 /LG",
+        "scenarios.json scen_3 SHEET1_PLA_R01C09 @2108 初设越界 渤海 X7/BH",
+        "scenarios.json scen_3 SHEET1_PLA_R07C09 @2108 初设越界 渤海 X11/BH",
+        "scenarios.json scen_3 SHEET1_PLA_R11C04 @2108 初设越界 华野渤海指挥部（袁也烈）",
+        "scenarios.json scen_3 SHEET1_PLA_R08C04 @1413 初设越界 中野一纵指挥部（杨勇）",
+        "scenarios.json scen_3 SHEET1_PLA_R08C05 @1413 初设越界 一纵 1/1Z",
+        "scenarios.json scen_3 SHEET1_PLA_R08C06 @1413 初设越界 一纵 2/1Z",
+        "scenarios.json scen_3 SHEET1_PLA_R08C07 @1413 初设越界 一纵 20/1Z",
+        "scenarios.json scen_3 SHEET1_PLA_R08C00 @1614 初设越界 中野三纵指挥部（陈锡联）",
+        "scenarios.json scen_3 SHEET1_PLA_R08C01 @1614 初设越界 三纵 7/3Z",
+        "scenarios.json scen_3 SHEET1_PLA_R08C02 @1614 初设越界 三纵 8/3Z",
+        "scenarios.json scen_3 SHEET1_PLA_R08C03 @1614 初设越界 三纵 9/3Z",
+        "scenarios.json scen_3 SHEET1_PLA_R09C03 @1815 初设越界 中野四纵指挥部（陈赓）",
+        "scenarios.json scen_3 SHEET1_PLA_R09C04 @1815 初设越界 四纵 10/4Z",
+        "scenarios.json scen_3 SHEET1_PLA_R09C05 @1815 初设越界 四纵 11/4Z",
+        "scenarios.json scen_3 SHEET1_PLA_R09C06 @1815 初设越界 四纵 13/4Z",
+        "scenarios.json scen_3 SHEET1_PLA_R09C07 @1916 初设越界 四纵 22/4Z",
+        "scenarios.json scen_3 SHEET1_PLA_R10C01 @1916 初设越界 中野九纵指挥部（秦基伟）",
+        "scenarios.json scen_3 SHEET1_PLA_R10C02 @1916 初设越界 九纵 26/9Z",
+        "scenarios.json scen_3 SHEET1_PLA_R10C03 @1916 初设越界 九纵 27/9Z",
+        "scenarios.json scen_3 SHEET1_PLA_R10C00 @1122 初设越界 六纵 18/6Z",
+        "scenarios.json scen_3 第六兵团 初设兵力差额 4",
+        "scenarios.json scen_3 第八兵团 初设兵力差额 4",
+        "scenarios.json scen_3 SHEET1_PLA_R05C01 缺少初设 冀鲁豫 D1/JLY",
+        "scenarios.json scen_3 SHEET1_PLA_R05C02 缺少初设 冀鲁豫 D3/JLY",
+        "scenarios.json scen_3 SHEET1_PLA_R05C03 缺少初设 冀鲁豫民兵",
+        "scenarios.json scen_3 SHEET1_PLA_R05C04 缺少初设 冀鲁豫民兵",
+        "scenarios.json scen_3 SHEET1_PLA_R05C05 缺少初设 冀鲁豫民兵",
+        "scenarios.json scen_3 SHEET1_PLA_R07C06 缺少初设 苏北民兵",
+        "scenarios.json scen_3 SHEET1_PLA_R07C07 缺少初设 苏北民兵",
+        "scenarios.json scen_3 SHEET1_PLA_R07C08 缺少初设 苏北民兵",
+        "scenarios.json scen_3 SHEET1_PLA_R10C08 缺少初设 豫皖苏 DL/YWS",
+        "scenarios.json scen_3 SHEET1_PLA_R11C01 缺少初设 陕南 18/SN",
+        "scenarios.json scen_3 SHEET1_PLA_R11C02 缺少初设 豫皖苏民兵",
+        "scenarios.json scen_3 SHEET1_PLA_R11C03 缺少初设 豫皖苏民兵",
+        "scenarios.json scen_3 SHEET1_PLA_R11C05 缺少初设 豫西 DL/YX",
+        "scenarios.json scen_3 SHEET1_PLA_R11C06 缺少初设 豫西民兵",
+        "scenarios.json scen_3 SHEET1_PLA_R11C07 缺少初设 豫西民兵",
+        "scenarios.json scen_3 SHEET1_PLA_R11C08 缺少初设 陕南民兵",
+        "scenarios.json scen_3 SHEET1_PLA_R11C09 缺少初设 陕南民兵",
+        "scenarios.json scen_3 SHEET2_KMT_R04C04 63 军需背面，待核",
+        "scenarios.json scen_3 SHEET2_KMT_R04C05 63 军需背面，待核"
+      ],
+      "references": [
+        {
+          "counterId": "SHEET2_KMT_R00C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C02",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C01",
+          "hex": "2812",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C02",
+          "hex": "2812",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C05",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C07",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C08",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C09",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C01",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C02",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C04",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C05",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C06",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C07",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C08",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C02",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C05",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C01",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C01",
+          "hex": "2617",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C09",
+          "hex": "2410",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C00",
+          "hex": "2410",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C01",
+          "hex": "2410",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C02",
+          "hex": "2510",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C03",
+          "hex": "2510",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C04",
+          "hex": "2510",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C05",
+          "hex": "2409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C06",
+          "hex": "2409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C07",
+          "hex": "2409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C08",
+          "hex": "2311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C09",
+          "hex": "2311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C00",
+          "hex": "2311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C00",
+          "hex": "2510",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C01",
+          "hex": "2510",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C02",
+          "hex": "2510",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C03",
+          "hex": "2511",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C04",
+          "hex": "2511",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C05",
+          "hex": "2511",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C06",
+          "hex": "2411",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C03",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C04",
+          "hex": "3111",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C05",
+          "hex": "3111",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C00",
+          "hex": "2910",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C01",
+          "hex": "2910",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C02",
+          "hex": "2910",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C06",
+          "hex": "2810",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C07",
+          "hex": "2810",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C08",
+          "hex": "2810",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C09",
+          "hex": "2911",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C09",
+          "hex": "2911",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C00",
+          "hex": "2911",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C05",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C06",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C07",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C08",
+          "hex": "2015",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C09",
+          "hex": "2015",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C01",
+          "hex": "4117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C02",
+          "hex": "4117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C03",
+          "hex": "4318",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C04",
+          "hex": "4318",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C05",
+          "hex": "4420",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C06",
+          "hex": "4420",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C07",
+          "hex": "4521",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C00",
+          "hex": "2424",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C00",
+          "hex": "0824",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C01",
+          "hex": "0824",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C02",
+          "hex": "0824",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C03",
+          "hex": "0924",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C04",
+          "hex": "0924",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C05",
+          "hex": "0924",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C06",
+          "hex": "0823",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C07",
+          "hex": "0823",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C08",
+          "hex": "0823",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C09",
+          "hex": "0723",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C08",
+          "hex": "0723",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C09",
+          "hex": "0723",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C00",
+          "hex": "2608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C01",
+          "hex": "2608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C02",
+          "hex": "2608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C03",
+          "hex": "2709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C09",
+          "hex": "2709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C07",
+          "hex": "2709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C08",
+          "hex": "2809",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C00",
+          "hex": "2809",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C01",
+          "hex": "2809",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C02",
+          "hex": "2611",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C03",
+          "hex": "2611",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C02",
+          "hex": "2809",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C03",
+          "hex": "2809",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C04",
+          "hex": "2809",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C05",
+          "hex": "2809",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C06",
+          "hex": "2909",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C07",
+          "hex": "2909",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C08",
+          "hex": "2909",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C09",
+          "hex": "2909",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C00",
+          "hex": "3009",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C01",
+          "hex": "3009",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C00",
+          "hex": "3009",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C01",
+          "hex": "3009",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C02",
+          "hex": "3010",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C03",
+          "hex": "3010",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C04",
+          "hex": "3010",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C05",
+          "hex": "3010",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C06",
+          "hex": "3011",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C07",
+          "hex": "3011",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C08",
+          "hex": "3011",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C04",
+          "hex": "3011",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C05",
+          "hex": "2912",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C06",
+          "hex": "2912",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C07",
+          "hex": "2912",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C04",
+          "hex": "2912",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C05",
+          "hex": "2811",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C09",
+          "hex": "2811",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C00",
+          "hex": "2811",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C01",
+          "hex": "2811",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C02",
+          "hex": "2710",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C03",
+          "hex": "2710",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C04",
+          "hex": "2710",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C05",
+          "hex": "2710",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C08",
+          "hex": "2711",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C09",
+          "hex": "2711",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C04",
+          "hex": "2711",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C05",
+          "hex": "2711",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C06",
+          "hex": "2711",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C07",
+          "hex": "2711",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C04",
+          "hex": "2711",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C05",
+          "hex": "2711",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C06",
+          "hex": "2711",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C06",
+          "hex": "2007",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C07",
+          "hex": "2007",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C08",
+          "hex": "2007",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C09",
+          "hex": "2007",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C09",
+          "hex": "2108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C09",
+          "hex": "2108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C04",
+          "hex": "2108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C00",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C01",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C02",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C03",
+          "hex": "3213",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C04",
+          "hex": "3213",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C05",
+          "hex": "3213",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C06",
+          "hex": "3113",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C07",
+          "hex": "3113",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C08",
+          "hex": "3113",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C04",
+          "hex": "1413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C05",
+          "hex": "1413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C06",
+          "hex": "1413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C07",
+          "hex": "1413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C00",
+          "hex": "1614",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C01",
+          "hex": "1614",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C02",
+          "hex": "1614",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C03",
+          "hex": "1614",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C03",
+          "hex": "1815",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C04",
+          "hex": "1815",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C05",
+          "hex": "1815",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C06",
+          "hex": "1815",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C07",
+          "hex": "1916",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C01",
+          "hex": "1916",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C02",
+          "hex": "1916",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C03",
+          "hex": "1916",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C08",
+          "hex": "0922",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C09",
+          "hex": "0922",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C09",
+          "hex": "0922",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C00",
+          "hex": "1022",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C01",
+          "hex": "1022",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C02",
+          "hex": "1022",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C00",
+          "hex": "1122",
+          "resolved": true
+        }
+      ],
+      "warnings": [
+        "2310 普通堆叠超限，兵力 4，小规模 16，待核工事与初损",
+        "2510 普通堆叠超限，兵力 10，小规模 1，待核工事与初损",
+        "2809 普通堆叠超限，兵力 10，小规模 2，待核工事与初损",
+        "2710 普通堆叠超限，兵力 0，小规模 4，待核工事与初损",
+        "2711 普通堆叠超限，兵力 8，小规模 5，待核工事与初损",
+        "1614 普通堆叠超限，兵力 0，小规模 4，待核工事与初损"
+      ],
+      "allowed": false
+    },
+    {
+      "id": "scen_4",
+      "errors": [],
+      "references": [
+        {
+          "counterId": "SHEET2_KMT_R00C08",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C02",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C07",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C08",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C09",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C01",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C02",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C01",
+          "hex": "2617",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C09",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C01",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C02",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C03",
+          "hex": "2210",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C04",
+          "hex": "2210",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C05",
+          "hex": "2210",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C06",
+          "hex": "2210",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C07",
+          "hex": "2209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C08",
+          "hex": "2209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C09",
+          "hex": "2209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C00",
+          "hex": "2209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C00",
+          "hex": "2410",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C01",
+          "hex": "2410",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C02",
+          "hex": "2410",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C03",
+          "hex": "2409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C04",
+          "hex": "2409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C05",
+          "hex": "2409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C06",
+          "hex": "2411",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C05",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C06",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C07",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C08",
+          "hex": "2309",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C09",
+          "hex": "2309",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C00",
+          "hex": "2018",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C01",
+          "hex": "2018",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C02",
+          "hex": "2018",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C03",
+          "hex": "2018",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C04",
+          "hex": "2019",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C05",
+          "hex": "2019",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C06",
+          "hex": "2019",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C07",
+          "hex": "2019",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C08",
+          "hex": "2119",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R06C09",
+          "hex": "2119",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C08",
+          "hex": "2119",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C09",
+          "hex": "2119",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C00",
+          "hex": "2424",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C01",
+          "hex": "2424",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C02",
+          "hex": "2424",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C03",
+          "hex": "2424",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C04",
+          "hex": "2423",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C05",
+          "hex": "2423",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C06",
+          "hex": "2423",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C07",
+          "hex": "2423",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C08",
+          "hex": "2422",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C09",
+          "hex": "2422",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C06",
+          "hex": "2422",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C00",
+          "hex": "2422",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C01",
+          "hex": "2524",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C02",
+          "hex": "2524",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C04",
+          "hex": "2524",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C05",
+          "hex": "2524",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C01",
+          "hex": "2323",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C02",
+          "hex": "2323",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C03",
+          "hex": "2323",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C04",
+          "hex": "2323",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C06",
+          "hex": "2323",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C01",
+          "hex": "4117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C02",
+          "hex": "4117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C03",
+          "hex": "4318",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C04",
+          "hex": "4318",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C05",
+          "hex": "4420",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C06",
+          "hex": "4420",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C07",
+          "hex": "4521",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C02",
+          "hex": "2012",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C03",
+          "hex": "2012",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C04",
+          "hex": "2012",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C05",
+          "hex": "2012",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C06",
+          "hex": "2112",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C07",
+          "hex": "2112",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C08",
+          "hex": "2112",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C00",
+          "hex": "2112",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C01",
+          "hex": "2212",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C00",
+          "hex": "2212",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C01",
+          "hex": "2212",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C06",
+          "hex": "2212",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C07",
+          "hex": "2312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C08",
+          "hex": "2312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C04",
+          "hex": "2312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C05",
+          "hex": "2312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C06",
+          "hex": "2412",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C07",
+          "hex": "2412",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C04",
+          "hex": "2412",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C05",
+          "hex": "2412",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C09",
+          "hex": "2512",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C09",
+          "hex": "2512",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C09",
+          "hex": "2512",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C09",
+          "hex": "2512",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C04",
+          "hex": "2612",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C08",
+          "hex": "2612",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C09",
+          "hex": "2612",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C04",
+          "hex": "2612",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C05",
+          "hex": "2213",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C06",
+          "hex": "2213",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C07",
+          "hex": "2213",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C01",
+          "hex": "2213",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C02",
+          "hex": "2413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C03",
+          "hex": "2413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C04",
+          "hex": "2413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C05",
+          "hex": "2413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C06",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C07",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C08",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C09",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C02",
+          "hex": "2116",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C03",
+          "hex": "2116",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C04",
+          "hex": "2116",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C05",
+          "hex": "2116",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C00",
+          "hex": "2216",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C01",
+          "hex": "2216",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C02",
+          "hex": "2216",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C03",
+          "hex": "2216",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C09",
+          "hex": "2316",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C07",
+          "hex": "2316",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C08",
+          "hex": "2316",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C00",
+          "hex": "2316",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C01",
+          "hex": "2416",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C02",
+          "hex": "2416",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C03",
+          "hex": "2416",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C00",
+          "hex": "2416",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C01",
+          "hex": "2516",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C02",
+          "hex": "2516",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C03",
+          "hex": "2516",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C04",
+          "hex": "2516",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C05",
+          "hex": "2616",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C06",
+          "hex": "2616",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C07",
+          "hex": "2616",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C08",
+          "hex": "2616",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C00",
+          "hex": "2215",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C01",
+          "hex": "2215",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C02",
+          "hex": "2215",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C03",
+          "hex": "2215",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C04",
+          "hex": "2415",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C05",
+          "hex": "2415",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C00",
+          "hex": "1818",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C01",
+          "hex": "1818",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C02",
+          "hex": "1818",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C03",
+          "hex": "1818",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C04",
+          "hex": "1819",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C05",
+          "hex": "1819",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C06",
+          "hex": "1819",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C07",
+          "hex": "1819",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C08",
+          "hex": "1920",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C09",
+          "hex": "1920",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C00",
+          "hex": "1920",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C01",
+          "hex": "1920",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C02",
+          "hex": "2021",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C03",
+          "hex": "2021",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C04",
+          "hex": "2021",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C05",
+          "hex": "2021",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C06",
+          "hex": "2220",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C07",
+          "hex": "2220",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C00",
+          "hex": "2220",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C01",
+          "hex": "2220",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C02",
+          "hex": "2218",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C03",
+          "hex": "2218",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C04",
+          "hex": "2218",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C05",
+          "hex": "2218",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C06",
+          "hex": "1917",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C08",
+          "hex": "1917",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C09",
+          "hex": "1917",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C01",
+          "hex": "1917",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C02",
+          "hex": "2117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C03",
+          "hex": "2117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C05",
+          "hex": "2117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C06",
+          "hex": "2117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C07",
+          "hex": "2117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C08",
+          "hex": "2117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C09",
+          "hex": "2117",
+          "resolved": true
+        }
+      ],
+      "warnings": [],
+      "allowed": true
+    },
+    {
+      "id": "scen_5",
+      "errors": [],
+      "references": [
+        {
+          "counterId": "SHEET2_KMT_R00C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C02",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C01",
+          "hex": "3013",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C02",
+          "hex": "3013",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C05",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C07",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C08",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C09",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C01",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C02",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C04",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C05",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C06",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C07",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C08",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C02",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C05",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C04",
+          "hex": "4505",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C06",
+          "hex": "4505",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C01",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C00",
+          "hex": "3406",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C01",
+          "hex": "2617",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C09",
+          "hex": "1808",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C00",
+          "hex": "1808",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C01",
+          "hex": "1808",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C02",
+          "hex": "1709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C03",
+          "hex": "1709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C04",
+          "hex": "1709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C05",
+          "hex": "1608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C06",
+          "hex": "1608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C07",
+          "hex": "1608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C08",
+          "hex": "1509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C09",
+          "hex": "1509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C00",
+          "hex": "1509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C00",
+          "hex": "2710",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C01",
+          "hex": "2710",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C02",
+          "hex": "2810",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C03",
+          "hex": "2810",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C04",
+          "hex": "2910",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C05",
+          "hex": "2910",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C06",
+          "hex": "3009",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C09",
+          "hex": "4206",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C00",
+          "hex": "4206",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C07",
+          "hex": "4206",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C03",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C00",
+          "hex": "3409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C01",
+          "hex": "3409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C02",
+          "hex": "3509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C04",
+          "hex": "3509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C05",
+          "hex": "3608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C06",
+          "hex": "3608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C07",
+          "hex": "3708",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C08",
+          "hex": "3708",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C09",
+          "hex": "3908",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C05",
+          "hex": "1620",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C06",
+          "hex": "1620",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C07",
+          "hex": "1620",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C08",
+          "hex": "1619",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C09",
+          "hex": "1619",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C01",
+          "hex": "4117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C02",
+          "hex": "4117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C03",
+          "hex": "4318",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C04",
+          "hex": "4318",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C05",
+          "hex": "4319",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C06",
+          "hex": "4319",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C07",
+          "hex": "4420",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C06",
+          "hex": "2508",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C07",
+          "hex": "2406",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C08",
+          "hex": "2603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C09",
+          "hex": "2806",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C00",
+          "hex": "2304",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C03",
+          "hex": "0608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C06",
+          "hex": "1503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C07",
+          "hex": "1503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C08",
+          "hex": "1503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C09",
+          "hex": "1605",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C01",
+          "hex": "1605",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C02",
+          "hex": "1605",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C03",
+          "hex": "1404",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C04",
+          "hex": "1404",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C05",
+          "hex": "1404",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C00",
+          "hex": "2201",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C01",
+          "hex": "2201",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C02",
+          "hex": "2201",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C03",
+          "hex": "2502",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C09",
+          "hex": "2502",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C07",
+          "hex": "2502",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C08",
+          "hex": "2702",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C00",
+          "hex": "2702",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C01",
+          "hex": "2702",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C02",
+          "hex": "2902",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C03",
+          "hex": "2902",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C02",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C03",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C04",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C05",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C06",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C07",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C08",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C09",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C00",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C01",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C00",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C01",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C02",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C03",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C04",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C05",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C06",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C07",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C08",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C04",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C05",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C06",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C07",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C04",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C05",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C09",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C00",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C01",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C02",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C03",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C04",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C05",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C08",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C09",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C04",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C05",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C06",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C07",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C04",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C05",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C06",
+          "hex": "4203",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C00",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C01",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C02",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C03",
+          "hex": "3313",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C04",
+          "hex": "3313",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C05",
+          "hex": "3313",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C06",
+          "hex": "3414",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C07",
+          "hex": "3414",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C08",
+          "hex": "3414",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C04",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C05",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C06",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C07",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C00",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C01",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C02",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C03",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C03",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C04",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C05",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C06",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C07",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C01",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C02",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C03",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C08",
+          "hex": "0312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C02",
+          "hex": "0312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C03",
+          "hex": "0312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C06",
+          "hex": "4507",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C07",
+          "hex": "4508",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C08",
+          "hex": "4509",
+          "resolved": true
+        }
+      ],
+      "warnings": [],
+      "allowed": true
+    },
+    {
+      "id": "scen_6",
+      "errors": [],
+      "references": [
+        {
+          "counterId": "SHEET2_KMT_R00C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C02",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C01",
+          "hex": "3013",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C02",
+          "hex": "3013",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C05",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C07",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C08",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C09",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C01",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C02",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C04",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C05",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C06",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C07",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R10C08",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C02",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C05",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C03",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C04",
+          "hex": "4505",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C06",
+          "hex": "4505",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C01",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R11C00",
+          "hex": "3406",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C01",
+          "hex": "2617",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C09",
+          "hex": "1808",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C00",
+          "hex": "1808",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C01",
+          "hex": "1808",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C02",
+          "hex": "1709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C03",
+          "hex": "1709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C04",
+          "hex": "1709",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C05",
+          "hex": "1608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C06",
+          "hex": "1608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C07",
+          "hex": "1608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C08",
+          "hex": "1509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R01C09",
+          "hex": "1509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C00",
+          "hex": "1509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C00",
+          "hex": "2710",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C01",
+          "hex": "2710",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C02",
+          "hex": "2810",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C03",
+          "hex": "2810",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C04",
+          "hex": "2910",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C05",
+          "hex": "2910",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C06",
+          "hex": "3009",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R05C09",
+          "hex": "4206",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R09C00",
+          "hex": "4206",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R00C07",
+          "hex": "4206",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C03",
+          "hex": "2016",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C00",
+          "hex": "3409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C01",
+          "hex": "3409",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C02",
+          "hex": "3509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C04",
+          "hex": "3509",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C05",
+          "hex": "3608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C06",
+          "hex": "3608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C07",
+          "hex": "3708",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C08",
+          "hex": "3708",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R04C09",
+          "hex": "3908",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R03C00",
+          "hex": "2310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C05",
+          "hex": "1620",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C06",
+          "hex": "1620",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C07",
+          "hex": "1620",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C08",
+          "hex": "1619",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R02C09",
+          "hex": "1619",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C01",
+          "hex": "4117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C02",
+          "hex": "4117",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C03",
+          "hex": "4318",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C04",
+          "hex": "4318",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C05",
+          "hex": "4319",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C06",
+          "hex": "4319",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C07",
+          "hex": "4420",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C06",
+          "hex": "2508",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C07",
+          "hex": "2406",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C08",
+          "hex": "2603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C09",
+          "hex": "2806",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R08C00",
+          "hex": "2304",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET2_KMT_R07C03",
+          "hex": "0608",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C06",
+          "hex": "1503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C07",
+          "hex": "1503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C08",
+          "hex": "1503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C09",
+          "hex": "1605",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C01",
+          "hex": "1605",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C02",
+          "hex": "1605",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C03",
+          "hex": "1404",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C04",
+          "hex": "1404",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C05",
+          "hex": "1404",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C00",
+          "hex": "2201",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C01",
+          "hex": "2201",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C02",
+          "hex": "2201",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C03",
+          "hex": "2502",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C09",
+          "hex": "2502",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C07",
+          "hex": "2502",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R05C08",
+          "hex": "2702",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C00",
+          "hex": "2702",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C01",
+          "hex": "2702",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C02",
+          "hex": "2902",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C03",
+          "hex": "2902",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C02",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C03",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C04",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C05",
+          "hex": "3103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C06",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C07",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C08",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C09",
+          "hex": "3303",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C00",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C01",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C00",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C01",
+          "hex": "3402",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C02",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C03",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C04",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C05",
+          "hex": "3503",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C06",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C07",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R04C08",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C04",
+          "hex": "3603",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C05",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C06",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C07",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C04",
+          "hex": "3703",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C05",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R03C09",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C00",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C01",
+          "hex": "3803",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C02",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C03",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C04",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C05",
+          "hex": "3904",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C08",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R00C09",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C04",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C05",
+          "hex": "4003",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C06",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R01C07",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C04",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C05",
+          "hex": "4103",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C06",
+          "hex": "4203",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C00",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C01",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C02",
+          "hex": "3413",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R02C03",
+          "hex": "3313",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C04",
+          "hex": "3313",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C05",
+          "hex": "3313",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C06",
+          "hex": "3414",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C07",
+          "hex": "3414",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R06C08",
+          "hex": "3414",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C04",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C05",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C06",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C07",
+          "hex": "0108",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C00",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C01",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C02",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R08C03",
+          "hex": "0209",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C03",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C04",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C05",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C06",
+          "hex": "0310",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R09C07",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C01",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C02",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C03",
+          "hex": "0311",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R10C08",
+          "hex": "0312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C02",
+          "hex": "0312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R11C03",
+          "hex": "0312",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C06",
+          "hex": "4507",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C07",
+          "hex": "4508",
+          "resolved": true
+        },
+        {
+          "counterId": "SHEET1_PLA_R07C08",
+          "hex": "4509",
+          "resolved": true
+        }
+      ],
+      "warnings": [],
+      "allowed": true
+    }
+  ],
+  "roster": {
+    "initial": [
+      "SHEET1_PLA_R00C00",
+      "SHEET1_PLA_R00C01",
+      "SHEET1_PLA_R00C02",
+      "SHEET1_PLA_R00C03",
+      "SHEET1_PLA_R00C04",
+      "SHEET1_PLA_R00C05",
+      "SHEET1_PLA_R00C06",
+      "SHEET1_PLA_R00C07",
+      "SHEET1_PLA_R00C08",
+      "SHEET1_PLA_R00C09",
+      "SHEET1_PLA_R01C00",
+      "SHEET1_PLA_R01C01",
+      "SHEET1_PLA_R01C02",
+      "SHEET1_PLA_R01C03",
+      "SHEET1_PLA_R01C04",
+      "SHEET1_PLA_R01C05",
+      "SHEET1_PLA_R01C06",
+      "SHEET1_PLA_R01C07",
+      "SHEET1_PLA_R01C09",
+      "SHEET1_PLA_R02C00",
+      "SHEET1_PLA_R02C01",
+      "SHEET1_PLA_R02C02",
+      "SHEET1_PLA_R02C03",
+      "SHEET1_PLA_R02C04",
+      "SHEET1_PLA_R02C05",
+      "SHEET1_PLA_R02C06",
+      "SHEET1_PLA_R02C07",
+      "SHEET1_PLA_R02C08",
+      "SHEET1_PLA_R02C09",
+      "SHEET1_PLA_R03C00",
+      "SHEET1_PLA_R03C01",
+      "SHEET1_PLA_R03C02",
+      "SHEET1_PLA_R03C03",
+      "SHEET1_PLA_R03C04",
+      "SHEET1_PLA_R03C05",
+      "SHEET1_PLA_R03C06",
+      "SHEET1_PLA_R03C07",
+      "SHEET1_PLA_R03C08",
+      "SHEET1_PLA_R03C09",
+      "SHEET1_PLA_R04C00",
+      "SHEET1_PLA_R04C01",
+      "SHEET1_PLA_R04C02",
+      "SHEET1_PLA_R04C03",
+      "SHEET1_PLA_R04C04",
+      "SHEET1_PLA_R04C05",
+      "SHEET1_PLA_R04C06",
+      "SHEET1_PLA_R04C07",
+      "SHEET1_PLA_R04C08",
+      "SHEET1_PLA_R04C09",
+      "SHEET1_PLA_R05C01",
+      "SHEET1_PLA_R05C02",
+      "SHEET1_PLA_R05C03",
+      "SHEET1_PLA_R05C04",
+      "SHEET1_PLA_R05C05",
+      "SHEET1_PLA_R05C07",
+      "SHEET1_PLA_R05C08",
+      "SHEET1_PLA_R05C09",
+      "SHEET1_PLA_R06C00",
+      "SHEET1_PLA_R06C01",
+      "SHEET1_PLA_R06C02",
+      "SHEET1_PLA_R06C04",
+      "SHEET1_PLA_R06C05",
+      "SHEET1_PLA_R06C06",
+      "SHEET1_PLA_R06C07",
+      "SHEET1_PLA_R06C08",
+      "SHEET1_PLA_R07C03",
+      "SHEET1_PLA_R07C04",
+      "SHEET1_PLA_R07C05",
+      "SHEET1_PLA_R07C06",
+      "SHEET1_PLA_R07C07",
+      "SHEET1_PLA_R07C08",
+      "SHEET1_PLA_R07C09",
+      "SHEET1_PLA_R08C00",
+      "SHEET1_PLA_R08C01",
+      "SHEET1_PLA_R08C02",
+      "SHEET1_PLA_R08C03",
+      "SHEET1_PLA_R08C04",
+      "SHEET1_PLA_R08C05",
+      "SHEET1_PLA_R08C06",
+      "SHEET1_PLA_R08C07",
+      "SHEET1_PLA_R08C08",
+      "SHEET1_PLA_R08C09",
+      "SHEET1_PLA_R09C00",
+      "SHEET1_PLA_R09C01",
+      "SHEET1_PLA_R09C02",
+      "SHEET1_PLA_R09C03",
+      "SHEET1_PLA_R09C04",
+      "SHEET1_PLA_R09C05",
+      "SHEET1_PLA_R09C06",
+      "SHEET1_PLA_R09C07",
+      "SHEET1_PLA_R10C00",
+      "SHEET1_PLA_R10C01",
+      "SHEET1_PLA_R10C02",
+      "SHEET1_PLA_R10C03",
+      "SHEET1_PLA_R10C04",
+      "SHEET1_PLA_R10C05",
+      "SHEET1_PLA_R10C06",
+      "SHEET1_PLA_R10C08",
+      "SHEET1_PLA_R10C09",
+      "SHEET1_PLA_R11C01",
+      "SHEET1_PLA_R11C02",
+      "SHEET1_PLA_R11C03",
+      "SHEET1_PLA_R11C04",
+      "SHEET1_PLA_R11C05",
+      "SHEET1_PLA_R11C06",
+      "SHEET1_PLA_R11C07",
+      "SHEET1_PLA_R11C08",
+      "SHEET1_PLA_R11C09",
+      "SHEET2_KMT_R00C00",
+      "SHEET2_KMT_R00C01",
+      "SHEET2_KMT_R00C02",
+      "SHEET2_KMT_R00C09",
+      "SHEET2_KMT_R01C00",
+      "SHEET2_KMT_R01C01",
+      "SHEET2_KMT_R01C02",
+      "SHEET2_KMT_R01C03",
+      "SHEET2_KMT_R01C04",
+      "SHEET2_KMT_R01C05",
+      "SHEET2_KMT_R01C06",
+      "SHEET2_KMT_R01C07",
+      "SHEET2_KMT_R01C08",
+      "SHEET2_KMT_R01C09",
+      "SHEET2_KMT_R02C00",
+      "SHEET2_KMT_R02C01",
+      "SHEET2_KMT_R02C02",
+      "SHEET2_KMT_R02C03",
+      "SHEET2_KMT_R02C05",
+      "SHEET2_KMT_R02C06",
+      "SHEET2_KMT_R02C07",
+      "SHEET2_KMT_R02C08",
+      "SHEET2_KMT_R02C09",
+      "SHEET2_KMT_R03C00",
+      "SHEET2_KMT_R04C00",
+      "SHEET2_KMT_R04C01",
+      "SHEET2_KMT_R04C02",
+      "SHEET2_KMT_R04C03",
+      "SHEET2_KMT_R04C04",
+      "SHEET2_KMT_R04C05",
+      "SHEET2_KMT_R04C06",
+      "SHEET2_KMT_R04C07",
+      "SHEET2_KMT_R04C08",
+      "SHEET2_KMT_R04C09",
+      "SHEET2_KMT_R05C00",
+      "SHEET2_KMT_R05C01",
+      "SHEET2_KMT_R05C02",
+      "SHEET2_KMT_R05C03",
+      "SHEET2_KMT_R05C04",
+      "SHEET2_KMT_R05C05",
+      "SHEET2_KMT_R05C06",
+      "SHEET2_KMT_R05C09",
+      "SHEET2_KMT_R06C00",
+      "SHEET2_KMT_R06C01",
+      "SHEET2_KMT_R06C02",
+      "SHEET2_KMT_R06C03",
+      "SHEET2_KMT_R06C04",
+      "SHEET2_KMT_R06C05",
+      "SHEET2_KMT_R06C06",
+      "SHEET2_KMT_R06C07",
+      "SHEET2_KMT_R06C08",
+      "SHEET2_KMT_R06C09",
+      "SHEET2_KMT_R08C01",
+      "SHEET2_KMT_R08C02",
+      "SHEET2_KMT_R08C03",
+      "SHEET2_KMT_R08C04",
+      "SHEET2_KMT_R08C05",
+      "SHEET2_KMT_R08C06",
+      "SHEET2_KMT_R08C07",
+      "SHEET2_KMT_R08C08",
+      "SHEET2_KMT_R08C09",
+      "SHEET2_KMT_R09C00",
+      "SHEET2_KMT_R09C05",
+      "SHEET2_KMT_R09C07",
+      "SHEET2_KMT_R09C08",
+      "SHEET2_KMT_R09C09",
+      "SHEET2_KMT_R10C00",
+      "SHEET2_KMT_R10C01",
+      "SHEET2_KMT_R10C02",
+      "SHEET2_KMT_R10C03",
+      "SHEET2_KMT_R10C04",
+      "SHEET2_KMT_R10C05",
+      "SHEET2_KMT_R10C06",
+      "SHEET2_KMT_R10C07",
+      "SHEET2_KMT_R10C08",
+      "SHEET2_KMT_R11C01",
+      "SHEET2_KMT_R11C02",
+      "SHEET2_KMT_R11C03",
+      "SHEET2_KMT_R11C05"
+    ],
+    "missing": [
+      "SHEET1_PLA_R05C01",
+      "SHEET1_PLA_R05C02",
+      "SHEET1_PLA_R05C03",
+      "SHEET1_PLA_R05C04",
+      "SHEET1_PLA_R05C05",
+      "SHEET1_PLA_R07C06",
+      "SHEET1_PLA_R07C07",
+      "SHEET1_PLA_R07C08",
+      "SHEET1_PLA_R10C08",
+      "SHEET1_PLA_R11C01",
+      "SHEET1_PLA_R11C02",
+      "SHEET1_PLA_R11C03",
+      "SHEET1_PLA_R11C05",
+      "SHEET1_PLA_R11C06",
+      "SHEET1_PLA_R11C07",
+      "SHEET1_PLA_R11C08",
+      "SHEET1_PLA_R11C09"
+    ],
+    "removed": [
+      "SHEET2_KMT_R07C03",
+      "SHEET2_KMT_R07C06",
+      "SHEET2_KMT_R07C07",
+      "SHEET2_KMT_R07C08",
+      "SHEET2_KMT_R07C09",
+      "SHEET2_KMT_R08C00",
+      "SHEET2_KMT_R11C00",
+      "SHEET2_KMT_R11C04",
+      "SHEET2_KMT_R11C06"
+    ],
+    "reserve": [
+      "SHEET1_PLA_R01C08",
+      "SHEET1_PLA_R05C00",
+      "SHEET1_PLA_R05C06",
+      "SHEET1_PLA_R06C03",
+      "SHEET1_PLA_R06C09",
+      "SHEET1_PLA_R07C00",
+      "SHEET1_PLA_R07C01",
+      "SHEET1_PLA_R07C02",
+      "SHEET1_PLA_R10C07",
+      "SHEET1_PLA_R11C00",
+      "SHEET2_KMT_R00C03",
+      "SHEET2_KMT_R00C04",
+      "SHEET2_KMT_R00C07",
+      "SHEET2_KMT_R00C08",
+      "SHEET2_KMT_R02C04",
+      "SHEET2_KMT_R05C07",
+      "SHEET2_KMT_R05C08"
+    ],
+    "candidates": [
+      "SHEET2_KMT_R00C06",
+      "SHEET2_KMT_R03C01",
+      "SHEET2_KMT_R03C02",
+      "SHEET2_KMT_R03C03",
+      "SHEET2_KMT_R03C04",
+      "SHEET2_KMT_R03C05",
+      "SHEET2_KMT_R03C06",
+      "SHEET2_KMT_R03C07",
+      "SHEET2_KMT_R03C08",
+      "SHEET2_KMT_R03C09",
+      "SHEET2_KMT_R07C00",
+      "SHEET2_KMT_R07C01",
+      "SHEET2_KMT_R07C02",
+      "SHEET2_KMT_R07C04",
+      "SHEET2_KMT_R07C05"
+    ],
+    "shortfall": {
+      "第六兵团": 4,
+      "第八兵团": 4
+    },
+    "armor": [
+      "SHEET2_KMT_R09C01",
+      "SHEET2_KMT_R09C02",
+      "SHEET2_KMT_R09C03",
+      "SHEET2_KMT_R09C04",
+      "SHEET2_KMT_R09C06"
+    ],
+    "reinforcement296": [
+      "SHEET2_KMT_R00C05"
+    ],
+    "backRequired": [
+      "SHEET2_KMT_R04C04",
+      "SHEET2_KMT_R04C05"
+    ]
+  }
+}

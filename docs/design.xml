@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<design id="hh">
+  <capability id="hh.data" title="数据准入">
+    <requirement id="hh.data.refs" source="P1" work="WA" test="T.data.refs">
+      <statement>检查每套剧本的算子引用。</statement>
+      <acceptance>分别载入六套剧本，再把首条 counterId 改为 missing，原有引用逐条报告，变体必须定位剧本和第一个错误 ID 并阻止该剧本开局。</acceptance>
+    </requirement>
+    <requirement id="hh.data.unique" source="P1" work="WA" test="T.data.unique">
+      <statement>同一实体只能部署一次。</statement>
+      <acceptance>复制剧本 3 首条部署至另一合法格，报告两条位置并拒绝开局。</acceptance>
+    </requirement>
+    <requirement id="hh.data.grid" source="P1" work="WA" test="T.data.grid">
+      <statement>保持四位格号及双向邻接。</statement>
+      <acceptance>读取 0824，再删除它的一条反向邻接，原格号仍为字符串 0824，变体明确指出断开的两格。</acceptance>
+    </requirement>
+    <requirement id="hh.data.tables" source="P1" work="WA" test="T.data.tables">
+      <statement>拒绝缺项的战斗表。</statement>
+      <acceptance>删除蒋军表骰点 6 的 2/1 单元格，数据检查报阵营、列和骰点，禁止以零损失代替。</acceptance>
+    </requirement>
+    <requirement id="hh.data.edges" source="基7.2" work="WA" test="T.data.edges">
+      <statement>核对双端边属性。</statement>
+      <acceptance>删除 0003 南向河边标记，保留全局边，定位 0003 与 0004 并阻止共享地图使用。</acceptance>
+    </requirement>
+    <requirement id="hh.data.units" source="基4.1／淮4.24" work="WA" test="T.data.units">
+      <statement>核对算子身份和编制，区分正面数据与缺失背面。</statement>
+      <acceptance>清空一枚部队编制，再单独检查第 63 军，缺编制阻止加载，未提供背面值的第 63 军逐枚列为待核，不推算背面。</acceptance>
+    </requirement>
+    <requirement id="hh.data.placement" source="基7.11／淮4.3" work="WA" test="T.data.placement">
+      <statement>拒绝不可通行格或敌我同格的预设。</statement>
+      <acceptance>读取剧本 3 的 3011，并将另一剧本双方首枚移到同一可通行格，分别报告禁入及冲突格，仅拒绝受影响预设。</acceptance>
+    </requirement>
+    <requirement id="hh.data.roster" source="淮4.2–4.52" work="WA" test="T.data.roster">
+      <statement>按剧本 3 规则区分在场、移除与增援。</statement>
+      <acceptance>核查两兵团任选兵力、181 师、装甲及 296 师，第六和第八兵团各缺 4 点初设时报告差额，181 师归移除，五枚 ZJ 和 296 师分别归待援，未满足名单禁止采用预设。</acceptance>
+    </requirement>
+    <requirement id="hh.data.input" source="P1" work="WA" test="T.data.input">
+      <statement>阻止残缺输入静默通过。</statement>
+      <acceptance>删除剧本或破坏地图 JSON，给出缺失 ID 或文件名，禁止使用不完整数据。</acceptance>
+    </requirement>
+    <requirement id="hh.data.zones" source="淮4.21–4.33／基4.3" work="WA" test="T.data.zones">
+      <statement>筛查剧本 3 固定位置、区域与普通堆叠上限。</statement>
+      <acceptance>核对中野一纵 1413、徐州 2310 和 238 师 2617，再将 238 师移到 2618，报告一纵越界及徐州超限风险，仅变体报告 238 师越界。</acceptance>
+    </requirement>
+    <requirement id="hh.data.report" source="P1" work="WA" test="T.data.report">
+      <statement>从项目根目录生成机器可读差异表，区分共享数据错误和预设隔离。</statement>
+      <acceptance>对原始数据运行扫描，输出六剧本及完整引用，因剧本 3 被隔离返回 1。共享输入失败返回 2，全通过返回 0。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.play" title="试玩与命令">
+    <requirement id="hh.play.select" source="P2" work="WB" test="T.play.select">
+      <statement>区分同格算子。</statement>
+      <acceptance>在试玩格叠放甲乙，选乙并预览后取消，面板选中乙，取消后两枚位置及随机游标不变。</acceptance>
+    </requirement>
+    <requirement id="hh.play.move" source="基7.2" work="WB" test="T.play.move">
+      <statement>沿道路移动。</statement>
+      <acceptance>甲有 3 点移动力，经一段无敌控道路至空格，甲到达并余 2 点，乙留原格。</acceptance>
+    </requirement>
+    <requirement id="hh.play.combat" source="基8.2、8.4／表" work="WB" test="T.play.combat">
+      <statement>结算一次相邻进攻。</statement>
+      <acceptance>无修正解放军攻 6 对防 3，骰 1，日志显示 2/1、骰 1、结果 1/0，攻方损 1，守方无损。</acceptance>
+    </requirement>
+    <requirement id="hh.play.handoff" source="P2" work="WB" test="T.play.handoff">
+      <statement>交接操作权。</statement>
+      <acceptance>交接给蒋军后尝试操作解放军移动，提示非当前阵营，棋盘不变。</acceptance>
+    </requirement>
+    <requirement id="hh.play.stale" source="P2" work="WB" test="T.play.stale">
+      <statement>防止重复提交。</statement>
+      <acceptance>以相同版本连续提交同一合法移动两次，后一条返回 STALE，移动与扣费各一次。</acceptance>
+    </requirement>
+    <requirement id="hh.play.guard" source="P2／基8.1" work="WB" test="T.play.guard">
+      <statement>拦截演练外命令。</statement>
+      <acceptance>尝试越阶段、非相邻、重复选人或缺少目标，返回 RULE，状态和骰序列不变。</acceptance>
+    </requirement>
+    <requirement id="hh.play.effects" source="基8.4" work="WB" test="T.play.effects">
+      <statement>按表落实疲惫与撤退。</statement>
+      <acceptance>红方双单位攻 6 对防 3 骰 3，先选攻方单位损 1，守方疲惫并退至 2811，战报可核对。</acceptance>
+    </requirement>
+    <requirement id="hh.play.reply" source="P2／基8.2" work="WB" test="T.play.reply">
+      <statement>交接后蓝方可独立完成战斗。</statement>
+      <acceptance>蒋军双单位攻 8 对防 4 骰 6，按蒋军表 1/2 执行，守方移除，进入演练总结，拒绝追加命令。</acceptance>
+    </requirement>
+    <requirement id="hh.play.bundle" source="P4" work="WB" test="T.play.bundle">
+      <statement>仅打包经核验的独立局面。</statement>
+      <acceptance>从原数据构建并在无服务器环境载入，再破坏道路或战斗表，离线包可启动，错误输入拒绝构建。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.turn" title="阶段与编制">
+    <requirement id="hh.turn.command" source="基5.1" work="WC" test="T.turn.command">
+      <statement>指挥部损失。</statement>
+      <acceptance>移除指挥部后尝试休整下属，所属部队持续失能，拒绝休整。</acceptance>
+    </requirement>
+    <requirement id="hh.turn.order" source="基3.0" work="WC" test="T.turn.order">
+      <statement>基础规则按八阶段循环。</statement>
+      <acceptance>第一回合从准备起依次完成全部选择并结束各阶段，顺序为准备、后勤、增援、解一、蒋一、解二、蒋二、结束，随后进入第二回合准备。</acceptance>
+    </requirement>
+    <requirement id="hh.turn.formation" source="基3.42" work="WC" test="T.turn.formation">
+      <statement>解放军按编制二选一。</statement>
+      <acceptance>同编制甲已移动，转战斗后乙尝试进攻，乙被拒，另一个未移动编制可进攻。</acceptance>
+    </requirement>
+    <requirement id="hh.turn.independent" source="基3.42" work="WC" test="T.turn.independent">
+      <statement>直属单位独立选择。</statement>
+      <acceptance>其他编制移动后让未行动的无色直属单位发起合法战斗，允许宣告。</acceptance>
+    </requirement>
+    <requirement id="hh.turn.sequence" source="基3.42" work="WC" test="T.turn.sequence">
+      <statement>战斗开始后不可恢复移动。</statement>
+      <acceptance>解放军本阶段完成首次战斗后尝试移动未行动编制，拒绝且保留战斗结果。</acceptance>
+    </requirement>
+    <requirement id="hh.turn.kmt" source="基3.41／D1" work="WC" test="T.turn.kmt">
+      <statement>限制蒋军行动类型。</statement>
+      <acceptance>对同一具备条件单位分别尝试第一阶段移动和第二阶段进攻，均被拒，第一阶段进攻和第二阶段移动可用。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.move" title="移动与控制">
+    <requirement id="hh.move.rail" source="基7.23" work="WD" test="T.move.rail">
+      <statement>铁路运输。</statement>
+      <acceptance>蒋军先沿铁路运送 2 点再申请 1 点，拒绝第二次且余量为零。</acceptance>
+    </requirement>
+    <requirement id="hh.move.town" source="基4.4" work="WD" test="T.move.town">
+      <statement>占领重镇。</statement>
+      <acceptance>解放军经重镇通过或停留，仅停留时改变控制权。</acceptance>
+    </requirement>
+    <requirement id="hh.move.engineer" source="基7.21" work="WD" test="T.move.engineer">
+      <statement>工兵协助。</statement>
+      <acceptance>蒋军有工兵时渡河失败后选择重掷，只允许重掷一次。</acceptance>
+    </requirement>
+    <requirement id="hh.move.zoc" source="基4.5" work="WD" test="T.move.zoc">
+      <statement>按有效兵力生成控制区。</statement>
+      <acceptance>平原无工事，普通兵力 3 加一小规模，再增加 1 普通兵力，相邻空格由无控制变为有控制。</acceptance>
+    </requirement>
+    <requirement id="hh.move.stop" source="基4.5" work="WD" test="T.move.stop">
+      <statement>进入敌控即停。</statement>
+      <acceptance>有余力时走入敌控格再请求前进一步，首步结束移动，第二步被拒。</acceptance>
+    </requirement>
+    <requirement id="hh.move.chain" source="基7.11" work="WD" test="T.move.chain">
+      <statement>禁止敌控格间直移。</statement>
+      <acceptance>同一单位从敌控 A 到敌控 B，分别直走和经无控制 C 绕行，费用充足，仅经 C 路径可行。</acceptance>
+    </requirement>
+    <requirement id="hh.move.stack" source="基4.3、7.11" work="WD" test="T.move.stack">
+      <statement>禁止普通部队进入已满普通堆叠。</statement>
+      <acceptance>对无工事的 5 点和 6 点友军格各移入 1 普通兵力，仅前者可入。</acceptance>
+    </requirement>
+    <requirement id="hh.move.river" source="基7.21" work="WD" test="T.move.river">
+      <statement>蒋军步兵无桥渡河失败仍消耗行动。</statement>
+      <acceptance>无工兵剩 3 点，固定骰 4，留在原格，余力归零，记录一次判定。</acceptance>
+    </requirement>
+    <requirement id="hh.move.bridge" source="基7.2、7.21" work="WD" test="T.move.bridge">
+      <statement>道路过河免渡河判定。</statement>
+      <acceptance>蒋军步兵沿道路跨普通河流，扣 1 点且随机游标不变。</acceptance>
+    </requirement>
+    <requirement id="hh.move.quality" source="基7.12" work="WD" test="T.move.quality">
+      <statement>蒋军普通步兵受素质格数限制。</statement>
+      <acceptance>素质 2、移动力 4 沿道路走三格，最多走两格。</acceptance>
+    </requirement>
+    <requirement id="hh.move.water" source="基7.11" work="WD" test="T.move.water">
+      <statement>禁止穿越全湖海边界。</statement>
+      <acceptance>地面单位有充足移动力，尝试跨全湖海边，不可达，提交也被拒。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.battle" title="战斗裁决">
+    <requirement id="hh.battle.shift" source="基8.31、8.34、8.35" work="WE" test="T.battle.shift">
+      <statement>叠加修正。</statement>
+      <acceptance>夹击山地再对二级工事比对，山地和对角抵消，二级工事最高 1/1。</acceptance>
+    </requirement>
+    <requirement id="hh.battle.support" source="基8.32、8.33" work="WE" test="T.battle.support">
+      <statement>空军与炮兵支援。</statement>
+      <acceptance>防方投入一次空援和 2 点重炮支援，防御加 2，骰点减 2，扣 2 空军点并标记炮兵。</acceptance>
+    </requirement>
+    <requirement id="hh.battle.advance" source="基8.41" work="WE" test="T.battle.advance">
+      <statement>战后挺进。</statement>
+      <acceptance>守军撤空后选参战单位进入，合法者免费进格，未参战者不可选。</acceptance>
+    </requirement>
+    <requirement id="hh.battle.armor" source="基8.36" work="WE" test="T.battle.armor">
+      <statement>装甲突击。</statement>
+      <acceptance>坦克平原突击后守军撤空，骰点加 1，合规时强制挺进。</acceptance>
+    </requirement>
+    <requirement id="hh.battle.floor" source="基8.2" work="WE" test="T.battle.floor">
+      <statement>不可整除时向守方取整。</statement>
+      <acceptance>攻击 8 防御 3，无修正，采用 2/1 列。</acceptance>
+    </requirement>
+    <requirement id="hh.battle.minimum" source="基8.2" work="WE" test="T.battle.minimum">
+      <statement>检查修正前下限。</statement>
+      <acceptance>无自行突围，攻 2 对防 5 和防 4，前者拒绝且不掷骰，后者按 1/2。</acceptance>
+    </requirement>
+    <requirement id="hh.battle.zero" source="基8.2" work="WE" test="T.battle.zero">
+      <statement>零防御使用最大列。</statement>
+      <acceptance>攻 1 对防 0，无其他修正，采用 6/1+ 列。</acceptance>
+    </requirement>
+    <requirement id="hh.battle.cross" source="基8.31" work="WE" test="T.battle.cross">
+      <statement>桥梁不消除跨河战斗惩罚。</statement>
+      <acceptance>单支攻击力 5 沿公路跨河攻击，计入攻击力 2，禁止该单位战后挺进。</acceptance>
+    </requirement>
+    <requirement id="hh.battle.faction" source="基8.2／表" work="WE" test="T.battle.faction">
+      <statement>按攻方选择战斗表。</statement>
+      <acceptance>同为 2/1 骰 6，分别以解放军和蒋军进攻，原始格值依次为 0/1_ 和 1/2。</acceptance>
+    </requirement>
+    <requirement id="hh.battle.loss" source="基8.4" work="WE" test="T.battle.loss">
+      <statement>强制按兵力优先受损。</statement>
+      <acceptance>普通单位兵力 3、2 同方参战且无整编例外，损 1，由 3 点单位承受，拒绝指定 2 点单位。</acceptance>
+    </requirement>
+    <requirement id="hh.battle.prisoner" source="基9.22／表" work="WE" test="T.battle.prisoner">
+      <statement>按一次战斗损失结算俘虏。</statement>
+      <acceptance>蒋军同堆一次损 3，固定骰 3 和 4 分别重置运行，解放军补员增量分别为 0、1。</acceptance>
+    </requirement>
+    <requirement id="hh.battle.retreat" source="基8.4" work="WE" test="T.battle.retreat">
+      <statement>无路撤退附加失能。</statement>
+      <acceptance>正常守军收到下划线结果，所有撤退方向均为敌控，守军留原地并失能。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.save" title="对局连续性">
+    <requirement id="hh.save.invalid" source="P3" work="WF" test="T.save.invalid">
+      <statement>拒绝损坏存档。</statement>
+      <acceptance>导入未知版本或篡改单位位置，拒绝且保留当前有效局面。</acceptance>
+    </requirement>
+    <requirement id="hh.save.pending" source="P3" work="WF" test="T.save.pending">
+      <statement>未决选择阻止跳阶段。</statement>
+      <acceptance>产生合法待选损失对象后提交结束阶段，返回 PENDING，保持原候选和骰点。</acceptance>
+    </requirement>
+    <requirement id="hh.save.resume" source="P3" work="WF" test="T.save.resume">
+      <statement>从裁决中途恢复。</statement>
+      <acceptance>固定骰序列 4、6，在首骰后待选时保存重载，与不中断组作相同选择，已掷仍为 4，下次取 6，双方状态、事件序列一致。</acceptance>
+    </requirement>
+    <requirement id="hh.save.undo" source="P3" work="WF" test="T.save.undo">
+      <statement>随机结果公开后锁定撤销。</statement>
+      <acceptance>渡河失败后请求撤回，拒绝，不回退随机游标或移动力。</acceptance>
+    </requirement>
+    <requirement id="hh.save.failure" source="P3" work="WF" test="T.save.failure">
+      <statement>自动保存失败可恢复。</statement>
+      <acceptance>保留上次存档，模拟新快照写入失败，旧档可读，内存保留本次行动，提示未保存并可重试。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.setup" title="剧本三开局">
+    <requirement id="hh.setup.init" source="淮4.1" work="WG" test="T.setup.init">
+      <statement>初始化资源。</statement>
+      <acceptance>建立剧本 3，停在移除计分前，双方 VP 和清算为 0，解放军补员 6，蒋军第二、十二兵团各比满值少 1。</acceptance>
+    </requirement>
+    <requirement id="hh.setup.deploy" source="淮4.2" work="WG" test="T.setup.deploy">
+      <statement>校验第七兵团位置。</statement>
+      <acceptance>将应部署在碾庄集或相邻格的第七兵团普通单位放在 3009，再改至有容量的 2910，前者指出排除格，后者通过位置检查。</acceptance>
+    </requirement>
+    <requirement id="hh.setup.damage" source="淮4.2" work="WG" test="T.setup.damage">
+      <statement>结算指定军初损。</statement>
+      <acceptance>25、64、100、44 军按序骰 3、4、5、1，损失依次为 0、1、1、0。</acceptance>
+    </requirement>
+    <requirement id="hh.setup.cap" source="淮4.3" work="WG" test="T.setup.cap">
+      <statement>限制解放军初损。</statement>
+      <acceptance>五个符合条件单位按已确定顺序连续骰 1，合计仅损 4 点。</acceptance>
+    </requirement>
+    <requirement id="hh.setup.replace" source="淮4.2、1.3" work="WG" test="T.setup.replace">
+      <statement>首回合执行杜聿明事件。</statement>
+      <acceptance>部署刘峙后进入 11 月 11–12 日回合开始，同格替换为杜聿明且主力恐惧症失效，重载不再替换。</acceptance>
+    </requirement>
+    <requirement id="hh.setup.reinforce" source="淮4.52" work="WG" test="T.setup.reinforce">
+      <statement>296 师按条件入场。</statement>
+      <acceptance>2424 可用，连续两回合依次骰 4、5，再推进一回合，首次未入，第二次入场，第三次不再生成。</acceptance>
+    </requirement>
+    <requirement id="hh.setup.queue" source="淮4.51／D2" work="WG" test="T.setup.queue">
+      <statement>开局前的增援不可重复入场。</statement>
+      <acceptance>以核定名单比对开局已部署与待援 ID，交集为空，合并后与核定名单一致。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.supply" title="后勤与空军">
+    <requirement id="hh.supply.air" source="基3.1／淮1.5" work="WH" test="T.supply.air">
+      <statement>空军点按月重置。</statement>
+      <acceptance>11 月原有 7 点，准备阶段骰 2、3，新值为 5。</acceptance>
+    </requirement>
+    <requirement id="hh.supply.route" source="基6.13" work="WH" test="T.supply.route">
+      <statement>区分运输线端点与中间格。</statement>
+      <acceptance>唯一通道 A-B-C，敌控仅在 A 或仅在 B，分别检查，前者连通，后者阻断。</acceptance>
+    </requirement>
+    <requirement id="hh.supply.pla" source="基6.2、淮1.21、resources/map.jpg" work="WH" test="T.supply.pla">
+      <statement>解放军要求指挥部连通补给源。</statement>
+      <acceptance>普通部队在指挥范围且可通指挥部，切断唯一源线再恢复，补给检查先不满足后满足，民兵始终有补给。仅原图红边相邻陆格为补给源。</acceptance>
+    </requirement>
+    <requirement id="hh.supply.kmt" source="基6.3" work="WH" test="T.supply.kmt">
+      <statement>按指挥部扣搭载补给。</statement>
+      <acceptance>指挥部余 3 点，两支下属均在范围且可达，执行一次检查，两支有补给，搭载剩 2。</acceptance>
+    </requirement>
+    <requirement id="hh.supply.drop" source="基6.5" work="WH" test="T.supply.drop">
+      <statement>敌控下空投失败照付。</statement>
+      <acceptance>敌控覆盖指挥部，空军 3 点，骰 5，空军剩 1，搭载不变。</acceptance>
+    </requirement>
+    <requirement id="hh.supply.block" source="基3.3" work="WH" test="T.supply.block">
+      <statement>敌军占格阻止增援。</statement>
+      <acceptance>分别在仅受敌控和被敌军占据的指定增援格尝试入场，仅前者可放置。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.action" title="战术与补员">
+    <requirement id="hh.action.fort" source="基10.1" work="WJ" test="T.action.fort">
+      <statement>工事限制战力比。</statement>
+      <acceptance>有效非纯小规模守军，原 4/1 分别守一级和二级工事，最高列依次为 2/1、1/1。</acceptance>
+    </requirement>
+    <requirement id="hh.action.remove" source="基10.2" work="WJ" test="T.action.remove">
+      <statement>拆除工事消耗行动。</statement>
+      <acceptance>正常单位放弃行动拆除所在格工事，工事消失，单位疲惫且不能再行动。</acceptance>
+    </requirement>
+    <requirement id="hh.action.rest" source="基10.3" work="WJ" test="T.action.rest">
+      <statement>休整只恢复一级。</statement>
+      <acceptance>未孤立且无敌控的失能单位休整，变为疲惫。</acceptance>
+    </requirement>
+    <requirement id="hh.action.political" source="基10.42" work="WJ" test="T.action.political">
+      <statement>政攻橙零不计投诚。</statement>
+      <acceptance>正常目标获得橙色 0，目标疲惫，补员不增加。</acceptance>
+    </requirement>
+    <requirement id="hh.action.militia" source="基10.5" work="WJ" test="T.action.militia">
+      <statement>民兵翻面切换属性。</statement>
+      <acceptance>地方武装放弃行动转换为民团，变小规模，移动 0、防御 1。</acceptance>
+    </requirement>
+    <requirement id="hh.action.sweep" source="基10.6" work="WJ" test="T.action.sweep">
+      <statement>按骰点扫荡。</statement>
+      <acceptance>兵力 2 的蒋军扫荡相邻民兵，独立骰 5、6，前者保留，后者移除。</acceptance>
+    </requirement>
+    <requirement id="hh.action.reserve" source="基9.3" work="WJ" test="T.action.reserve">
+      <statement>整编师延迟解锁入场。</statement>
+      <acceptance>有场外储备，一个新编制被全歼，仅新增一个名额，最早下回合增援阶段入场。</acceptance>
+    </requirement>
+    <requirement id="hh.action.repair" source="基9.11" work="WJ" test="T.action.repair">
+      <statement>步兵补员。</statement>
+      <acceptance>增援阶段用 2 点补员恢复受损步兵，兵力加 1，补员减 2。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.score" title="事件与终局">
+    <requirement id="hh.score.siege" source="淮1.3" work="WK" test="T.score.siege">
+      <statement>迫近作业延迟生效。</statement>
+      <acceptance>首次攻工事原骰 1，检查本回合与下回合攻工事修正，分别为 0、加 1。</acceptance>
+    </requirement>
+    <requirement id="hh.score.order" source="淮1.42、1.43／D3" work="WK" test="T.score.order">
+      <statement>友军解围改变清算概率。</statement>
+      <acceptance>第二兵团持续被围至下回合，无友军和有一个合格友军分别骰 4，清算分别增加 1、0。</acceptance>
+    </requirement>
+    <requirement id="hh.score.bonus" source="淮4.42" work="WK" test="T.score.bonus">
+      <statement>计算空投手谕邻接奖励。</statement>
+      <acceptance>第二和第十三兵团各一单位邻接 2910，分别关闭和开启空投手谕结算一回合，蒋军该项依次加 0 和 2 VP。</acceptance>
+    </requirement>
+    <requirement id="hh.score.points" source="淮4.42" work="WK" test="T.score.points">
+      <statement>清算换算胜利分。</statement>
+      <acceptance>开启空投手谕，终局清算 3，跳过清算失败掷骰，解放军该项加 3 VP。</acceptance>
+    </requirement>
+    <requirement id="hh.score.town" source="淮通用胜利1.21" work="WK" test="T.score.town">
+      <statement>排除边缘重镇。</statement>
+      <acceptance>不含徐州，持有三个有效重镇及一个边缘重镇，再增加一个有效重镇，占领奖励由 0 变 1。原图深灰字柘城不计，红字太和计入。</acceptance>
+    </requirement>
+    <requirement id="hh.score.heavy" source="淮通用胜利1.22／卡" work="WK" test="T.score.heavy">
+      <statement>达到重创门槛即时得分。</statement>
+      <acceptance>第二兵团累计损失从 8 到 9，未歼灭，解放军重创项首次增加 5 VP。</acceptance>
+    </requirement>
+    <requirement id="hh.score.empty" source="淮通用胜利1.24" work="WK" test="T.score.empty">
+      <statement>一方无兵即败。</statement>
+      <acceptance>移除一方最后一个在场单位，对手尚有正常单位，该方立即失败。</acceptance>
+    </requirement>
+    <requirement id="hh.score.isolated" source="淮通用胜利1.24" work="WK" test="T.score.isolated">
+      <statement>全军孤立即败。</statement>
+      <acceptance>一方尚有两支部队，仅一支孤立，再令另一支也孤立，仅后者触发该方立即失败。</acceptance>
+    </requirement>
+    <requirement id="hh.score.bengbu" source="淮通用胜利1.24" work="WK" test="T.score.bengbu">
+      <statement>占领蚌埠立即终局。</statement>
+      <acceptance>解放军取得 2424 控制权，再请求移动，解放军立即获胜，后续移动被拒。</acceptance>
+    </requirement>
+    <requirement id="hh.score.twenty" source="淮1.44" work="WK" test="T.score.twenty">
+      <statement>清算达 20 立即失败。</statement>
+      <acceptance>清算由 19 增至 20，蒋军立即失败，无需终局掷骰。</acceptance>
+    </requirement>
+    <requirement id="hh.score.reroll" source="淮1.44" work="WK" test="T.score.reroll">
+      <statement>终局重掷优先于 VP。</statement>
+      <acceptance>蒋军计分后领先 5，清算 1，骰序列分别为 1、1 与 1、2，前者蒋军失败，后者按分蒋军胜。</acceptance>
+    </requirement>
+    <requirement id="hh.score.final" source="淮4.6" work="WK" test="T.score.final">
+      <statement>比较四回合最终分数。</statement>
+      <acceptance>排除直接胜负，解放军减蒋军最终分差依次为负一、零、正一，依次为蒋军胜、平局、解放军胜。</acceptance>
+    </requirement>
+    <requirement id="hh.score.enemy" source="淮通用胜利1.23" work="WK" test="T.score.enemy">
+      <statement>蒋军歼敌排除民兵。</statement>
+      <acceptance>分别消灭一个解放军普通旅和一枚民兵，蒋军分别增加 2 和 0 VP。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.release" title="离线交付">
+    <requirement id="hh.release.engage" source="基8.1、8.4／P2" work="WL" test="T.release.engage">
+      <statement>剧本 3 界面可选敌格、跨格选进攻部队并交接裁决。</statement>
+      <acceptance>第一行动选敌格及相邻己方后仍保留目标。确认进攻后可刷新并由守方掷骰，只消费一次战斗骰。</acceptance>
+    </requirement>
+    <requirement id="hh.release.resolve" source="基8.3、8.4／P3" work="WL" test="T.release.resolve">
+      <statement>剧本 3 使用战术引擎，保留战役损失与得分记录。</statement>
+      <acceptance>平原 6 对 3 掷 4，选受损单位后重载并撤退挺进，记入蒋军编制损失。守方调用空军消耗 2 点，拒绝解放军调用。</acceptance>
+    </requirement>
+    <requirement id="hh.release.offline" source="P4" work="WL" test="T.release.offline">
+      <statement>断网启动。</statement>
+      <acceptance>离线解压至中文路径，双击游戏入口，可进入剧本 3 并选格，无外部资源依赖。</acceptance>
+    </requirement>
+    <requirement id="hh.release.reject" source="P3" work="WL" test="T.release.reject">
+      <statement>保护现有存档。</statement>
+      <acceptance>分别导入截断 JSON、未知版本和不存在的单位 ID，均显示具体错误，当前局与上次有效存档保持不变。</acceptance>
+    </requirement>
+    <requirement id="hh.release.export" source="P3" work="WL" test="T.release.export">
+      <statement>跨会话续玩。</statement>
+      <acceptance>导出后关闭页面，新会话导入同一文件，日期、资源、位置和待选项相同，可继续行动。</acceptance>
+    </requirement>
+    <requirement id="hh.release.game" source="P4／淮4.0" work="WL" test="T.release.game">
+      <statement>完成正式剧本。</statement>
+      <acceptance>按手工流程完成两局，其中一局跨会话，均从 11 月 11–12 日推进至 17–18 日，第 4 回合后显示可复核明细，无第 5 回合。</acceptance>
+    </requirement>
+    <requirement id="hh.release.viewer" source="P4" work="WL" test="T.release.viewer">
+      <statement>保持旧查看器独立。</statement>
+      <acceptance>开局后另开 viewer/index.html，加载剧本 3，选格并切换编辑模式，仍可浏览和编辑预览，对局状态未变。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.field" title="剧本专项行动">
+    <requirement id="hh.field.formation" source="基3.42、6.2" work="WM" test="T.field.formation">
+      <statement>区分同名纵队。</statement>
+      <acceptance>华野一纵选择移动不限制中野一纵进攻，旧档按已行动单位迁移。</acceptance>
+    </requirement>
+    <requirement id="hh.field.politics" source="基10.4" work="WM" test="T.field.politics">
+      <statement>移动宣告时执行政治攻势。</statement>
+      <acceptance>在场指挥部所属编制对邻接孤立目标每阶段一次，按表核算损失和补员，读档不可重掷。</acceptance>
+    </requirement>
+    <requirement id="hh.field.fort" source="基10.1–10.3" work="WM" test="T.field.fort">
+      <statement>构筑、升级与拆除工事。</statement>
+      <acceptance>检查指挥范围、运输线和重镇限制，工兵本格升级，拆除计疲惫，超堆叠禁止进攻。</acceptance>
+    </requirement>
+    <requirement id="hh.field.militia" source="基5.3、10.5–10.6" work="WM" test="T.field.militia">
+      <statement>民兵翻面与扫荡。</statement>
+      <acceptance>转换消耗行动，读档保留两面属性；相邻两级蒋军扫荡仅骰六消灭，不得分。</acceptance>
+    </requirement>
+    <requirement id="hh.field.evade" source="基10.51" work="WM" test="T.field.evade">
+      <statement>地方武装提前转移。</statement>
+      <acceptance>掷骰达到进攻方最高移动力并有安全无河邻格时中止交战，读档后可选撤退格。</acceptance>
+    </requirement>
+    <requirement id="hh.field.return" source="基5.31、9.12" work="WM" test="T.field.return">
+      <statement>民兵重返地图。</statement>
+      <acceptance>疲惫及失能分别延后一、二回合入场；被消灭者重建扣一点，入场受边界和堆叠限制。</acceptance>
+    </requirement>
+    <requirement id="hh.field.panel" source="P4、基10" work="WM" test="T.field.panel">
+      <statement>剧本操作入口。</statement>
+      <acceptance>离线包可选民兵切换并保存，重载后显示新面，政攻与工事列出合法目标。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.session" title="剧本操作与战报">
+    <requirement id="hh.session.locate" source="P4" work="WN" test="T.session.locate">
+      <statement>地图定位。</statement>
+      <acceptance>输入四位格号或唯一地名可居中并标记，未知地名反馈错误，定位不更改进攻名单、待决与存档。</acceptance>
+    </requirement>
+    <requirement id="hh.session.zoom" source="P4" work="WN" test="T.session.zoom">
+      <statement>地图视野。</statement>
+      <acceptance>全图包含整张地图，非边缘处滚轮缩放保持光标指向的地图坐标，取消拖动后不再平移。</acceptance>
+    </requirement>
+    <requirement id="hh.session.guide" source="P4、基3.4" work="WN" test="T.session.guide">
+      <statement>阶段行动提示。</statement>
+      <acceptance>八个阶段、守方交接与终局分别指明下一步。结束行动前显示尚未行动的在场单位数，取消后局面不变。</acceptance>
+    </requirement>
+    <requirement id="hh.session.preview" source="基8.4" work="WN" test="T.session.preview">
+      <statement>战斗裁决预览。</statement>
+      <acceptance>按当前阵营、战比列和修正展示六种原骰对应的裁决，支持临界值截断，预览不消耗骰次，交接后按守方选择更新。</acceptance>
+    </requirement>
+    <requirement id="hh.session.retreat" source="基8.4、10.51" work="WN" test="T.session.retreat">
+      <statement>地图撤退。</statement>
+      <acceptance>撤退或提前转移时仅高亮可选格，点击合法格预览、再确认提交，非法格与取消不改存档。</acceptance>
+    </requirement>
+    <requirement id="hh.session.report" source="P4、淮4.6" work="WN" test="T.session.report">
+      <statement>回合战报。</statement>
+      <acceptance>按回合筛选行动及得分来源，显示积分、规则条款和终局结果，导出可读文本，导入的文本不作为 HTML 执行。</acceptance>
+    </requirement>
+    <requirement id="hh.session.journal" source="P4" work="WN" test="T.session.journal">
+      <statement>完整记录。</statement>
+      <acceptance>剧本行动记录超过 240 条后仍保留首条，战斗掷骰写明参战双方和结果，导出再导入顺序不变。</acceptance>
+    </requirement>
+    <requirement id="hh.session.order" source="淮4.42、1.44" work="WN" test="T.session.order">
+      <statement>空投手谕开局选项。</statement>
+      <acceptance>默认关闭，只允许首回合准备阶段切换；读档保持，开启后两兵团同时邻接仍只加 2 分，终局每点清算计 1 分且不掷清算骰。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.opening" title="主力对决正式开局">
+    <requirement id="hh.opening.preset" source="淮4.21–4.34" work="WO" test="T.opening.preset">
+      <statement>复核战区与工事。</statement>
+      <acceptance>新局 191 枚不敌我混叠，碾庄集及相邻格 3 个一级和 1 个二级、徐州邻格 4 个一级和 1 个二级均有蒋军。豫西两民兵分属两区。</acceptance>
+    </requirement>
+    <requirement id="hh.opening.deploy" source="淮4.2–4.3" work="WO" test="T.opening.deploy">
+      <statement>分阵营部署。</statement>
+      <acceptance>蒋军先调位，解放军后调位。拒绝错方、固定格越界、禁入、敌占及超堆叠，调整工事不能破坏数量或留空，确认后锁定。</acceptance>
+    </requirement>
+    <requirement id="hh.opening.roster" source="淮4.25、4.29、4.51" work="WO" test="T.opening.roster">
+      <statement>任选蚌埠初设兵力。</statement>
+      <acceptance>六、八兵团各选四点，六兵团指挥部另计。换入待援单位后原单位回队，不重复、不含 181 师。</acceptance>
+    </requirement>
+    <requirement id="hh.opening.damage" source="淮4.24" work="WO" test="T.opening.damage">
+      <statement>第七兵团初损。</statement>
+      <acceptance>四军按 25、64、100、44 顺序掷骰。3、4、5、1 仅 64 和 100 军各需自选一级，拒绝跨军与 148 师，刷新后不重掷。</acceptance>
+    </requirement>
+    <requirement id="hh.opening.markers" source="淮4.3、4.34" work="WO" test="T.opening.markers">
+      <statement>民兵与占领标记。</statement>
+      <acceptance>部署时可翻面且不占用首回合行动。仅补给源十格内且非敌占重镇可选，敌控区须驻军，恰好十五枚方可确认。</acceptance>
+    </requirement>
+    <requirement id="hh.opening.attrition" source="淮4.35" work="WO" test="T.opening.attrition">
+      <statement>解放军初损。</statement>
+      <acceptance>所有在场单位先邻敌后其他，同优先级按算子编号。连续骰一在第 4 点停止，无一则全部判定，实际骰次与记录一致。</acceptance>
+    </requirement>
+    <requirement id="hh.opening.score" source="淮4.2、1.22、1.23／辅助卡" work="WO" test="T.opening.score">
+      <statement>开局损失与计分。</statement>
+      <acceptance>移除名单、初损记入损失和计分账本，第三绥区、剿总及指挥部得分有来源，民兵不送分，导入后不重复。</acceptance>
+    </requirement>
+    <requirement id="hh.opening.assembly" source="淮4.41、4.51" work="WO" test="T.opening.assembly">
+      <statement>第六八兵团组建完毕。</statement>
+      <acceptance>历史选项默认关，开启后有关单位离蚌埠超过两格即移除余下待援，恰好两格及其他部队不触发，296 师不受影响。</acceptance>
+    </requirement>
+    <requirement id="hh.opening.handoff" source="P4、淮4.0" work="WO" test="T.opening.handoff">
+      <statement>开局交接与整局回归。</statement>
+      <acceptance>离线页面从蒋军部署到解放军确认，恢复后可走完四回合。旧档跳过初始化，非法中间态拒绝加载。</acceptance>
+    </requirement>
+  </capability>
+</design>
