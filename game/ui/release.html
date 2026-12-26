@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大决战：淮海战役 · 剧本 3 主力对决</title>
+<style>/*CSS*/</style>
+<header>
+ <div class="brand"><svg width="35" height="38" viewBox="-19 -20 38 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0-18 16-9V9L0 18-16 9V-9Z M-10 6 0-10 10 6 0 1Z M0-8V11"/></svg><b>淮海战役</b></div>
+ <span class="subtitle">剧本 3 · 主力对决（4 回合）</span><span class="version">M7</span>
+ <nav><button id="report">战报</button><button id="help">规则说明</button><button id="undo">撤销</button><button id="load">导入存档</button><button id="save">导出存档</button><button id="reset">新局</button></nav>
+ <input type="file" accept=".json" hidden id="file">
+</header>
+<div id="timeline"><b id="round"></b><ol id="steps"></ol></div>
+<main>
+  <section class="map" aria-label="六角地图">
+   <svg id="board" role="group" aria-label="淮海战役地图">
+    <defs id="spriteDefs"></defs>
+    <image href="BOARD_URI" width="4380" height="2642"/>
+    <g id="overlay"></g>
+   </svg>
+   <div class="bar"><button id="zones" aria-pressed="false">控制区</button><button id="focusXuzhou">徐州</button><button id="focusNz">碾庄集</button><button id="full">全图</button>
+    <form id="finder" role="search"><input id="query" type="search" placeholder="格号或地名" aria-label="格号或地名" maxlength="32" autocomplete="off"><button>定位</button></form>
+    <output id="findStatus" aria-live="polite"></output>
+   </div>
+   <div class="north">N<svg viewBox="0 0 28 35"><path d="M14 1 27 34 14 26 1 34Z" fill="#293a39"/><path d="M14 3V25L3 32Z" fill="#faf3d9"/></svg></div>
+   <div class="legend"><i></i>解放军<i></i>蒋军<span id="loc">徐州　2310</span></div>
+   <div class="zoom"><button id="minus" aria-label="缩小">−</button><button id="fit">归位</button><button id="plus" aria-label="放大">＋</button></div>
+  </section>
+  <aside id="panel">
+    <section id="guide" aria-live="polite"></section>
+    <div id="supply"></div>
+    <section id="action"></section>
+    <div id="notice" role="alert"></div>
+    <section class="history"><h3>行动记录 <button class="text" id="history">查看战报</button></h3><div id="log" aria-live="polite"></div></section>
+    <button id="saveState"></button>
+  </aside>
+</main>
+<dialog id="modal"><button class="close" id="close" aria-label="关闭">×</button><div id="body"></div></dialog>
+<script>/*GAME*/</script>
+</html>

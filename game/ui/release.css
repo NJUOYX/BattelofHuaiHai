@@ -1,0 +1,72 @@
+/* Scenario 3 M4 release refinements layered over game.css */
+#supply{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px;padding:8px;border:1px solid #d4c49c;background:#f7eed4;border-radius:4px;font-size:12px}
+#supply span{display:flex;justify-content:space-between;align-items:center}
+#supply b{font-size:14px;color:#233638}
+#action .options{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#action .two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+#action .readout{padding:8px;background:#f8f2e0;border-left:3px solid #2a7467;font-size:13px;margin:8px 0}
+#action .unit{width:100%;display:flex;align-items:center;gap:8px;padding:6px;margin:4px 0;text-align:left;background:#fffaf0;border:1px solid #cbb98c;border-radius:4px;cursor:pointer}
+#action .unit.on{border-color:#a33326;background:#ffeedf}
+#action .unit small{display:block;color:#5c5848;font-size:11px}
+#action .next{width:100%;margin:4px 0;text-align:left;padding:7px 10px}
+#action .outcome-box{padding:12px;background:#fff4d8;border:2px solid #975f09;border-radius:6px;margin:8px 0}
+#action .outcome-box h3{margin:0 0 6px;color:#7a3e00}
+#notice{min-height:18px;color:#a33326;font-weight:bold;margin:8px 0}
+#saveState{width:100%;margin-top:8px;font-size:12px;padding:6px;border-radius:4px;border:1px solid #b5a77e;background:#eef5ec;color:#234f2c;cursor:pointer}
+#saveState.warn{background:#ffeae5;border-color:#c44e3d;color:#8c2618}
+.sprite-thumb{width:34px;height:34px;border-radius:3px;flex:0 0 34px;overflow:hidden}
+.history .entry{font-size:12px;padding:4px 0;border-bottom:1px dashed #d4c49c}
+.badge-fort{font-size:11px;font-weight:bold}
+body.blue .version{background:#235989;color:#fff}
+.field,.quick{margin:12px 0;padding:9px 12px;border:1px solid #cbb98c;border-radius:5px;background:#f6f0df}
+.field h4{margin:0 0 6px}
+.quick summary{cursor:pointer;font-size:14px;font-weight:600}
+.quick[open]{max-height:260px;overflow:auto}
+#action .field .next{background:#fffdf7;border-left:3px solid var(--accent)}
+#action .next:hover:not(:disabled){background:#ede3c9}
+/* M6 map tools and current command */
+.bar{flex-wrap:wrap;max-width:calc(100% - 78px);align-items:start}
+#finder{display:flex;background:#fffdf6;border:1px solid #cabfa6;border-radius:6px;box-shadow:0 2px 5px #31241022}
+#query{width:120px;padding:6px 10px;border:none;background:transparent;color:var(--ink);font:inherit;font-size:13px}
+#finder button{border:0;background:#21564f;color:white;box-shadow:none;border-radius:0 5px 5px 0}
+#findStatus:not(:empty){flex-basis:100%;width:fit-content;max-width:max-content;background:#142e30ed;color:#fff;padding:4px 10px;border-radius:5px;font-size:13px}
+.pin-ring{stroke:#fff;stroke-width:5;fill:none;stroke-dasharray:27 9;filter:drop-shadow(0 0 3px #003d32) drop-shadow(0 0 2px #003d32);pointer-events:none}
+#guide{padding:14px 19px 11px;background:#fffef8;border-left:4px solid var(--accent);font-size:13px;line-height:1.65;color:#43554e}
+#guide strong{font-size:16px;color:var(--accent);margin-right:12px}
+#guide small{color:#79531f;background:#faedcd;padding:3px 8px;border-radius:3px}
+#supply{margin:0;padding:9px 18px;border-radius:0;border-inline:none}
+#action .two:first-child{margin-top:0}
+#action .unit.on{border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+body.blue #action .unit.on{background:#e6f0fb}
+#action .unit.on:after{content:"✓";color:var(--accent);font-weight:bold}
+.forecast{display:grid;grid-template-columns:repeat(6,1fr);border-radius:5px;overflow:hidden;border:1px solid #d7d2c3;background:#fffdf7}
+.forecast div{text-align:center;min-width:0}
+.forecast div+div{border-left:1px solid #d7d2c3}
+.forecast small,.forecast b{display:block;padding:4px 0;font:600 13px Consolas,monospace}
+.forecast small{color:#f6e6bd;background:#243e40}
+.forecast b{padding:7px 0}
+#action .key{font-size:12px;line-height:1.5;margin:6px 0 12px;color:#58625f}
+.scoreline{margin:10px 0;padding:10px 12px;border-left:3px solid #b78731;background:#f6ecd5;font-weight:600}
+.report-tools{position:sticky;top:0;display:flex;gap:10px;background:var(--paper);padding:8px 0;z-index:1}
+.report-tools select{flex:1;border:1px solid #c6beb0;border-radius:5px;font:inherit}
+#body .report-tools button{margin:0;background:#21564f;color:white}
+#reportLines{font-size:14px;overflow-wrap:anywhere}
+#reportLines h4{color:#24554c;border-bottom:1px solid #d6c9b0;padding-bottom:6px}
+@media(max-width:1100px){.subtitle,.version{display:none}#query{width:100px}}
+@media(max-width:920px){.bar{max-width:calc(100% - 47px);gap:4px}.bar button{padding:6px 8px}.north{right:8px}.legend span{display:none}}
+@media(max-width:780px){header{padding:8px 10px;gap:6px}nav{flex-wrap:wrap;gap:5px}#timeline{padding:0 8px}#guide{padding:10px 14px}#query{width:104px;font-size:14px}.bar button{font-size:12px}.report-tools{position:static}}
+@media(max-width:510px){nav{width:100%;justify-content:space-between}nav button{padding:5px 4px;font-size:11px}.bar{max-width:calc(100% - 36px)}#finder{order:1}#findStatus{order:2}.legend{padding:0 6px;gap:4px;font-size:11px}.zoom button{padding:4px 8px}.forecast b{font-size:11px}}
+.battle-strip{background:var(--paper);padding:1px 0;border-bottom:1px solid var(--line)}
+@media(min-width:781px) and (min-height:570px){
+  .battle-strip{position:sticky;z-index:2;top:0;box-shadow:0 6px 6px -6px #112b2b36}
+  #action .battle-strip .readout{margin:6px 0;padding:5px 8px}
+  #action .battle-strip .options{margin:6px 0}
+  #action .battle-strip .key{margin-bottom:5px}
+  #action .unit{scroll-margin-top:225px}
+}
+.setup summary{cursor:pointer;color:var(--accent);font-weight:700;padding:9px 0}
+.setup details,.setup h3{border-top:1px solid #d4c49c;margin-top:12px;padding-top:6px}
+.setup>.primary{width:100%;margin:4px 0}
+.setup small{display:block;line-height:1.6;color:#605840}
+#steps li{white-space:nowrap}
+

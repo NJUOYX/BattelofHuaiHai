@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碾庄集演练 · 淮海战役</title>
+<link rel="stylesheet" href="ui/game.css">
+<header>
+  <div class="brand"><svg width="36" height="38" viewBox="-19 -20 38 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0-18 16-9V9L0 18-16 9V-9Z M-10 6 0-10 10 6 0 1Z M0-8V11"/></svg>
+    <b>淮海战役</b></div>
+  <span class="subtitle">碾庄集演练</span><span class="version">M1</span>
+  <nav><button id="help">演练说明</button><button id="reset">↻　重新开始</button></nav>
+</header>
+<main>
+  <section class="map" aria-label="演练地图">
+    <svg id="board" role="group" aria-label="碾庄集周边六角地图">
+      <image href="../assets/vector/map_full.svg" width="4380" height="2642"/>
+      <g id="overlay"></g>
+    </svg>
+    <div class="locator"><b>碾庄集</b><span>徐州以东　/　2910</span></div>
+    <div class="north">N<svg viewBox="0 0 28 35"><path d="M14 1 27 34 14 26 1 34Z" fill="#293a39"/><path d="M14 3V25L3 32Z" fill="#faf3d9"/></svg></div>
+    <div class="legend"><i></i>解放军<i></i>蒋军<span>虚线为行动路径</span></div>
+    <div class="zoom"><button id="minus" aria-label="缩小">−</button><button id="fit" aria-label="重置地图">定位</button><button id="plus" aria-label="放大">＋</button></div>
+  </section>
+  <aside>
+    <ol id="track"></ol>
+    <section id="action"></section>
+    <section class="history"><h3>行动记录 <small id="count"></small></h3><div id="log" aria-live="polite"></div></section>
+  </aside>
+</main>
+<dialog id="info"><form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+<h2>碾庄集 · 双人演练</h2>
+<p>两人共用一台电脑。解放军先移动再进攻，然后将操作权交给蒋军。两场交锋后核对双方损失，不判战役胜负。</p>
+<h3>01　沿路前进</h3><p>从 2912 叠放的两枚二纵算子中选一枚。演练从剩余 3 点移动力开始，沿道路北进一格消耗 1 点。</p>
+<h3>02　西侧进攻</h3><p>一纵可投入一枚或两枚。蓝色守军在 2810。战力相同时按勾选顺序承受损失，可取消勾选后重排。</p>
+<h3>03　东侧反击</h3><p>交接后，蒋军可从 2910、3010 进攻 2911。两场均为无修正战斗。结果左侧为攻方，右侧为守方，o 为疲惫，下划线为撤退。损失按兵力级扣除，归零移除。</p>
+<p>本局固定路线和撤退格，不提供战后挺进、自由行军、存档或完整回合。受损算子保留原图，以兵力标记为准。刷新会重置演练。</p>
+<p>规则依据为《大决战》基础规则 3.42、7.2、8.2 和 8.4。地图上的「损」表示损失兵力，「疲」表示疲惫，悬停查看详情。</p></dialog>
+<dialog id="restart"><h2>重新开始演练？</h2><p>本局行动记录和骰点会清空。</p><form method="dialog"><button>继续本局</button><button value="yes" class="primary">重新开始</button></form></dialog>
+<script src="drill.js"></script>
+<script src="ui/game.js"></script>
+</html>
