@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《大决战：淮海战役》电子兵棋地图预览与核验编辑器</title>
+  <style>
+    :root {
+      --bg-dark: #111419;
+      --bg-panel: #191d24;
+      --bg-card: #212630;
+      --bg-hover: #2a313e;
+      --border: #313948;
+      --text-main: #edf0f5;
+      --text-muted: #98a3b3;
+      --pla: #df4b3b;
+      --kmt: #4c94d4;
+      --amber: #ea9938;
+      --accent: #d6852a;
+      --ok: #3ea86b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; background: var(--bg-dark); color: var(--text-main); font-family: 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif; font-size: 13px; }
+    .app { display: grid; grid-template-columns: 1fr 410px; grid-template-rows: 48px 1fr 30px; height: 100vh; }
+
+    /* Top Toolbar */
+    .topbar {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; gap: 10px; padding: 0 14px;
+      background: #14181f; border-bottom: 1px solid var(--border);
+      user-select: none;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; letter-spacing: 0.5px; white-space: nowrap; }
+    .brand-badge { background: var(--pla); color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 3px; font-weight: 700; }
+    .sep { width: 1px; height: 22px; background: var(--border); margin: 0 2px; }
+    .btn-group { display: inline-flex; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 5px; overflow: hidden; }
+    .btn {
+      background: transparent; color: var(--text-muted); border: none; padding: 5px 10px;
+      cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.15s; white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg-hover); color: var(--text-main); }
+    .btn.active { background: var(--accent); color: #111; }
+    .btn-standalone {
+      background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
+      border-radius: 5px; padding: 5px 10px; cursor: pointer; font-size: 12px; font-weight: 600;
+    }
+    .btn-standalone:hover { background: var(--bg-hover); border-color: #4c586d; }
+    .btn-standalone.active { background: #b54524; border-color: #df6440; color: #fff; }
+    .slider-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+    .slider-wrap input[type=range] { width: 92px; accent-color: var(--accent); }
+    .search-box {
+      margin-left: auto; position: relative;
+    }
+    .search-box input {
+      width: 175px; background: var(--bg-dark); color: var(--text-main);
+      border: 1px solid var(--border); border-radius: 5px; padding: 5px 10px; font-size: 12px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-results {
+      position: absolute; right: 0; top: 32px; width: 230px; max-height: 260px; overflow-y: auto;
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 6px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.55); z-index: 40; display: none;
+    }
+    .search-item {
+      padding: 6px 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .search-item:hover { background: var(--bg-hover); }
+
+    /* Map Viewport */
+    .viewport {
+      position: relative; overflow: hidden; background: #0e1014; cursor: grab;
+    }
+    .viewport.dragging { cursor: grabbing; }
+    .viewport.edit-cursor { cursor: crosshair; }
+    #map-svg { width: 100%; height: 100%; display: block; user-select: none; }
+    .map-floating {
+      position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; z-index: 10;
+    }
+    .map-layer-bar {
+      position: absolute; left: 12px; top: 10px; display: flex; flex-wrap: wrap; gap: 5px; z-index: 10; max-width: calc(100% - 24px);
+    }
+    .chip {
+      background: rgba(20, 24, 31, 0.88); backdrop-filter: blur(6px);
+      border: 1px solid var(--border); color: var(--text-muted);
+      padding: 4px 8px; border-radius: 4px; font-size: 11.5px; cursor: pointer; user-select: none;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .chip.on { color: var(--text-main); border-color: #546278; background: rgba(34, 41, 54, 0.92); }
+    .chip .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-panel); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .tabs { display: flex; border-bottom: 1px solid var(--border); background: #14181f; }
+    .tab {
+      flex: 1; padding: 10px 4px; text-align: center; cursor: pointer; font-weight: 700;
+      color: var(--text-muted); border-bottom: 2px solid transparent; font-size: 11.8px; white-space: nowrap;
+    }
+    .tab:hover { color: var(--text-main); }
+    .tab.active { color: var(--amber); border-bottom-color: var(--amber); background: var(--bg-panel); }
+    .tab-pane { flex: 1; overflow-y: auto; padding: 12px; display: none; }
+    .tab-pane.active { display: block; }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px;
+      padding: 10px 12px; margin-bottom: 10px;
+    }
+    .card-title { font-size: 13px; font-weight: 800; color: #f3f1eb; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .kv-grid { display: grid; grid-template-columns: 92px 1fr; gap: 5px 8px; font-size: 12.5px; }
+    .kv-k { color: var(--text-muted); }
+    .kv-v { color: var(--text-main); font-weight: 600; }
+    .tag { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 700; margin-right: 4px; }
+    .tag-town { background: rgba(214,99,28,0.22); color: #f39c57; border: 1px solid rgba(214,99,28,0.5); }
+    .tag-vil  { background: rgba(180,190,205,0.16); color: #dce2eb; border: 1px solid rgba(180,190,205,0.35); }
+    .tag-mtn  { background: rgba(143,147,110,0.24); color: #c4cb9a; border: 1px solid rgba(143,147,110,0.5); }
+    .tag-water{ background: rgba(69,107,134,0.28); color: #8ec5e8; border: 1px solid rgba(69,107,134,0.55); }
+    .tag-plain{ background: rgba(236,232,220,0.12); color: #d8d4c8; border: 1px solid rgba(236,232,220,0.28); }
+
+    /* Tables in Rules Tab */
+    .subtabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+    .subtab {
+      background: var(--bg-dark); color: var(--text-muted); border: 1px solid var(--border);
+      padding: 4px 8px; border-radius: 4px; font-size: 11.5px; cursor: pointer; font-weight: 600;
+    }
+    .subtab.active { background: var(--accent); color: #111; border-color: var(--accent); }
+    table.crt { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
+    table.crt th, table.crt td { border: 1px solid #303846; padding: 4px 2px; }
+    table.crt th { background: #14171d; color: #c7d0dd; font-weight: 800; }
+    table.crt td.hl { background: rgba(234, 153, 56, 0.25); outline: 2px solid var(--amber); }
+    .c-w { color: #f0eee9; font-weight: 800; }
+    .c-o { color: #ee9b38; font-weight: 800; }
+    .c-r { color: #e34c3b; font-weight: 800; }
+    .u-line { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 2px; }
+
+    /* Form Controls */
+    .row { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+    select, input[type=text], input[type=number] {
+      background: var(--bg-dark); color: var(--text-main); border: 1px solid var(--border);
+      border-radius: 4px; padding: 5px 7px; font-size: 12px; outline: none;
+    }
+    select:focus, input:focus { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #111; border: none; border-radius: 4px; padding: 6px 12px; font-weight: 800; cursor: pointer; font-size: 12px; }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-danger { background: #9c3024; color: #fff; border: none; border-radius: 4px; padding: 6px 10px; font-weight: 700; cursor: pointer; font-size: 12px; }
+
+    /* Status Bar */
+    .statusbar {
+      grid-column: 1 / -1; background: #14181f; border-top: 1px solid var(--border);
+      padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; color: var(--text-muted);
+    }
+    .hex-hover-poly { fill: rgba(255, 210, 80, 0.18); stroke: #ffd24d; stroke-width: 3; pointer-events: none; }
+    .hex-sel-poly { fill: rgba(235, 92, 48, 0.22); stroke: #ff6b3d; stroke-width: 4; pointer-events: none; }
+    .hex-path-line { fill: none; stroke: #3ce896; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; pointer-events: none; }
+    .track-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .track-cell {
+      background: var(--bg-dark); border: 1px solid var(--border); border-radius: 4px;
+      padding: 6px 4px; text-align: center; cursor: pointer;
+    }
+    .track-cell.active { background: rgba(223, 75, 59, 0.25); border-color: var(--pla); }
+    .cnt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .cnt-card {
+      background: var(--bg-dark); border: 1px solid var(--border); border-radius: 5px;
+      padding: 4px; text-align: center; cursor: pointer; transition: border-color 0.12s;
+    }
+    .cnt-card:hover { border-color: var(--amber); background: var(--bg-hover); }
+    .cnt-card img { width: 100%; aspect-ratio: 1; border-radius: 4px; display: block; object-fit: cover; }
+    .cnt-card .cnt-lbl { font-size: 10.5px; color: var(--text-main); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stack-unit { display: flex; align-items: center; gap: 8px; padding: 5px 6px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 5px; margin-bottom: 5px; }
+    .stack-unit img { width: 42px; height: 42px; border-radius: 4px; flex-shrink: 0; }
+    .md-view { font-size: 12.2px; line-height: 1.65; color: #d9dfe8; }
+    .md-view h1 { font-size: 16px; color: var(--amber); margin: 8px 0 6px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    .md-view h2 { font-size: 14px; color: #f4f1ea; margin: 12px 0 5px; }
+    .md-view h3 { font-size: 13px; color: #90c2f0; margin: 9px 0 4px; }
+    .md-view h4 { font-size: 12.2px; color: #e2b879; margin: 7px 0 3px; }
+    .md-view p, .md-view li { margin-bottom: 4px; }
+    .md-view ul, .md-view ol { padding-left: 18px; margin-bottom: 6px; }
+    .md-view blockquote { border-left: 3px solid var(--amber); padding: 4px 8px; background: rgba(255,255,255,0.03); margin: 6px 0; color: #bcc6d6; }
+    .md-view table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 11px; }
+    .md-view th, .md-view td { border: 1px solid var(--border); padding: 3px 5px; }
+    .md-view th { background: #14171d; }
+    .md-view code { background: #12151a; padding: 1px 4px; border-radius: 3px; color: #f0c27b; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP TOOLBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">大决战</span>
+      <span>淮海战役 · 电子地图素材与核验平台</span>
+    </div>
+    <div class="sep"></div>
+    <div class="btn-group" id="mode-group">
+      <button class="btn active" data-mode="vector">矢量重绘</button>
+      <button class="btn" data-mode="tactical">战术色块</button>
+      <button class="btn" data-mode="photo">校正实拍</button>
+    </div>
+    <div class="slider-wrap" title="在矢量图上叠加校正后的实拍原图进行像素级对齐核验">
+      <span>原图叠合</span>
+      <input type="range" id="photo-opacity" min="0" max="100" value="0" />
+      <span id="photo-opacity-val" style="min-width:30px">0%</span>
+    </div>
+    <div class="sep"></div>
+    <select id="scenario-select" title="在地图上加载官方历史剧本初始兵力部署" style="max-width:175px;">
+      <option value="">♟ 剧本摆盘：无算子</option>
+      <option value="scen_1">剧本1：徐东风暴(中)</option>
+      <option value="scen_2">剧本2：徐东风暴(长)</option>
+      <option value="scen_3">剧本3：主力对决(短)</option>
+      <option value="scen_4">剧本4：鏖战津浦线(长)</option>
+      <option value="scen_5">剧本5：大决战(长)</option>
+      <option value="scen_6">剧本6：大决战(巨)</option>
+    </select>
+    <button class="btn-standalone" id="btn-cnt-style" title="切换算子为矢量重绘版或实拍精切原图版">算子:矢量</button>
+    <div class="sep"></div>
+    <button class="btn-standalone" id="btn-edit-mode" title="快捷键 E：开启地图编辑与微调模式">✎ 编辑</button>
+    <button class="btn-standalone" id="btn-export-json" title="导出当前完整 map_data.json">⬇ JSON</button>
+
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="搜索地名或格号 (如 徐州 / 2310)" autocomplete="off" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </header>
+
+  <!-- MAP VIEWPORT -->
+  <main class="viewport" id="viewport">
+    <div class="map-layer-bar" id="layer-bar">
+      <div class="chip on" data-layer="g-natural"><span class="dot" style="background:#8d996c"></span>山脉水系</div>
+      <div class="chip" data-layer="g-tactical"><span class="dot" style="background:#537a52"></span>六角地形色块</div>
+      <div class="chip on" data-layer="g-rivers"><span class="dot" style="background:#8ec5d6"></span>河流边</div>
+      <div class="chip on" data-layer="g-roads"><span class="dot" style="background:#c44a2f"></span>道路</div>
+      <div class="chip on" data-layer="g-rails"><span class="dot" style="background:#e5e5e5"></span>铁路</div>
+      <div class="chip on" data-layer="g-grid"><span class="dot" style="background:#7a8494"></span>六角网格</div>
+      <div class="chip on" data-layer="g-coords"><span class="dot" style="background:#b0b8c5"></span>格号</div>
+      <div class="chip on" data-layer="g-settlements"><span class="dot" style="background:#d6631c"></span>城镇/村县</div>
+      <div class="chip on" data-layer="g-counters"><span class="dot" style="background:#df4b3b"></span>棋盘算子</div>
+    </div>
+
+    <svg id="map-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+    <div class="map-floating">
+      <button class="btn-standalone" id="btn-zoom-in">＋</button>
+      <button class="btn-standalone" id="btn-zoom-out">－</button>
+      <button class="btn-standalone" id="btn-fit">适应窗口</button>
+      <button class="btn-standalone" id="btn-center-xz">定位徐州</button>
+    </div>
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="sidebar">
+    <div class="tabs">
+      <div class="tab active" data-tab="inspect">格位测距</div>
+      <div class="tab" data-tab="counters">算子剧本</div>
+      <div class="tab" data-tab="rules">裁决图表</div>
+      <div class="tab" data-tab="docs">规则全书</div>
+      <div class="tab" data-tab="editor">核验编辑</div>
+    </div>
+
+    <!-- TAB 1: INSPECT & PATHFINDING -->
+    <section class="tab-pane active" id="pane-inspect">
+      <div class="card" id="hex-detail-card">
+        <div class="card-title">
+          <span id="det-title">点击地图任意六角格</span>
+          <span id="det-badge"></span>
+        </div>
+        <div class="kv-grid" id="det-grid">
+          <div class="kv-k">全图规模</div><div class="kv-v">47 列 × 24 行（共 1,128 格）</div>
+          <div class="kv-k">聚落统计</div><div class="kv-v">38 座重镇 + 108 座村县</div>
+          <div class="kv-k">水系路网</div><div class="kv-v">958 河流边 · 399 道路 · 82 铁路</div>
+          <div class="kv-k">操作提示</div><div class="kv-v">滚轮缩放 / 拖拽平移 / 点击查格</div>
+        </div>
+      </div>
+
+      <div class="card" id="hex-stack-card" style="display:none">
+        <div class="card-title"><span id="stack-title">当前格部署单位</span><span id="stack-count" class="tag tag-town">0</span></div>
+        <div id="hex-stack-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">战术测距与行军路径演算 (A*)</div>
+        <div class="row">
+          <button class="btn-standalone" id="btn-set-start">设当前格为起点</button>
+          <button class="btn-standalone" id="btn-set-end">设当前格为终点</button>
+          <button class="btn-standalone" id="btn-clear-path">清除</button>
+        </div>
+        <div class="row">
+          <label style="color:var(--text-muted)">兵种阵营:</label>
+          <select id="path-unit">
+            <option value="pla_inf">解放军步兵 (过河+2, 山地2)</option>
+            <option value="kmt_inf">蒋军步兵 (过河+1D6≈3.5, 山地2)</option>
+            <option value="armor">装甲部队 (山地不可进, 过河+1D6)</option>
+          </select>
+        </div>
+        <div id="path-summary" style="font-size:12px;color:var(--text-muted);line-height:1.6;">
+          选择起点与终点后，自动按《地形效果表》规则计算最优路径（道路/铁路 1 点并忽略山地与河流消耗）。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">战役关键要点快速跳转</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;" id="quick-jumps"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: COUNTERS & SCENARIOS -->
+    <section class="tab-pane" id="pane-counters">
+      <div class="card">
+        <div class="card-title">历史剧本快速摆盘（共 6 套官方剧本）</div>
+        <div id="scen-info" style="font-size:12px;color:var(--text-muted);line-height:1.55;margin-bottom:8px;">
+          在顶部下拉菜单或下方按钮选择任意剧本，即可将历史参战单位摆放到地图对应六角格。
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;" id="scen-buttons"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">全部算子图鉴（390 枚）<span id="cnt-filter-count" style="color:var(--amber);font-size:11.5px;"></span></div>
+        <div class="row">
+          <select id="cnt-filter-sheet" style="flex:1">
+            <option value="all">全部 3 张算子板 (390)</option>
+            <option value="sheet1_pla">算子板 01 · 解放军 (130)</option>
+            <option value="sheet2_kmt">算子板 02 · 蒋军 (130)</option>
+            <option value="sheet3_markers">算子板 03 · 通用标记 (130)</option>
+          </select>
+          <input type="text" id="cnt-search" placeholder="筛选番号/将领/纵队" style="width:140px" />
+        </div>
+        <div class="cnt-grid" id="cnt-gallery"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RULES & CRT CALCULATOR -->
+    <section class="tab-pane" id="pane-rules">
+      <div class="subtabs" id="rule-subtabs">
+        <button class="subtab active" data-rule="crtPLA">解放军战斗表</button>
+        <button class="subtab" data-rule="crtKMT">蒋军战斗表</button>
+        <button class="subtab" data-rule="prisoner">投诚俘虏表</button>
+        <button class="subtab" data-rule="tec">地形效果表</button>
+        <button class="subtab" data-rule="flow">流程与孤立</button>
+        <button class="subtab" data-rule="tracks">回合/综合条</button>
+        <button class="subtab" data-rule="scoring">歼灭得分表</button>
+        <button class="subtab" data-rule="events">16张事件卡</button>
+      </div>
+      <div id="rules-content"></div>
+    </section>
+
+    <!-- TAB 4: FULL RULEBOOK READER -->
+    <section class="tab-pane" id="pane-docs">
+      <div class="subtabs" id="doc-subtabs">
+        <button class="subtab active" data-doc="basic">基础规则</button>
+        <button class="subtab" data-doc="full">完整规则</button>
+        <button class="subtab" data-doc="huaihai">淮海专属与剧本</button>
+        <button class="subtab" data-doc="aid">辅助卡</button>
+      </div>
+      <div class="row">
+        <input type="text" id="doc-search" placeholder="在当前规则书中关键词高亮检索..." style="flex:1" />
+      </div>
+      <div class="card md-view" id="doc-viewer"></div>
+    </section>
+
+    <!-- TAB 3: EDITOR -->
+    <section class="tab-pane" id="pane-editor">
+      <div class="card">
+        <div class="card-title">核验编辑工具 <span id="edit-count" style="color:var(--amber);font-size:11.5px;">未修改</span></div>
+        <p style="color:var(--text-muted);font-size:12px;line-height:1.5;margin-bottom:8px;">
+          开启顶部 <b>「编辑模式」</b> 后，可叠加实拍原图（将「原图叠合」拉至 50%），直接点击六角格或六角边对地形、聚落、河流、道路、铁路做逐项微调，并导出更新后的 <code>map_data.json</code>。
+        </p>
+        <div class="row">
+          <label style="color:var(--text-muted)">点击行为:</label>
+          <select id="edit-tool" style="flex:1">
+            <option value="terrain">修改点击格地形</option>
+            <option value="settlement">修改点击格聚落与名称</option>
+            <option value="river">切换最近六角边：河流</option>
+            <option value="road">切换最近六角边：道路</option>
+            <option value="rail">切换最近六角边：铁路</option>
+          </select>
+        </div>
+
+        <div id="edit-sub-terrain" class="row">
+          <label style="color:var(--text-muted)">目标地形:</label>
+          <select id="edit-terrain-val" style="flex:1">
+            <option value="plain">平地 (plain)</option>
+            <option value="mountain">山地 (mountain)</option>
+            <option value="lake">湖泊 (lake)</option>
+            <option value="sea">海域 (sea)</option>
+          </select>
+        </div>
+
+        <div id="edit-sub-settlement" style="display:none">
+          <div class="row">
+            <label style="color:var(--text-muted)">聚落类型:</label>
+            <select id="edit-set-type" style="flex:1">
+              <option value="none">无聚落</option>
+              <option value="village">村县 (黑点)</option>
+              <option value="town">重镇 (橙点)</option>
+            </select>
+          </div>
+          <div class="row">
+            <label style="color:var(--text-muted)">地名文字:</label>
+            <input type="text" id="edit-set-name" placeholder="留空表示无名村" style="flex:1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">数据导出与校验</div>
+        <div class="row">
+          <button class="btn-primary" id="btn-export-json-2" style="flex:1">下载更新后的 map_data.json</button>
+          <button class="btn-danger" id="btn-reset-edits">重置修改</button>
+        </div>
+        <div id="edit-log" style="margin-top:8px;max-height:220px;overflow-y:auto;font-family:Consolas,monospace;font-size:11px;color:var(--text-muted);line-height:1.5;">
+          暂无编辑操作记录。
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- STATUS BAR -->
+  <footer class="statusbar">
+    <div id="status-left">就绪 · 共 1,128 个六角格 (0001–4624)</div>
+    <div id="status-right">缩放 100% · 坐标网格 flat-top even-q-down</div>
+  </footer>
+</div>
+
+<script src="bundle_data.js"></script>
+<script>
+(async function() {
+  // Load dataset (offline bundle_data.js first, fallback to fetch)
+  let DATA = window.HUAIHAI_DATA;
+  if (!DATA) {
+    const [mapData, mapShapes, gameTables] = await Promise.all([
+      fetch('../assets/data/map_data.json').then(r => r.json()),
+      fetch('../assets/data/map_shapes.json').then(r => r.json()),
+      fetch('../assets/data/game_tables.json').then(r => r.json()),
+    ]);
+    DATA = { mapData, mapShapes, gameTables };
+  }
+
+  const ORIGINAL_JSON = JSON.stringify(DATA.mapData);
+  let mapData = JSON.parse(ORIGINAL_JSON);
+  const shapes = DATA.mapShapes;
+  const tables = DATA.gameTables;
+  const G = mapData.grid;
+  const R = G.hexRadius, DX = G.colStep, DY = G.rowStep, OX = G.originX, OY = G.originY;
+  const W = G.canvasWidth, H = G.canvasHeight;
+  const DIRS = ["N", "NE", "SE", "S", "SW", "NW"];
+  const OPP = { N:"S", NE:"SW", SE:"NW", S:"N", SW:"NE", NW:"SE" };
+  const EDGE_VERTS = [[4,5],[5,0],[0,1],[1,2],[2,3],[3,4]];
+
+  // Fast hex lookup map
+  const hexById = new Map();
+  mapData.hexes.forEach(h => hexById.set(h.id, h));
+
+  function hexCorners(cx, cy, rad = R) {
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const a = Math.PI / 180 * (60 * i);
+      pts.push([cx + rad * Math.cos(a), cy + rad * Math.sin(a)]);
+    }
+    return pts;
+  }
+  function edgeMid(h, dirName) {
+    const d = DIRS.indexOf(dirName);
+    const cs = hexCorners(h.center.x, h.center.y, R);
+    const a = cs[EDGE_VERTS[d][0]], b = cs[EDGE_VERTS[d][1]];
+    return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  }
+  function axialDist(a, b) {
+    const dq = a.axial.q - b.axial.q;
+    const dr = a.axial.r - b.axial.r;
+    return (Math.abs(dq) + Math.abs(dr) + Math.abs(dq + dr)) / 2;
+  }
+  function pixelToNearestHex(x, y) {
+    const approxCol = Math.round((x - OX) / DX);
+    let best = null, bestD2 = Infinity;
+    for (let c = Math.max(0, approxCol - 1); c <= Math.min(G.cols - 1, approxCol + 1); c++) {
+      const approxRow = Math.round((y - OY) / DY - (c % 2 === 0 ? 0.5 : 0)) + 1;
+      for (let r = Math.max(1, approxRow - 1); r <= Math.min(G.rows, approxRow + 1); r++) {
+        const id = String(c).padStart(2, '0') + String(r).padStart(2, '0');
+        const h = hexById.get(id);
+        if (!h) continue;
+        const d2 = (h.center.x - x) ** 2 + (h.center.y - y) ** 2;
+        if (d2 < bestD2) { bestD2 = d2; best = h; }
+      }
+    }
+    return bestD2 <= (R * R) ? best : null;
+  }
+
+  // =====================================================================
+  // BUILD INTERACTIVE SVG SCENE
+  // =====================================================================
+  const svg = document.getElementById('map-svg');
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs = {}, text = null) {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    if (text !== null) node.textContent = text;
+    return node;
+  }
+
+  // Viewport transform state
+  const vpEl = document.getElementById('viewport');
+  let panX = 0, panY = 0, scale = 0.25;
+  let selectedHexId = "2310";
+  let pathStart = null, pathEnd = null;
+  let editMode = false, editCount = 0;
+
+  const sceneRoot = el('g', { id: 'scene-root' });
+  svg.appendChild(sceneRoot);
+
+  // Defs
+  const defs = el('defs');
+  defs.innerHTML = `
+    <linearGradient id="v-parchment" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2efe6"/><stop offset="50%" stop-color="#ece8dc"/><stop offset="100%" stop-color="#e7e2d4"/>
+    </linearGradient>
+    <linearGradient id="v-water" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#456b86"/><stop offset="100%" stop-color="#2c4a60"/>
+    </linearGradient>
+    <linearGradient id="v-mtn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9aa078"/><stop offset="100%" stop-color="#7f855f"/>
+    </linearGradient>
+  `;
+  svg.insertBefore(defs, sceneRoot);
+
+  // Layer groups inside sceneRoot
+  const gBase        = el('g', { id: 'g-base' });
+  const gNatural     = el('g', { id: 'g-natural' });
+  const gTactical    = el('g', { id: 'g-tactical', style: 'display:none' });
+  const gPhoto       = el('g', { id: 'g-photo', opacity: '0', style: 'pointer-events:none' });
+  const gRivers      = el('g', { id: 'g-rivers', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  const gRoads       = el('g', { id: 'g-roads', fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  const gRails       = el('g', { id: 'g-rails', fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  const gGrid        = el('g', { id: 'g-grid' });
+  const gCoords      = el('g', { id: 'g-coords' });
+  const gSettlements = el('g', { id: 'g-settlements' });
+  const gCounters    = el('g', { id: 'g-counters' });
+  const gOverlay     = el('g', { id: 'g-overlay' });
+
+  sceneRoot.append(gBase, gNatural, gTactical, gPhoto, gRivers, gRoads, gRails, gGrid, gCoords, gSettlements, gCounters, gOverlay);
+
+  // Base background + rectified photo element
+  gBase.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, fill: '#1b1d21' }));
+  // Fill hex union backdrop
+  const gBoardFill = el('g');
+  mapData.hexes.forEach(h => {
+    const pts = hexCorners(h.center.x, h.center.y, R + 0.4).map(p => p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    gBoardFill.appendChild(el('polygon', { points: pts, fill: 'url(#v-parchment)' }));
+  });
+  gBase.appendChild(gBoardFill);
+
+  // Natural shapes (mountains & lakes/sea)
+  shapes.mountainPolygons.forEach(mp => {
+    gNatural.appendChild(el('path', { d: mp.d, fill: 'url(#v-mtn)', 'fill-rule': 'evenodd', stroke: '#53593d', 'stroke-width': 2.2, opacity: 0.9 }));
+  });
+  shapes.waterPolygons.forEach(wp => {
+    gNatural.appendChild(el('path', { d: wp.d, fill: 'url(#v-water)', 'fill-rule': 'evenodd', stroke: '#223b4d', 'stroke-width': 2.5 }));
+  });
+
+  // Rectified photo overlay (2K webp with jpg fallback)
+  const photoImg = el('image', { x: 0, y: 0, width: W, height: H, preserveAspectRatio: 'none' });
+  photoImg.setAttributeNS('http://www.w3.org/1999/xlink', 'href', '../assets/rectified/map_board_clean_2k.jpg');
+  photoImg.setAttribute('href', '../assets/rectified/map_board_clean_2k.jpg');
+  gPhoto.appendChild(photoImg);
+
+  // Hex grid polygons & coordinate texts (static geometry)
+  mapData.hexes.forEach(h => {
+    const pts = hexCorners(h.center.x, h.center.y, R).map(p => p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    gGrid.appendChild(el('polygon', { points: pts, fill: 'none', stroke: '#262b31', 'stroke-width': 1.35, opacity: 0.72 }));
+    const isWater = h.terrain === 'lake' || h.terrain === 'sea';
+    gCoords.appendChild(el('text', {
+      x: h.center.x.toFixed(1),
+      y: (h.center.y - DY/2 + 17).toFixed(1),
+      'text-anchor': 'middle',
+      'font-size': 13,
+      'font-weight': 600,
+      fill: isWater ? '#b8d1e0' : '#3b4046',
+      opacity: isWater ? 0.75 : 0.9,
+      'data-coord': h.id
+    }, h.id));
+  });
+
+  // Dynamic layers (re-rendered cleanly whenever edited!)
+  function renderTacticalLayer() {
+    gTactical.innerHTML = '';
+    mapData.hexes.forEach(h => {
+      if (h.terrain === 'plain') return;
+      const pts = hexCorners(h.center.x, h.center.y, R - 0.5).map(p => p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+      const fill = h.terrain === 'mountain' ? '#7d8858' : (h.terrain === 'lake' ? '#37607d' : '#27475e');
+      gTactical.appendChild(el('polygon', { points: pts, fill, opacity: h.terrain === 'mountain' ? 0.48 : 0.58 }));
+    });
+  }
+
+  function renderRiversLayer() {
+    gRivers.innerHTML = '';
+    const gCase = el('g', { stroke: '#2b556a', 'stroke-width': 14.5, fill: 'none' });
+    const gFill = el('g', { stroke: '#99cede', 'stroke-width': 10.2, fill: 'none' });
+    const seen = new Set();
+    mapData.hexes.forEach(h => {
+      const cs = hexCorners(h.center.x, h.center.y, R);
+      h.rivers.forEach(dName => {
+        const nb = h.neighbors[dName];
+        if (!nb) return;
+        const key = h.id < nb ? `${h.id}-${nb}` : `${nb}-${h.id}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        const d = DIRS.indexOf(dName);
+        const a = cs[EDGE_VERTS[d][0]], b = cs[EDGE_VERTS[d][1]];
+        gCase.appendChild(el('line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1) }));
+        gFill.appendChild(el('line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1) }));
+      });
+    });
+    gRivers.append(gCase, gFill);
+  }
+
+  function buildSmoothPathStr(prop) {
+    const out = [];
+    mapData.hexes.forEach(h => {
+      const ds = h[prop];
+      if (!ds || !ds.length) return;
+      const cx = h.center.x, cy = h.center.y;
+      if (ds.length === 2 && !h.settlement) {
+        const m1 = edgeMid(h, ds[0]), m2 = edgeMid(h, ds[1]);
+        out.push(`M${m1[0].toFixed(1)},${m1[1].toFixed(1)}Q${cx.toFixed(1)},${cy.toFixed(1)} ${m2[0].toFixed(1)},${m2[1].toFixed(1)}`);
+      } else {
+        ds.forEach(dn => {
+          const m = edgeMid(h, dn);
+          out.push(`M${m[0].toFixed(1)},${m[1].toFixed(1)}L${cx.toFixed(1)},${cy.toFixed(1)}`);
+        });
+      }
+    });
+    return out.join(' ');
+  }
+
+  function renderInfraLayers() {
+    gRoads.innerHTML = '';
+    const dRoad = buildSmoothPathStr('roads');
+    if (dRoad) {
+      gRoads.appendChild(el('path', { d: dRoad, stroke: '#f2efe6', 'stroke-width': 7.5, opacity: 0.65 }));
+      gRoads.appendChild(el('path', { d: dRoad, stroke: '#b64128', 'stroke-width': 4.4 }));
+    }
+    gRails.innerHTML = '';
+    const dRail = buildSmoothPathStr('railways');
+    if (dRail) {
+      gRails.appendChild(el('path', { d: dRail, stroke: '#181b20', 'stroke-width': 11.5 }));
+      gRails.appendChild(el('path', { d: dRail, stroke: '#f4f3ec', 'stroke-width': 6.4, 'stroke-dasharray': '14,13', 'stroke-linecap': 'butt' }));
+    } else if (activeRuleTab === 'scoring' && DATA.playerAid) {
+      const sc = DATA.playerAid.scoringTable;
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title">${sc.title}</div>
+          <table class="crt">
+            <thead><tr><th>兵团/绥区</th><th>重创要求</th><th>重创分</th><th>歼灭要求</th><th>歼灭分</th></tr></thead>
+            <tbody>
+              ${sc.corps.map(c => `<tr><td style="font-weight:700">${c.name}</td><td>${c.heavyDamageReq}</td><td class="c-o">${c.heavyDamageVP}</td><td>${c.annihilationReq}</td><td class="c-r">${c.annihilationVP}</td></tr>`).join('')}
+            </tbody>
+          </table>
+          <div style="margin-top:8px;font-size:12px;color:var(--text-muted)">
+            ${sc.unitEliminationScoring.map(u => `<div>• <b>${u.category}</b>：${u.scoreText} 分</div>`).join('')}
+          </div>
+        </div>
+      `;
+    } else if (activeRuleTab === 'events' && DATA.playerAid) {
+      box.innerHTML = DATA.playerAid.eventCards.map(ev => `
+        <div class="card">
+          <div class="card-title"><span>${ev.order}. ${ev.title}</span><span class="tag tag-vil">${ev.limit}</span></div>
+          <div style="font-size:12px;line-height:1.55;">
+            <div><b style="color:var(--amber)">条件：</b>${ev.condition}</div>
+            <div style="margin-top:3px;"><b style="color:#8ec5e8">效果：</b>${ev.effect}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  function renderSettlementsLayer() {
+    gSettlements.innerHTML = '';
+    // Waterbody labels
+    mapData.waterbodies.forEach(wb => {
+      if (wb.vertical) {
+        [...wb.name].forEach((ch, idx) => {
+          gSettlements.appendChild(el('text', {
+            x: wb.x, y: wb.y + idx * (wb.fontSize + 5),
+            'text-anchor': 'middle', 'font-size': wb.fontSize, 'font-weight': 700,
+            'font-family': "'Noto Serif SC', 'STSong', serif",
+            fill: '#ddeaf2', stroke: '#1e3749', 'stroke-width': 3, 'paint-order': 'stroke fill', opacity: 0.88
+          }, ch));
+        });
+      } else {
+        gSettlements.appendChild(el('text', {
+          x: wb.x, y: wb.y, 'text-anchor': 'middle', 'font-size': wb.fontSize, 'font-weight': 700,
+          'letter-spacing': wb.letterSpacing || 4,
+          'font-family': "'Noto Serif SC', 'STSong', serif",
+          fill: '#ddeaf2', stroke: '#1e3749', 'stroke-width': 3, 'paint-order': 'stroke fill', opacity: 0.88
+        }, wb.name));
+      }
+    });
+    // Dots & Labels
+    const gDots = el('g'), gLabels = el('g');
+    mapData.hexes.forEach(h => {
+      if (!h.settlement) return;
+      const cx = h.center.x, cy = h.center.y;
+      const isTown = h.settlement.type === 'town';
+      const isXZ = h.id === '2310';
+      if (isTown) {
+        gDots.appendChild(el('circle', { cx, cy, r: isXZ ? 17 : 15, fill: '#fff', stroke: '#7d2f14', 'stroke-width': 1.5 }));
+        gDots.appendChild(el('circle', { cx, cy, r: isXZ ? 12.6 : 11.2, fill: '#d6631c' }));
+        if (h.settlement.name) {
+          const lo = h.settlement.labelOffset || { dx: isXZ ? 28 : 22, dy: isXZ ? 10 : 8, anchor: 'start' };
+          gLabels.appendChild(el('text', {
+            x: cx + lo.dx, y: cy + lo.dy, 'text-anchor': lo.anchor || 'start',
+            'font-family': "'Noto Serif SC', 'STSong', serif",
+            'font-size': isXZ ? 40 : 28, 'font-weight': 900,
+            fill: '#7a1e16', stroke: '#f4f1e8', 'stroke-width': isXZ ? 8 : 6,
+            'paint-order': 'stroke fill', 'stroke-linejoin': 'round'
+          }, h.settlement.name));
+        }
+      } else {
+        gDots.appendChild(el('circle', { cx, cy, r: 13.5, fill: '#fff', stroke: '#222428', 'stroke-width': 1.2 }));
+        gDots.appendChild(el('circle', { cx, cy, r: 9.8, fill: '#1e2126' }));
+        if (h.settlement.name) {
+          const lo = h.settlement.labelOffset || { dx: 0, dy: 31, anchor: 'middle' };
+          gLabels.appendChild(el('text', {
+            x: cx + lo.dx, y: cy + lo.dy, 'text-anchor': lo.anchor || 'middle',
+            'font-family': "'Noto Sans SC', 'Microsoft YaHei', sans-serif",
+            'font-size': 18, 'font-weight': 700,
+            fill: '#1c2026', stroke: '#f2efe6', 'stroke-width': 4.8,
+            'paint-order': 'stroke fill', 'stroke-linejoin': 'round'
+          }, h.settlement.name));
+        }
+      }
+    });
+    gSettlements.append(gDots, gLabels);
+  }
+
+  // Interactive selection / hover / path overlay elements
+  const hoverPoly = el('polygon', { class: 'hex-hover-poly', style: 'display:none' });
+  const selPoly   = el('polygon', { class: 'hex-sel-poly',   style: 'display:none' });
+  const pathLine  = el('polyline', { class: 'hex-path-line', points: '' });
+  const pathMarks = el('g');
+  gOverlay.append(pathLine, pathMarks, hoverPoly, selPoly);
+
+  renderTacticalLayer();
+  renderRiversLayer();
+  renderInfraLayers();
+  renderSettlementsLayer();
+
+  // =====================================================================
+  // PAN & ZOOM CAMERA
+  // =====================================================================
+  function applyTransform() {
+    sceneRoot.setAttribute('transform', `translate(${panX.toFixed(1)}, ${panY.toFixed(1)}) scale(${scale.toFixed(4)})`);
+    document.getElementById('status-right').textContent = `缩放 ${Math.round(scale * 100)}% · 坐标网格 flat-top even-q-down`;
+  }
+  function fitToViewport() {
+    const rect = vpEl.getBoundingClientRect();
+    scale = Math.min((rect.width - 20) / W, (rect.height - 20) / H);
+    panX = (rect.width - W * scale) / 2;
+    panY = (rect.height - H * scale) / 2;
+    applyTransform();
+  }
+  function focusHex(hid, targetScale = 0.85) {
+    const h = hexById.get(hid);
+    if (!h) return;
+    const rect = vpEl.getBoundingClientRect();
+    scale = Math.max(scale, targetScale);
+    panX = rect.width / 2 - h.center.x * scale;
+    panY = rect.height / 2 - h.center.y * scale;
+    selectHex(hid);
+    applyTransform();
+  }
+  function screenToMap(clientX, clientY) {
+    const rect = vpEl.getBoundingClientRect();
+    return [(clientX - rect.left - panX) / scale, (clientY - rect.top - panY) / scale];
+  }
+
+  let isDragging = false, dragMoved = false, dragStartX = 0, dragStartY = 0, startPanX = 0, startPanY = 0;
+  vpEl.addEventListener('mousedown', e => {
+    if (e.target.closest('.map-layer-bar') || e.target.closest('.map-floating')) return;
+    isDragging = true; dragMoved = false;
+    dragStartX = e.clientX; dragStartY = e.clientY;
+    startPanX = panX; startPanY = panY;
+    vpEl.classList.add('dragging');
+  });
+  window.addEventListener('mousemove', e => {
+    if (isDragging) {
+      const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
+      if (Math.hypot(dx, dy) > 4) dragMoved = true;
+      panX = startPanX + dx; panY = startPanY + dy;
+      applyTransform();
+      return;
+    }
+    if (e.target === svg || svg.contains(e.target)) {
+      const [mx, my] = screenToMap(e.clientX, e.clientY);
+      const h = pixelToNearestHex(mx, my);
+      if (h) {
+        hoverPoly.setAttribute('points', hexCorners(h.center.x, h.center.y, R).map(p => p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '));
+        hoverPoly.style.display = '';
+        const tMap = { plain:'平地', mountain:'山地', lake:'湖泊', sea:'海域' };
+        const sLabel = h.settlement ? ` · ${h.settlement.labelCn}「${h.settlement.name || '无名村'}」` : '';
+        document.getElementById('status-left').textContent = `格位 ${h.id} (列${h.col}, 行${h.row} | 轴向 ${h.axial.q},${h.axial.r}) · ${tMap[h.terrain]}${sLabel}`;
+      } else {
+        hoverPoly.style.display = 'none';
+      }
+    } else if (activeRuleTab === 'scoring' && DATA.playerAid) {
+      const sc = DATA.playerAid.scoringTable;
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title">${sc.title}</div>
+          <table class="crt">
+            <thead><tr><th>兵团/绥区</th><th>重创要求</th><th>重创分</th><th>歼灭要求</th><th>歼灭分</th></tr></thead>
+            <tbody>
+              ${sc.corps.map(c => `<tr><td style="font-weight:700">${c.name}</td><td>${c.heavyDamageReq}</td><td class="c-o">${c.heavyDamageVP}</td><td>${c.annihilationReq}</td><td class="c-r">${c.annihilationVP}</td></tr>`).join('')}
+            </tbody>
+          </table>
+          <div style="margin-top:8px;font-size:12px;color:var(--text-muted)">
+            ${sc.unitEliminationScoring.map(u => `<div>• <b>${u.category}</b>：${u.scoreText} 分</div>`).join('')}
+          </div>
+        </div>
+      `;
+    } else if (activeRuleTab === 'events' && DATA.playerAid) {
+      box.innerHTML = DATA.playerAid.eventCards.map(ev => `
+        <div class="card">
+          <div class="card-title"><span>${ev.order}. ${ev.title}</span><span class="tag tag-vil">${ev.limit}</span></div>
+          <div style="font-size:12px;line-height:1.55;">
+            <div><b style="color:var(--amber)">条件：</b>${ev.condition}</div>
+            <div style="margin-top:3px;"><b style="color:#8ec5e8">效果：</b>${ev.effect}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+  });
+  window.addEventListener('mouseup', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    vpEl.classList.remove('dragging');
+    if (!dragMoved && (e.target === svg || svg.contains(e.target))) {
+      const [mx, my] = screenToMap(e.clientX, e.clientY);
+      const h = pixelToNearestHex(mx, my);
+      if (h) {
+        if (editMode) handleEditClick(h, mx, my);
+        else selectHex(h.id);
+      }
+    } else if (activeRuleTab === 'scoring' && DATA.playerAid) {
+      const sc = DATA.playerAid.scoringTable;
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title">${sc.title}</div>
+          <table class="crt">
+            <thead><tr><th>兵团/绥区</th><th>重创要求</th><th>重创分</th><th>歼灭要求</th><th>歼灭分</th></tr></thead>
+            <tbody>
+              ${sc.corps.map(c => `<tr><td style="font-weight:700">${c.name}</td><td>${c.heavyDamageReq}</td><td class="c-o">${c.heavyDamageVP}</td><td>${c.annihilationReq}</td><td class="c-r">${c.annihilationVP}</td></tr>`).join('')}
+            </tbody>
+          </table>
+          <div style="margin-top:8px;font-size:12px;color:var(--text-muted)">
+            ${sc.unitEliminationScoring.map(u => `<div>• <b>${u.category}</b>：${u.scoreText} 分</div>`).join('')}
+          </div>
+        </div>
+      `;
+    } else if (activeRuleTab === 'events' && DATA.playerAid) {
+      box.innerHTML = DATA.playerAid.eventCards.map(ev => `
+        <div class="card">
+          <div class="card-title"><span>${ev.order}. ${ev.title}</span><span class="tag tag-vil">${ev.limit}</span></div>
+          <div style="font-size:12px;line-height:1.55;">
+            <div><b style="color:var(--amber)">条件：</b>${ev.condition}</div>
+            <div style="margin-top:3px;"><b style="color:#8ec5e8">效果：</b>${ev.effect}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+  });
+  vpEl.addEventListener('wheel', e => {
+    e.preventDefault();
+    const rect = vpEl.getBoundingClientRect();
+    const cx = e.clientX - rect.left, cy = e.clientY - rect.top;
+    const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+    const newScale = Math.min(2.6, Math.max(0.14, scale * factor));
+    panX = cx - (cx - panX) * (newScale / scale);
+    panY = cy - (cy - panY) * (newScale / scale);
+    scale = newScale;
+    applyTransform();
+  }, { passive: false });
+
+  document.getElementById('btn-zoom-in').onclick = () => {
+    const r = vpEl.getBoundingClientRect();
+    const ns = Math.min(2.6, scale * 1.28);
+    panX = r.width/2 - (r.width/2 - panX)*(ns/scale); panY = r.height/2 - (r.height/2 - panY)*(ns/scale); scale = ns; applyTransform();
+  };
+  document.getElementById('btn-zoom-out').onclick = () => {
+    const r = vpEl.getBoundingClientRect();
+    const ns = Math.max(0.14, scale / 1.28);
+    panX = r.width/2 - (r.width/2 - panX)*(ns/scale); panY = r.height/2 - (r.height/2 - panY)*(ns/scale); scale = ns; applyTransform();
+  };
+  document.getElementById('btn-fit').onclick = fitToViewport;
+  document.getElementById('btn-center-xz').onclick = () => focusHex('2310', 0.9);
+
+  // =====================================================================
+  // DISPLAY MODES & LAYER TOGGLES
+  // =====================================================================
+  const photoSlider = document.getElementById('photo-opacity');
+  const photoVal = document.getElementById('photo-opacity-val');
+  function setPhotoOpacity(pct) {
+    photoSlider.value = pct;
+    photoVal.textContent = pct + '%';
+    gPhoto.setAttribute('opacity', (pct / 100).toFixed(2));
+  }
+  photoSlider.addEventListener('input', e => setPhotoOpacity(Number(e.target.value)));
+
+  document.querySelectorAll('#mode-group .btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#mode-group .btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const m = btn.dataset.mode;
+      const chipTac = document.querySelector('[data-layer="g-tactical"]');
+      if (m === 'vector') {
+        setPhotoOpacity(0);
+        gTactical.style.display = 'none'; chipTac.classList.remove('on');
+        ['g-natural','g-rivers','g-roads','g-rails','g-settlements'].forEach(id => {
+          document.getElementById(id).style.display = '';
+          document.querySelector(`[data-layer="${id}"]`).classList.add('on');
+        });
+      } else if (m === 'tactical') {
+        setPhotoOpacity(0);
+        gTactical.style.display = ''; chipTac.classList.add('on');
+      } else if (m === 'photo') {
+        setPhotoOpacity(100);
+        ['g-rivers','g-roads','g-rails','g-settlements','g-tactical'].forEach(id => {
+          document.getElementById(id).style.display = 'none';
+          const c = document.querySelector(`[data-layer="${id}"]`);
+          if (c) c.classList.remove('on');
+        });
+      }
+    };
+  });
+
+  document.querySelectorAll('#layer-bar .chip').forEach(chip => {
+    chip.onclick = () => {
+      const id = chip.dataset.layer;
+      const target = document.getElementById(id);
+      const on = chip.classList.toggle('on');
+      target.style.display = on ? '' : 'none';
+    };
+  });
+
+  // =====================================================================
+  // HEX INSPECTION & A* PATHFINDING
+  // =====================================================================
+  function selectHex(hid) {
+    const h = hexById.get(hid);
+    if (!h) return;
+    selectedHexId = hid;
+    selPoly.setAttribute('points', hexCorners(h.center.x, h.center.y, R).map(p => p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '));
+    selPoly.style.display = '';
+
+    const tCn = { plain:'平地', mountain:'山地', lake:'湖泊', sea:'海域' };
+    const tCls = { plain:'tag-plain', mountain:'tag-mtn', lake:'tag-water', sea:'tag-water' };
+    document.getElementById('det-title').textContent = `格位 ${h.id}` + (h.settlement ? ` · ${h.settlement.name || '无名村'}` : '');
+    let badgeHtml = `<span class="tag ${tCls[h.terrain]}">${tCn[h.terrain]}</span>`;
+    if (h.settlement) {
+      badgeHtml += `<span class="tag ${h.settlement.type==='town'?'tag-town':'tag-vil'}">${h.settlement.labelCn}</span>`;
+    }
+    document.getElementById('det-badge').innerHTML = badgeHtml;
+
+    const defBonus = h.settlement ? (h.settlement.type === 'town' ? '重镇：一枚防御×2' : '村县：一枚防御+1') : '无';
+    const mtnShift = h.terrain === 'mountain' ? '战斗左移1列 · 装甲不可进' : (h.impassable ? '不可进入' : '无地形列移');
+    document.getElementById('det-grid').innerHTML = `
+      <div class="kv-k">偏移坐标</div><div class="kv-v">第 ${h.col} 列，第 ${h.row} 行 (${h.id})</div>
+      <div class="kv-k">轴向坐标</div><div class="kv-v">q = ${h.axial.q}, r = ${h.axial.r}</div>
+      <div class="kv-k">像素中心</div><div class="kv-v">(${h.center.x}, ${h.center.y})</div>
+      <div class="kv-k">基础移动</div><div class="kv-v">${h.impassable ? '不可进入' : (h.baseMoveCost + (h.settlementMoveExtra ? ' (+1 重镇)' : ''))}</div>
+      <div class="kv-k">防御修正</div><div class="kv-v">${defBonus}</div>
+      <div class="kv-k">地形影响</div><div class="kv-v">${mtnShift}</div>
+      <div class="kv-k">河流边</div><div class="kv-v">${h.rivers.length ? h.rivers.join(', ') : '无'}</div>
+      <div class="kv-k">连通道路</div><div class="kv-v">${h.roads.length ? h.roads.join(', ') : '无'}</div>
+      <div class="kv-k">连通铁路</div><div class="kv-v">${h.railways.length ? h.railways.join(', ') : '无'}</div>
+    `;
+    renderHexStackPanel(hid);
+  }
+
+  function computePath() {
+    pathLine.setAttribute('points', '');
+    pathMarks.innerHTML = '';
+    if (!pathStart || !pathEnd) return;
+    const startH = hexById.get(pathStart), endH = hexById.get(pathEnd);
+    const unit = document.getElementById('path-unit').value;
+    const sumEl = document.getElementById('path-summary');
+
+    // A* search using TEC rules
+    const dist = new Map([[pathStart, 0]]);
+    const prev = new Map();
+    const open = new Set([pathStart]);
+    while (open.size) {
+      let cur = null, bestF = Infinity;
+      for (const id of open) {
+        const f = dist.get(id) + axialDist(hexById.get(id), endH);
+        if (f < bestF) { bestF = f; cur = id; }
+      }
+      if (cur === pathEnd) break;
+      open.delete(cur);
+      const ch = hexById.get(cur);
+      for (const [dir, nbId] of Object.entries(ch.neighbors)) {
+        const nh = hexById.get(nbId);
+        if (nh.impassable) continue;
+        const hasRoadOrRail = ch.roads.includes(dir) || ch.railways.includes(dir);
+        let cost = 1;
+        if (hasRoadOrRail) {
+          cost = 1; // 道路/铁路: 1 (忽略其他地形)
+        } else {
+          if (unit === 'armor' && nh.terrain === 'mountain') continue;
+          cost = nh.terrain === 'mountain' ? 2 : 1;
+          if (nh.settlement && nh.settlement.type === 'town') cost += 1;
+          if (ch.rivers.includes(dir)) cost += (unit === 'pla_inf' ? 2 : 3.5);
+        }
+        const nd = dist.get(cur) + cost;
+        if (nd < (dist.get(nbId) ?? Infinity)) {
+          dist.set(nbId, nd);
+          prev.set(nbId, cur);
+          open.add(nbId);
+        }
+      }
+    }
+
+    if (!dist.has(pathEnd)) {
+      sumEl.innerHTML = `<span style="color:var(--pla)">无法到达目标格（被湖海或山地阻断）。</span>`;
+      return;
+    }
+    const chain = [];
+    for (let u = pathEnd; u; u = prev.get(u)) chain.push(u);
+    chain.reverse();
+    pathLine.setAttribute('points', chain.map(id => {
+      const h = hexById.get(id); return `${h.center.x},${h.center.y}`;
+    }).join(' '));
+    [pathStart, pathEnd].forEach((id, i) => {
+      const h = hexById.get(id);
+      pathMarks.appendChild(el('circle', { cx: h.center.x, cy: h.center.y, r: 22, fill: i===0?'#3ea86b':'#df4b3b', stroke: '#fff', 'stroke-width': 3.5 }));
+    });
+    const straight = axialDist(startH, endH);
+    sumEl.innerHTML = `
+      <b>${pathStart}</b> (${startH.settlement?.name||'野外'}) → <b>${pathEnd}</b> (${endH.settlement?.name||'野外'})<br/>
+      直线六角距：<b>${straight} 格</b> · 路径步数：<b>${chain.length - 1} 格</b> · 预计消耗移动力：<b>${dist.get(pathEnd).toFixed(1)} MP</b>
+    `;
+  }
+
+  document.getElementById('btn-set-start').onclick = () => { pathStart = selectedHexId; computePath(); };
+  document.getElementById('btn-set-end').onclick = () => { pathEnd = selectedHexId; computePath(); };
+  document.getElementById('btn-clear-path').onclick = () => { pathStart = pathEnd = null; computePath(); document.getElementById('path-summary').textContent = '已清除路径。'; };
+  document.getElementById('path-unit').onchange = computePath;
+
+  // Quick historical battle jumps
+  const KEY_LOCS = [
+    ["2310","徐州"], ["2910","碾庄集"], ["2018","双堆集"], ["1612","陈官庄"],
+    ["2016","宿县"], ["2420","固镇"], ["2424","蚌埠"], ["0608","商丘"],
+    ["1413","永城"], ["3409","新安镇"], ["3413","宿迁"], ["4117","淮阴"], ["4206","海州"]
+  ];
+  const qj = document.getElementById('quick-jumps');
+  KEY_LOCS.forEach(([id, name]) => {
+    const b = document.createElement('button');
+    b.className = 'subtab'; b.textContent = `${name} (${id})`;
+    b.onclick = () => focusHex(id, 0.95);
+    qj.appendChild(b);
+  });
+
+  // Search box
+  const searchInput = document.getElementById('search-input');
+  const searchRes = document.getElementById('search-results');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim();
+    if (!q) { searchRes.style.display = 'none'; return; }
+    const hits = mapData.hexes.filter(h =>
+      h.id.includes(q) || (h.settlement && h.settlement.name && h.settlement.name.includes(q))
+    ).slice(0, 14);
+    if (!hits.length) { searchRes.style.display = 'none'; return; }
+    searchRes.innerHTML = hits.map(h => `
+      <div class="search-item" data-id="${h.id}">
+        <span><b>${h.settlement ? (h.settlement.name || '无名村') : '野外格'}</b></span>
+        <span style="color:var(--text-muted)">${h.id}</span>
+      </div>
+    `).join('');
+    searchRes.style.display = 'block';
+    searchRes.querySelectorAll('.search-item').forEach(item => {
+      item.onclick = () => { focusHex(item.dataset.id, 1.0); searchRes.style.display = 'none'; searchInput.value = ''; };
+    });
+  });
+
+  // =====================================================================
+  // RULES & INTERACTIVE CRT TAB
+  // =====================================================================
+  let activeRuleTab = 'crtPLA';
+  let crtSelCol = '3/1', crtSelRoll = 4;
+
+  function fmtSide(s) {
+    const cls = s.color === 'red' ? 'c-r' : (s.color === 'orange' ? 'c-o' : 'c-w');
+    return `<span class="${cls}${s.retreat ? ' u-line' : ''}">${s.display}</span>`;
+  }
+  function explainSide(label, s) {
+    const parts = [];
+    if (s.loss > 0) parts.push(`兵力-${s.loss}`);
+    if (s.fatigue) parts.push(`疲劳+1(已疲惫则失能)`);
+    if (s.disorganize) parts.push(`单位失能(已失能则兵力-1)`);
+    if (s.retreat) parts.push(`全员撤退1格(无法撤退则失能)`);
+    return `<b>${label}</b>：${parts.length ? parts.join(' + ') : '无损失'}`;
+  }
+
+  function renderRulesTab() {
+    const box = document.getElementById('rules-content');
+    if (activeRuleTab === 'crtPLA' || activeRuleTab === 'crtKMT') {
+      const crt = tables[activeRuleTab];
+      const rowObj = crt.rows.find(r => r.roll === crtSelRoll) || crt.rows[3];
+      const resCell = rowObj.cells[crtSelCol];
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span>${crt.title}</span><button class="btn-primary" id="btn-roll-crt">🎲 掷 1D6</button></div>
+          <div class="row">
+            <label style="color:var(--text-muted)">战力比:</label>
+            <select id="sel-crt-col">${crt.columns.map(c => `<option ${c===crtSelCol?'selected':''}>${c}</option>`).join('')}</select>
+            <label style="color:var(--text-muted)">修正骰点:</label>
+            <select id="sel-crt-roll">${[1,2,3,4,5,6,7].map(n => `<option value="${n}" ${n===crtSelRoll?'selected':''}>${n}</option>`).join('')}</select>
+          </div>
+          <div style="background:var(--bg-dark);padding:7px 9px;border-radius:4px;border-left:3px solid ${crt.accentColor};margin-bottom:8px;line-height:1.6;">
+            ${explainSide('攻方承受', resCell.attacker)}<br/>
+            ${explainSide('守方承受', resCell.defender)}
+          </div>
+          <table class="crt">
+            <thead><tr><th>骰</th>${crt.columns.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${crt.rows.map(r => `<tr><th>${r.roll}</th>${crt.columns.map(c => {
+                const cell = r.cells[c];
+                const hl = (r.roll === crtSelRoll && c === crtSelCol) ? 'hl' : '';
+                return `<td class="${hl}" data-r="${r.roll}" data-c="${c}" style="cursor:pointer">${fmtSide(cell.attacker)}/${fmtSide(cell.defender)}</td>`;
+              }).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+          <div style="margin-top:8px;font-size:11.5px;color:var(--text-muted);line-height:1.55;">
+            ${crt.legend.map(l => `<div><span class="${l.color==='red'?'c-r':l.color==='orange'?'c-o':'c-w'}${l.underline?' u-line':''}">${l.symbol}</span>：${l.text}</div>`).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('sel-crt-col').onchange = e => { crtSelCol = e.target.value; renderRulesTab(); };
+      document.getElementById('sel-crt-roll').onchange = e => { crtSelRoll = Number(e.target.value); renderRulesTab(); };
+      document.getElementById('btn-roll-crt').onclick = () => { crtSelRoll = Math.floor(Math.random()*6)+1; renderRulesTab(); };
+      box.querySelectorAll('td[data-r]').forEach(td => {
+        td.onclick = () => { crtSelRoll = Number(td.dataset.r); crtSelCol = td.dataset.c; renderRulesTab(); };
+      });
+    } else if (activeRuleTab === 'prisoner') {
+      const p = tables.prisonerTable;
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title">${p.title}</div>
+          <table class="crt">
+            <thead><tr><th>骰点</th>${p.columns.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${p.rows.map(r => `<tr><th>${r.roll}</th>${p.columns.map(c => {
+                const cell = r.cells[c];
+                return `<td class="${cell.color==='orange'?'c-o':'c-w'}">${cell.prisoners}</td>`;
+              }).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+          <div style="margin-top:8px;font-size:12px;color:var(--text-muted);line-height:1.6;">
+            ${p.notes.map(n => `<div>• ${n}</div>`).join('')}
+          </div>
+        </div>
+      `;
+    } else if (activeRuleTab === 'tec') {
+      const tec = tables.terrainEffects;
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title">${tec.title}</div>
+          <table class="crt" style="text-align:left">
+            <thead><tr><th>地形</th><th>移动消耗</th><th>战斗影响</th></tr></thead>
+            <tbody>
+              ${tec.entries.map(e => `
+                <tr>
+                  <td style="font-weight:800;padding:6px">${e.name}</td>
+                  <td style="padding:6px">${e.moveCost}${e.moveNote ? `<div style="font-size:11px;color:var(--text-muted)">${e.moveNote}</div>`:''}</td>
+                  <td style="padding:6px">${e.combatEffect}${e.combatNote ? `<div style="font-size:11px;color:var(--text-muted)">${e.combatNote}</div>`:''}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else if (activeRuleTab === 'flow') {
+      const fl = tables.turnSequence, iso = tables.isolationRules;
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title">${fl.title}</div>
+          <div style="line-height:1.65;font-size:12px;">
+            ${fl.phases.map(p => {
+              const col = p.faction==='PLA'?'var(--pla)':(p.faction==='KMT'?'var(--kmt)':'#f2efe8');
+              return `<div style="font-weight:800;color:${col}">◆ ${p.name}</div>` +
+                p.steps.map(s => `<div style="padding-left:14px;color:var(--text-muted)">— ${s}</div>`).join('');
+            }).join('')}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">${iso.title}</div>
+          <div style="line-height:1.6;font-size:12px;">
+            ${iso.supplyChecks.map(s => `
+              <div style="margin-bottom:5px;">
+                <span style="color:${s.markerColor};font-weight:800">◆ ${s.title ? s.title + '：' : ''}</span>${s.text || s.subtitle || ''}
+                ${s.tiers ? s.tiers.map(t => `<div style="padding-left:14px;color:var(--text-muted)">${t.text}</div>`).join('') : ''}
+              </div>
+            `).join('')}
+            <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;"/>
+            ${iso.statusEffects.map(e => `<div style="margin-bottom:4px;"><span style="color:${e.markerColor};font-weight:800">◆ ${e.name}：</span>${e.text}</div>`).join('')}
+          </div>
+        </div>
+      `;
+    } else if (activeRuleTab === 'tracks') {
+      const tt = tables.turnTrack, gt = tables.generalTrack;
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title">${tt.title}</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;">
+            ${tt.months.map((m,i) => `<div class="track-cell${i===0?' active':''}" onclick="this.parentNode.querySelectorAll('.track-cell').forEach(x=>x.classList.remove('active'));this.classList.add('active')">
+              <div style="color:var(--kmt);font-weight:800;font-size:11px;text-align:right">${m.airPointsDice}</div>
+              <div style="font-size:11px">${m.year}</div><div style="font-weight:800">${m.month}</div>
+            </div>`).join('')}
+          </div>
+          <div class="track-grid">
+            ${tt.turns.map((t,i) => `<div class="track-cell${i===0?' active':''}" onclick="this.parentNode.querySelectorAll('.track-cell').forEach(x=>x.classList.remove('active'));this.classList.add('active')">
+              <div style="font-size:16px;font-weight:800">${t.turn}</div>
+              <div style="font-size:10.5px;color:var(--text-muted)">${t.days}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">${gt.title}</div>
+          <div class="track-grid">
+            ${gt.values.map((v,i) => `<div class="track-cell${i===0?' active':''}" onclick="this.parentNode.querySelectorAll('.track-cell').forEach(x=>x.classList.remove('active'));this.classList.add('active')">
+              <div style="font-size:18px;font-weight:800">${v}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+      `;
+    } else if (activeRuleTab === 'scoring' && DATA.playerAid) {
+      const sc = DATA.playerAid.scoringTable;
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title">${sc.title}</div>
+          <table class="crt">
+            <thead><tr><th>兵团/绥区</th><th>重创要求</th><th>重创分</th><th>歼灭要求</th><th>歼灭分</th></tr></thead>
+            <tbody>
+              ${sc.corps.map(c => `<tr><td style="font-weight:700">${c.name}</td><td>${c.heavyDamageReq}</td><td class="c-o">${c.heavyDamageVP}</td><td>${c.annihilationReq}</td><td class="c-r">${c.annihilationVP}</td></tr>`).join('')}
+            </tbody>
+          </table>
+          <div style="margin-top:8px;font-size:12px;color:var(--text-muted)">
+            ${sc.unitEliminationScoring.map(u => `<div>• <b>${u.category}</b>：${u.scoreText} 分</div>`).join('')}
+          </div>
+        </div>
+      `;
+    } else if (activeRuleTab === 'events' && DATA.playerAid) {
+      box.innerHTML = DATA.playerAid.eventCards.map(ev => `
+        <div class="card">
+          <div class="card-title"><span>${ev.order}. ${ev.title}</span><span class="tag tag-vil">${ev.limit}</span></div>
+          <div style="font-size:12px;line-height:1.55;">
+            <div><b style="color:var(--amber)">条件：</b>${ev.condition}</div>
+            <div style="margin-top:3px;"><b style="color:#8ec5e8">效果：</b>${ev.effect}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  document.querySelectorAll('#rule-subtabs .subtab').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#rule-subtabs .subtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeRuleTab = btn.dataset.rule;
+      renderRulesTab();
+    };
+  });
+  renderRulesTab();
+
+  // Sidebar Tabs
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('pane-' + tab.dataset.tab).classList.add('active');
+    };
+  });
+
+  // =====================================================================
+  // MAP EDITOR & JSON EXPORT
+  // =====================================================================
+  const editBtn = document.getElementById('btn-edit-mode');
+  const editToolSel = document.getElementById('edit-tool');
+  const editLog = document.getElementById('edit-log');
+
+  function toggleEditMode(force) {
+    editMode = force !== undefined ? force : !editMode;
+    editBtn.classList.toggle('active', editMode);
+    vpEl.classList.toggle('edit-cursor', editMode);
+    if (editMode) {
+      document.querySelector('.tab[data-tab="editor"]').click();
+    } else if (activeRuleTab === 'scoring' && DATA.playerAid) {
+      const sc = DATA.playerAid.scoringTable;
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title">${sc.title}</div>
+          <table class="crt">
+            <thead><tr><th>兵团/绥区</th><th>重创要求</th><th>重创分</th><th>歼灭要求</th><th>歼灭分</th></tr></thead>
+            <tbody>
+              ${sc.corps.map(c => `<tr><td style="font-weight:700">${c.name}</td><td>${c.heavyDamageReq}</td><td class="c-o">${c.heavyDamageVP}</td><td>${c.annihilationReq}</td><td class="c-r">${c.annihilationVP}</td></tr>`).join('')}
+            </tbody>
+          </table>
+          <div style="margin-top:8px;font-size:12px;color:var(--text-muted)">
+            ${sc.unitEliminationScoring.map(u => `<div>• <b>${u.category}</b>：${u.scoreText} 分</div>`).join('')}
+          </div>
+        </div>
+      `;
+    } else if (activeRuleTab === 'events' && DATA.playerAid) {
+      box.innerHTML = DATA.playerAid.eventCards.map(ev => `
+        <div class="card">
+          <div class="card-title"><span>${ev.order}. ${ev.title}</span><span class="tag tag-vil">${ev.limit}</span></div>
+          <div style="font-size:12px;line-height:1.55;">
+            <div><b style="color:var(--amber)">条件：</b>${ev.condition}</div>
+            <div style="margin-top:3px;"><b style="color:#8ec5e8">效果：</b>${ev.effect}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+  editBtn.onclick = () => toggleEditMode();
+
+  editToolSel.onchange = () => {
+    document.getElementById('edit-sub-terrain').style.display = editToolSel.value === 'terrain' ? 'flex' : 'none';
+    document.getElementById('edit-sub-settlement').style.display = editToolSel.value === 'settlement' ? 'block' : 'none';
+  };
+
+  function logEdit(msg) {
+    editCount++;
+    document.getElementById('edit-count').textContent = `已修改 ${editCount} 项`;
+    const div = document.createElement('div');
+    div.textContent = `[#${editCount}] ${msg}`;
+    if (editCount === 1) editLog.innerHTML = '';
+    editLog.prepend(div);
+  }
+
+  function handleEditClick(h, mx, my) {
+    selectHex(h.id);
+    const tool = editToolSel.value;
+    if (tool === 'terrain') {
+      const nv = document.getElementById('edit-terrain-val').value;
+      h.terrain = nv;
+      h.impassable = nv === 'lake' || nv === 'sea';
+      h.armorProhibited = nv === 'mountain' || h.impassable;
+      h.baseMoveCost = h.impassable ? null : (nv === 'mountain' ? 2 : 1);
+      h.combatShift = nv === 'mountain' ? -1 : 0;
+      renderTacticalLayer();
+      gTactical.style.display = '';
+      document.querySelector('[data-layer="g-tactical"]').classList.add('on');
+      selectHex(h.id);
+      logEdit(`格 ${h.id} 地形 → ${nv}`);
+    } else if (tool === 'settlement') {
+      const st = document.getElementById('edit-set-type').value;
+      const sn = document.getElementById('edit-set-name').value.trim();
+      if (st === 'none') {
+        h.settlement = null; h.settlementMoveExtra = 0;
+      } else {
+        h.settlement = { type: st, labelCn: st === 'town' ? '重镇' : '村县', name: sn };
+        h.settlementMoveExtra = st === 'town' ? 1 : 0;
+      }
+      renderSettlementsLayer();
+      selectHex(h.id);
+      logEdit(`格 ${h.id} 聚落 → ${st} ${sn}`);
+    } else if (tool === 'river' || tool === 'road' || tool === 'rail') {
+      // Find nearest hex edge direction from (mx, my)
+      let bestDir = null, bestD2 = Infinity;
+      for (const dn of DIRS) {
+        const m = edgeMid(h, dn);
+        const d2 = (m[0] - mx)**2 + (m[1] - my)**2;
+        if (d2 < bestD2) { bestD2 = d2; bestDir = dn; }
+      }
+      const nbId = h.neighbors[bestDir];
+      if (!nbId) return;
+      const nb = hexById.get(nbId);
+      const prop = tool === 'river' ? 'rivers' : (tool === 'road' ? 'roads' : 'railways');
+      const idx = h[prop].indexOf(bestDir);
+      const opp = OPP[bestDir];
+      if (idx >= 0) {
+        h[prop].splice(idx, 1);
+        const j = nb[prop].indexOf(opp);
+        if (j >= 0) nb[prop].splice(j, 1);
+        logEdit(`移除 ${tool} 边: ${h.id} ↔ ${nbId}`);
+      } else {
+        h[prop].push(bestDir);
+        if (!nb[prop].includes(opp)) nb[prop].push(opp);
+        logEdit(`添加 ${tool} 边: ${h.id} ↔ ${nbId}`);
+      }
+      if (tool === 'river') renderRiversLayer();
+      else renderInfraLayers();
+      selectHex(h.id);
+    } else if (activeRuleTab === 'scoring' && DATA.playerAid) {
+      const sc = DATA.playerAid.scoringTable;
+      box.innerHTML = `
+        <div class="card">
+          <div class="card-title">${sc.title}</div>
+          <table class="crt">
+            <thead><tr><th>兵团/绥区</th><th>重创要求</th><th>重创分</th><th>歼灭要求</th><th>歼灭分</th></tr></thead>
+            <tbody>
+              ${sc.corps.map(c => `<tr><td style="font-weight:700">${c.name}</td><td>${c.heavyDamageReq}</td><td class="c-o">${c.heavyDamageVP}</td><td>${c.annihilationReq}</td><td class="c-r">${c.annihilationVP}</td></tr>`).join('')}
+            </tbody>
+          </table>
+          <div style="margin-top:8px;font-size:12px;color:var(--text-muted)">
+            ${sc.unitEliminationScoring.map(u => `<div>• <b>${u.category}</b>：${u.scoreText} 分</div>`).join('')}
+          </div>
+        </div>
+      `;
+    } else if (activeRuleTab === 'events' && DATA.playerAid) {
+      box.innerHTML = DATA.playerAid.eventCards.map(ev => `
+        <div class="card">
+          <div class="card-title"><span>${ev.order}. ${ev.title}</span><span class="tag tag-vil">${ev.limit}</span></div>
+          <div style="font-size:12px;line-height:1.55;">
+            <div><b style="color:var(--amber)">条件：</b>${ev.condition}</div>
+            <div style="margin-top:3px;"><b style="color:#8ec5e8">效果：</b>${ev.effect}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  function rebuildAndExportJson() {
+    // Sync top-level edge arrays & settlement lists from hex objects
+    const rivers = [], roads = [], railways = [], towns = [], villages = [];
+    const seenRv = new Set(), seenRd = new Set(), seenRl = new Set();
+    mapData.hexes.forEach(h => {
+      if (h.settlement?.type === 'town') towns.push({ hex: h.id, name: h.settlement.name });
+      else if (h.settlement?.type === 'village') villages.push({ hex: h.id, name: h.settlement.name });
+      [['rivers', rivers, seenRv], ['roads', roads, seenRd], ['railways', railways, seenRl]].forEach(([prop, arr, seen]) => {
+        h[prop].forEach(dn => {
+          const nb = h.neighbors[dn];
+          if (!nb) return;
+          const [a, b] = h.id < nb ? [h.id, nb] : [nb, h.id];
+          const k = `${a}-${b}`;
+          if (!seen.has(k)) { seen.add(k); arr.push({ a, b, dirFromA: h.id < nb ? dn : OPP[dn] }); }
+        });
+      });
+    });
+    mapData.settlements = { towns, villages };
+    mapData.edges.rivers = rivers;
+    mapData.edges.roads = roads;
+    mapData.edges.railways = railways;
+    mapData.meta.townCount = towns.length;
+    mapData.meta.villageCount = villages.length;
+    mapData.meta.riverEdgeCount = rivers.length;
+    mapData.meta.roadLinkCount = roads.length;
+    mapData.meta.railwayLinkCount = railways.length;
+
+    const blob = new Blob([JSON.stringify(mapData, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'map_data.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+  document.getElementById('btn-export-json').onclick = rebuildAndExportJson;
+  document.getElementById('btn-export-json-2').onclick = rebuildAndExportJson;
+  document.getElementById('btn-reset-edits').onclick = () => {
+    mapData = JSON.parse(ORIGINAL_JSON);
+    hexById.clear(); mapData.hexes.forEach(h => hexById.set(h.id, h));
+    editCount = 0;
+    document.getElementById('edit-count').textContent = '未修改';
+    editLog.textContent = '已重置为初始数据。';
+    renderTacticalLayer(); renderRiversLayer(); renderInfraLayers(); renderSettlementsLayer();
+    selectHex(selectedHexId);
+  };
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (e.key === '0') fitToViewport();
+    else if (e.key === 'e' || e.key === 'E') toggleEditMode();
+    else if (e.key === 'r' || e.key === 'R') setPhotoOpacity(Number(photoSlider.value) > 0 ? 0 : 50);
+  });
+
+  // =====================================================================
+  // COUNTERS GALLERY, ON-MAP SCENARIO DEPLOYMENT & RULEBOOK READER
+  // =====================================================================
+  const countersList = DATA.counters?.counters || [];
+  const counterById = new Map(countersList.map(c => [c.id, c]));
+  const scenariosList = DATA.scenarios?.scenarios || [];
+  let counterStyle = 'vector'; // 'vector' | 'rectified'
+  let activeScenarioId = '';
+  let activeDeployMap = new Map(); // hexId -> [counterObj, ...]
+
+  function counterImgSrc(cnt) {
+    return '../' + (counterStyle === 'vector' ? cnt.vectorSvg : cnt.rectifiedImage);
+  }
+
+  function renderMapCounters() {
+    gCounters.innerHTML = '';
+    activeDeployMap.forEach((stack, hid) => {
+      const h = hexById.get(hid);
+      if (!h || !stack.length) return;
+      const top = stack[0];
+      const sz = 68;
+      const x = h.center.x - sz / 2, y = h.center.y - sz / 2;
+      const grp = el('g', { style: 'cursor:pointer' });
+      // Subtle stacked cards shadow effect when >1 unit
+      if (stack.length > 1) {
+        grp.appendChild(el('rect', { x: x + 6, y: y + 6, width: sz, height: sz, rx: 6, fill: '#111', opacity: 0.65 }));
+      }
+      const img = el('image', { x, y, width: sz, height: sz });
+      const src = counterImgSrc(top);
+      img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', src);
+      img.setAttribute('href', src);
+      grp.appendChild(img);
+      if (stack.length > 1) {
+        const bx = x + sz - 8, by = y + 4;
+        grp.appendChild(el('circle', { cx: bx, cy: by, r: 14, fill: top.faction === 'PLA' ? '#cf382b' : '#2570b5', stroke: '#fff', 'stroke-width': 2 }));
+        grp.appendChild(el('text', { x: bx, y: by + 5, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#fff' }, stack.length));
+      }
+      gCounters.appendChild(grp);
+    });
+  }
+
+  function renderHexStackPanel(hid) {
+    const card = document.getElementById('hex-stack-card');
+    const list = document.getElementById('hex-stack-list');
+    const stack = activeDeployMap.get(hid) || [];
+    if (!stack.length) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    document.getElementById('stack-count').textContent = `${stack.length} 枚`;
+    list.innerHTML = stack.map(c => `
+      <div class="stack-unit">
+        <img src="${counterImgSrc(c)}" alt="${c.displayName}" />
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:800;font-size:12px;color:${c.faction==='PLA'?'#f28b7d':'#8ac4f5'}">${c.displayName}</div>
+          <div style="font-size:11px;color:var(--text-muted)">数值: <b style="color:#fff">${c.stats}</b> · 素质: ${c.quality ?? '-'}${c.perpetual ? '(永动机)' : ''} · ${c.sheet} ${c.cell}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function loadScenario(scenId) {
+    activeScenarioId = scenId;
+    document.getElementById('scenario-select').value = scenId;
+    activeDeployMap.clear();
+    const sc = scenariosList.find(s => s.id === scenId);
+    const infoEl = document.getElementById('scen-info');
+    if (!sc) {
+      infoEl.textContent = '当前未加载剧本算子。选择下方任意剧本即可一键部署到地图。';
+      renderMapCounters();
+      renderHexStackPanel(selectedHexId);
+      return;
+    }
+    sc.deployments.forEach(d => {
+      const cnt = counterById.get(d.counterId);
+      if (!cnt) return;
+      if (!activeDeployMap.has(d.hex)) activeDeployMap.set(d.hex, []);
+      activeDeployMap.get(d.hex).push(cnt);
+    });
+    infoEl.innerHTML = `<b>${sc.title}</b>（${sc.period}，共 ${sc.turns} 回合）<br/>${sc.summary}<br/><span style="color:var(--amber)">胜利判定：</span>${sc.victory}<br/><span style="color:#8ec5e8">已部署 ${sc.deployments.length} 枚参战算子于 ${activeDeployMap.size} 个六角格。</span>`;
+    renderMapCounters();
+    renderHexStackPanel(selectedHexId);
+  }
+
+  document.getElementById('scenario-select').onchange = e => loadScenario(e.target.value);
+  const scenBtns = document.getElementById('scen-buttons');
+  scenariosList.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'subtab';
+    b.textContent = s.title.replace('剧本 ', 'S');
+    b.onclick = () => loadScenario(s.id);
+    scenBtns.appendChild(b);
+  });
+  const btnClearScen = document.createElement('button');
+  btnClearScen.className = 'subtab'; btnClearScen.textContent = '清空摆盘';
+  btnClearScen.onclick = () => loadScenario('');
+  scenBtns.appendChild(btnClearScen);
+
+  document.getElementById('btn-cnt-style').onclick = e => {
+    counterStyle = counterStyle === 'vector' ? 'rectified' : 'vector';
+    e.target.textContent = counterStyle === 'vector' ? '算子:矢量' : '算子:实拍';
+    renderMapCounters();
+    renderCounterGallery();
+    renderHexStackPanel(selectedHexId);
+  };
+
+  function renderCounterGallery() {
+    const sh = document.getElementById('cnt-filter-sheet').value;
+    const q = document.getElementById('cnt-search').value.trim().toLowerCase();
+    const filtered = countersList.filter(c => {
+      if (sh !== 'all' && c.sheet !== sh) return false;
+      if (q && !(c.displayName.toLowerCase().includes(q) || c.formation.toLowerCase().includes(q) || (c.commander||'').includes(q) || (c.unitNo||'').toLowerCase().includes(q) || (c.parentCode||'').toLowerCase().includes(q) || c.cell.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    document.getElementById('cnt-filter-count').textContent = `${filtered.length} / ${countersList.length}`;
+    const gal = document.getElementById('cnt-gallery');
+    gal.innerHTML = filtered.slice(0, 140).map(c => `
+      <div class="cnt-card" data-cid="${c.id}" title="${c.displayName} | ${c.stats} (${c.sheet} ${c.cell})">
+        <img src="${counterImgSrc(c)}" loading="lazy" />
+        <div class="cnt-lbl">${c.commander || c.unitNo || c.formation}</div>
+      </div>
+    `).join('');
+    gal.querySelectorAll('.cnt-card').forEach(card => {
+      card.onclick = () => {
+        const cid = card.dataset.cid;
+        for (const [hid, stack] of activeDeployMap.entries()) {
+          if (stack.some(u => u.id === cid)) { focusHex(hid, 0.95); return; }
+        }
+        const c = counterById.get(cid);
+        document.getElementById('status-left').textContent = `算子 ${c.displayName} · 数值 ${c.stats} · 素质 ${c.quality ?? '-'} (${c.sheet} ${c.cell})`;
+      };
+    });
+  }
+  document.getElementById('cnt-filter-sheet').onchange = renderCounterGallery;
+  document.getElementById('cnt-search').oninput = renderCounterGallery;
+  renderCounterGallery();
+
+  // Lightweight Markdown Renderer for Rulebook Docs
+  let activeDocKey = 'basic';
+  function mdToHtml(md, query) {
+    const lines = md.split(/\r?\n/);
+    let out = [], inTable = false, inList = false;
+    const inline = s => {
+      let h = s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      if (query) {
+        const escQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        h = h.replace(new RegExp(escQ, 'gi'), m => `<mark style="background:#ea9938;color:#111;padding:0 2px;border-radius:2px">${m}</mark>`);
+      }
+      return h;
+    };
+    for (const raw of lines) {
+      const line = raw.trimEnd();
+      if (line.startsWith('|')) {
+        if (!inTable) { out.push('<table>'); inTable = true; }
+        if (/^\|[\s\-:|]+\|$/.test(line)) continue;
+        const cells = line.split('|').slice(1, -1).map(c => c.trim());
+        const tag = out[out.length - 1] === '<table>' ? 'th' : 'td';
+        out.push('<tr>' + cells.map(c => `<${tag}>${inline(c)}</${tag}>`).join('') + '</tr>');
+        continue;
+      } else if (inTable) { out.push('</table>'); inTable = false; }
+
+      if (/^[-*]\s+/.test(line) || /^\d+\.\s+/.test(line)) {
+        if (!inList) { out.push('<ul>'); inList = true; }
+        out.push('<li>' + inline(line.replace(/^([-*]|\d+\.)\s+/, '')) + '</li>');
+        continue;
+      } else if (inList) { out.push('</ul>'); inList = false; }
+
+      if (!line.trim() || line === '---') { continue; }
+      if (line.startsWith('#### ')) out.push('<h4>' + inline(line.slice(5)) + '</h4>');
+      else if (line.startsWith('### ')) out.push('<h3>' + inline(line.slice(4)) + '</h3>');
+      else if (line.startsWith('## ')) out.push('<h2>' + inline(line.slice(3)) + '</h2>');
+      else if (line.startsWith('# ')) out.push('<h1>' + inline(line.slice(2)) + '</h1>');
+      else if (line.startsWith('> ')) out.push('<blockquote>' + inline(line.slice(2)) + '</blockquote>');
+      else out.push('<p>' + inline(line) + '</p>');
+    }
+    if (inTable) out.push('</table>');
+    if (inList) out.push('</ul>');
+    return out.join('\n');
+  }
+  function renderDocTab() {
+    const md = DATA.ruleDocs?.[activeDocKey] || '未加载规则书文本。';
+    const q = document.getElementById('doc-search').value.trim();
+    document.getElementById('doc-viewer').innerHTML = mdToHtml(md, q);
+  }
+  document.querySelectorAll('#doc-subtabs .subtab').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#doc-subtabs .subtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeDocKey = btn.dataset.doc;
+      renderDocTab();
+    };
+  });
+  document.getElementById('doc-search').oninput = renderDocTab;
+  renderDocTab();
+
+  // Initial fit + select 徐州 (2310) + optional #scen_N deep link
+  window.addEventListener('resize', fitToViewport);
+  fitToViewport();
+  const initHash = location.hash.replace('#', '');
+  if (initHash && scenariosList.some(s => s.id === initHash)) loadScenario(initHash);
+  selectHex('2310');
+})();
+</script>
+</body>
+</html>
