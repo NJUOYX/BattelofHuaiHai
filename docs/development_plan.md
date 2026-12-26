@@ -1,6 +1,6 @@
 # 《大决战·淮海战役》可玩版开发计划
 
-HH 0.1 · [M0](m0_report.md)（WA 11）、[M1](m1_report.md)（WB 9）、[M2](m2_report.md)（WC–WF 34）、[M3](m3_report.md)（WG–WK 34，含 [WG 核验](m3_wg_report.md) 与 D4 决议）及 [M4](m4_handoff.md)（WL 7）、[M5](m5_report.md)（WM 7）、[M6](m6_report.md)（WN 8）、[M7](m7_report.md)（WO 9）已完成自动化回归：**`119/119` 需求测试与 `lobster-trace` 关联全绿**。交付入口为 [game/huaihai.html](../game/huaihai.html)（剧本 3），并保留 [game/index.html](../game/index.html)（M1 演练）与 [game/tactics.html](../game/tactics.html)（M2 自由推演）。待手工项见 [M7 验收记录](m7_report.md)。
+HH 0.1 · [M0](m0_report.md)（WA 11）、[M1](m1_report.md)（WB 9）、[M2](m2_report.md)（WC–WF 34）、[M3](m3_report.md)（WG–WK 34，含 [WG 核验](m3_wg_report.md) 与 D4 决议）及 [M4](m4_handoff.md)（WL 7）、[M5](m5_report.md)（WM 7）、[M6](m6_report.md)（WN 8）、[M7](m7_report.md)（WO 9）、[M8](m8_report.md)（WP 9）已完成自动化回归：**`128/128` 需求测试与 `lobster-trace` 关联全绿**。交付入口为 [game/huaihai.html](../game/huaihai.html)（全六大历史剧本切换），并保留 [game/index.html](../game/index.html)（M1 演练）与 [game/tactics.html](../game/tactics.html)（M2 自由推演）。待手工项见 [M8 验收记录](m8_report.md)。
 
 ## 工作包与依赖
 

@@ -69,4 +69,7 @@ body.blue #action .unit.on{background:#e6f0fb}
 .setup>.primary{width:100%;margin:4px 0}
 .setup small{display:block;line-height:1.6;color:#605840}
 #steps li{white-space:nowrap}
+#scenarioSelect{background:#21403e;color:#f5ebd0;border:1px solid #6b887d;border-radius:4px;padding:4px 8px;font:inherit;font-size:13px;max-width:250px}
+@media(max-width:1100px){#scenarioSelect{max-width:190px;font-size:12px}}
+@media(max-width:780px){#scenarioSelect{max-width:170px}}
 

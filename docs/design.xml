@@ -504,4 +504,44 @@
       <acceptance>离线页面从蒋军部署到解放军确认，恢复后可走完四回合。旧档跳过初始化，非法中间态拒绝加载。</acceptance>
     </requirement>
   </capability>
+  <capability id="hh.events" title="战役事件与整编">
+    <requirement id="hh.events.logistics" source="淮1.22–1.24" work="WP" test="T.events.logistics">
+      <statement>蒋军铁路补给源、徐剿上限降九与独立运输支队。</statement>
+      <acceptance>连通补给源的铁路线作为有效补给源；徐州剿总指挥部离 2310 后上限降至 9 并截断余量；独立运输支队每回合限一次掷 1D6 ≥4 使该格临时有补给。</acceptance>
+    </requirement>
+    <requirement id="hh.events.refugees" source="淮1.3" work="WP" test="T.events.refugees">
+      <statement>海州/徐州难民道路失效与主力恐惧症。</statement>
+      <acceptance>徐州剿总指挥部离 2310 触发徐州难民，1–4 回合内徐州至蚌埠道路失效；主力恐惧症未失效时解放军进入 2310 邻格立即获胜。</acceptance>
+    </requirement>
+    <requirement id="hh.events.xubeng" source="淮1.3" work="WP" test="T.events.xubeng">
+      <statement>迫近作业、徐蚌会战失利与自行突围。</statement>
+      <acceptance>解放军攻工事原始骰 1 触发迫近作业（下回合起 +1，二次 +2）；满足六条件中任二触发徐蚌会战失利并立即计分重镇、取消俘虏素质修正；失利后被围工事堆叠可掷骰自行突围。</acceptance>
+    </requirement>
+    <requirement id="hh.events.campaign" source="淮1.3" work="WP" test="T.events.campaign">
+      <statement>南北对进、转进淮河、起义事件、王张十一纵、电报大捷、孙元良与占领徐州。</statement>
+      <acceptance>回合末徐蚌补给源无敌控敌占触发南北对进（失利前 +1、失利后 +5）；转进淮河允许边界离场计分；张克侠/何基沣额外政攻、廖运周移除 14/85 军加补员、王张十一纵改归华野、电报大捷清算 -1、孙元良指令与占领徐州后空军加骰去最大并恢复炮兵均正确生效。</acceptance>
+    </requirement>
+    <requirement id="hh.events.reorg" source="基9.3／淮1.11–1.12" work="WP" test="T.events.reorg">
+      <statement>双方整编旅/师增援解锁。</statement>
+      <acceptance>解放军增援阶段耗 2 点补员在在场指挥部放置整编旅；蒋军任一编制被全歼后最早下回合增援阶段可在在场指挥部放置整编师并继承编制。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.scenarios" title="六大历史剧本">
+    <requirement id="hh.scenarios.scen12" source="淮2.0、3.0" work="WP" test="T.scenarios.scen12">
+      <statement>剧本 1 与剧本 2 徐东风暴。</statement>
+      <acceptance>7/9 回合，11 月 5-6 日起从解放军第二行动开打（突然打响）；296 师掷 6 入场；党产物资选项可离场 +3 VP 或被缴获清算 +1；按 6 分 / 12–13 分门槛结算胜负。</acceptance>
+    </requirement>
+    <requirement id="hh.scenarios.scen4" source="淮5.0" work="WP" test="T.scenarios.scen4">
+      <statement>剧本 4 鏖战津浦线。</statement>
+      <acceptance>10 回合，11 月 23-24 日开局已触发徐蚌失利、清算 3、补员 0、十二兵团补给 2；准备阶段骰 ≥5 跳过行动；11/25-26 补员 +2；按 11–15 分平局门槛结算。</acceptance>
+    </requirement>
+    <requirement id="hh.scenarios.scen56" source="淮6.0、7.0" work="WP" test="T.scenarios.scen56">
+      <statement>剧本 5 与剧本 6 大决战全景。</statement>
+      <acceptance>18/33 回合，支持树皮充饥（终局无补给线单位移除计分）、11/29-30 预备 35 军（VP -2）、战役僵持/战略僵持选项，以及 0–5 平局 / ≥6 胜 / ≥12 大胜判定。</acceptance>
+    </requirement>
+    <requirement id="hh.scenarios.switcher" source="P4" work="WP" test="T.scenarios.switcher">
+      <statement>多剧本离线切换与独立存档槽位。</statement>
+      <acceptance>离线单文件可切换六套剧本，存档按剧本独立隔离并拒绝跨剧本导入，剧本 3 仍保留原槽位 huaihai.scen3.v2。</acceptance>
+    </requirement>
+  </capability>
 </design>

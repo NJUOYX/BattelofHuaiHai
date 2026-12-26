@@ -82,7 +82,7 @@ BattelofHuaiHai/
 ## 快速开始
 
 **双人试玩（全离线单文件）**
-- 剧本 3《主力对决》（4 回合，M7 正式开局）：双击 [game/huaihai.html](game/huaihai.html)（独立存档 `huaihai.scen3.v2`，119/119 自动化测试与追溯通过，[M7 验收记录](docs/m7_report.md)）。
+- **全六大历史剧本（M8 · 15 项战役事件 + 整编 + 多剧本切换）**：双击 [game/huaihai.html](game/huaihai.html)（含剧本 1–6 全部 4–33 回合对局，按剧本独立存档，剧本 3 保留 `huaihai.scen3.v2`；128/128 自动化测试与追溯通过，[M8 验收记录](docs/m8_report.md)）。
 - 自由推演（17 枚算子，M2 交付）：双击 [game/tactics.html](game/tactics.html)（[M2 验收记录](docs/m2_report.md)）。
 - 碾庄集快速演练（7 枚算子，M1 交付）：双击 [game/index.html](game/index.html)（[M1 验收记录](docs/m1_report.md)）。
 

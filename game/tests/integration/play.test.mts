@@ -189,6 +189,7 @@ test('T.session.order',()=>{
   assert.equal(s.options.airdroppedOrder,true)
   assert.throws(()=>apply(apply(s,'next'),'order'))
   s.turn=4;s.date=d.calendar[3];s.phase=7;s.liquidation=3
+  g.list(s).find(u=>u.side==='PLA'&&u.hex).hex='2114'
   for(const name of ['第二兵团','十三兵团'])g.list(s).find(u=>u.formation===name&&u.hex).hex='2809'
   const end=apply(s,'next')
   assert.equal(end.vp.KMT,2);assert.equal(end.vp.PLA,g.breakdown(s).townBonus+3)

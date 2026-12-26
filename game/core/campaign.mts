@@ -1,11 +1,29 @@
 import { createOpening } from './opening.mts'
 import { createField } from './field.mts'
 import { createGame } from './tactics.mts'
-export function createCampaign(data: any, script: number[] = []) {
+import { createEvents } from './events.mts'
+import { SCENARIO_SPECS, getScenarioCalendar, evaluateScenarioVictory } from '../scenarios/catalog.mts'
+export function createCampaign(data: any, script: number[] = [], scenarioId = 'scen_3') {
   // lobster-trace: hh.release.game
   // lobster-trace: hh.release.offline
+  // lobster-trace: hh.scenarios.switcher
   const map = data.map
-  const calendar = data.calendar
+  const spec = SCENARIO_SPECS[scenarioId] ?? SCENARIO_SPECS.scen_3
+  const pack = data.scenarios?.[scenarioId] ?? (scenarioId === 'scen_3' ? {
+    initialDeployments: data.initialDeployments,
+    forts: data.forts,
+    control: data.control,
+    initialSupply: data.initialSupply,
+    formationOverrides: {},
+    stepLosses: {},
+    initialFormationLosses: {},
+    queue: data.queue,
+    waves: [],
+    earlyFlankEligible: [],
+    partyAssetsId: null,
+  } : null)
+  if (!pack) throw Error('未找到剧本数据: ' + scenarioId)
+  const calendar = scenarioId === 'scen_3' ? data.calendar : getScenarioCalendar(spec)
   const phases = ['准备', '后勤', '增援', '解放军第一行动', '蒋军第一行动', '解放军第二行动', '蒋军第二行动', '结束']
   const army: Record<string, string> = { PLA: '解放军', KMT: '蒋军' }
   const enemy = (f: string) => (f === 'PLA' ? 'KMT' : 'PLA')
@@ -32,63 +50,93 @@ export function createCampaign(data: any, script: number[] = []) {
 
   function corridorBlocked(s: any, fromHex: string, toHex: string) {
     // lobster-trace: hh.release.game
-    const entry = calendar[s.turn - 1]
-    if (!entry) return false
-    const onLine = (line: string[]) => {
-      for (let i = 0; i < line.length - 1; i++) {
-        if ((line[i] === fromHex && line[i + 1] === toHex) || (line[i] === toHex && line[i + 1] === fromHex)) return true
-      }
-      return false
-    }
-    if (entry.roadsDisabled.lianyungangXuzhou && onLine(data.corridors.lianyungangXuzhou)) return true
-    if (entry.roadsDisabled.xuzhouBengbu && onLine(data.corridors.xuzhouBengbu)) return true
-    return false
+    return events.isRoadBlockedByRefugees(s, fromHex, toHex)
   }
 
   function start(seed = Date.now()) {
     // lobster-trace: hh.release.game
     // lobster-trace: hh.release.offline
+    // lobster-trace: hh.scenarios.scen12
+    // lobster-trace: hh.scenarios.scen4
+    // lobster-trace: hh.scenarios.scen56
     const units = structuredClone(data.units)
-    for (const dep of data.initialDeployments) {
+    for (const [uid, form] of Object.entries(pack.formationOverrides ?? {})) {
+      if (units[uid]) units[uid].formation = form
+    }
+    for (const dep of pack.initialDeployments) {
       if (units[dep.counterId]) units[dep.counterId].hex = dep.hex
+    }
+    for (const [uid, loss] of Object.entries(pack.stepLosses ?? {}) as Array<[string, number]>) {
+      const u = units[uid]
+      if (!u) continue
+      u.steps = Math.max(0, u.steps - loss)
+      if (u.steps === 0) u.hex = null
+    }
+    const opts: any = { airdroppedOrder: false }
+    if (spec.family === 'early') {
+      opts.assembly = false
+      opts.partyAssets = false
+      if (spec.stalemate === 'shorten5') opts.campaignStalemate = false
+      if (spec.stalemate === 'truce4') opts.strategicStalemate = false
     }
     return {
       schema: 2,
-      rules: 'HH-0.1-SCEN3',
-      scenarioId: 'scen_3',
+      rules: scenarioId === 'scen_3' ? 'HH-0.1-SCEN3' : 'HH-0.1-' + scenarioId.toUpperCase(),
+      scenarioId,
       turn: 1,
+      maxTurns: spec.turns,
       date: structuredClone(calendar[0]),
-      phase: 0,
+      phase: spec.initialPhase ?? 0,
       rev: 0,
       units,
       seed: seed >>> 0,
       cursor: 0,
       air: 0,
-      replacements: 6,
+      replacements: spec.initialReplacements ?? 6,
       rail: 2,
       vp: { PLA: 0, KMT: 0 },
-      liquidation: 0,
+      liquidation: spec.initialLiquidation ?? 0,
       supplyMax: structuredClone(data.supplyMax),
-      supply: structuredClone(data.initialSupply),
-      options: { airdroppedOrder: false },
-      events: { haizhouRefugees: true, mainForcePhobia: true, duYumingReplaced: false, xubengDefeat: false },
-      queue: structuredClone(data.queue),
+      supply: structuredClone(pack.initialSupply ?? data.initialSupply),
+      options: opts,
+      events: {
+        haizhouRefugees: true,
+        mainForcePhobia: spec.mainForcePhobia ?? true,
+        duYumingReplaced: spec.id === 'scen_4',
+        xubengDefeat: !!spec.xubengDefeat,
+        xuzhouRefugeesTurn: null,
+        xuzhouCapturedTurn: null,
+        liaoYunzhou: false,
+        wangZhang: false,
+        huaiheRetreat: false,
+      },
+      queue: structuredClone(pack.queue ?? data.queue),
+      wavesDone: [] as string[],
+      earlyFlankUsed: false,
+      reserve35Done: false,
+      kmtReorgReady: [] as any[],
+      transportUsed: false,
+      tempSupplied: [] as string[],
+      skipActions: false,
+      breakoutHexes: [] as string[],
+      truceVotes: { PLA: false, KMT: false },
+      sunYuanliang: null as string | null,
       combat: false,
       moving: null,
       formations: [] as string[],
-      control: structuredClone(data.control),
-      forts: structuredClone(data.forts),
+      control: structuredClone(pack.control ?? data.control),
+      forts: structuredClone(pack.forts ?? data.forts),
       pending: null as any,
       battle: null as any,
       last: null as any,
       undo: null as any,
       outcome: null as any,
       ledger: [] as any[],
-      formationLosses: {} as Record<string, number>,
+      formationLosses: structuredClone(pack.initialFormationLosses ?? {}),
       surroundedSince: {} as Record<string, number>,
       siegeTriggers: [] as any[],
       broken: [] as string[],
-      log: [] as string[],
+      log: spec.initialPhase === 5 ? ['第 1 回合（' + calendar[0].days + '）· 准备 ｜ 突然打响：直接从解放军第二行动阶段开始'] : [],
     }
   }
 
@@ -179,8 +227,10 @@ export function createCampaign(data: any, script: number[] = []) {
         hq.isolated = true
       }
     }
+    const tempSup = new Set<string>(s.tempSupplied ?? [])
     for (const u of list(s)) {
       if (!u.hex || u.side !== 'KMT' || u.type === 'hq') continue
+      if (tempSup.has(u.hex)) { u.isolated = false; continue }
       if (u.formation === '徐州剿总') {
         u.isolated = !suppliedHqs.some(hq => hasSupplyLine(u.hex, hq.hex, kmtBlocked, hq.range ?? 3))
       } else {
@@ -188,8 +238,8 @@ export function createCampaign(data: any, script: number[] = []) {
         u.isolated = !hq || hq.isolated || !hasSupplyLine(u.hex, hq.hex, kmtBlocked, hq.range ?? 3)
       }
     }
-    // Track surrounded status for 2nd/7th/12th Army Groups
-    const kmtSources = ['2424', '2016', '4117'].filter(h => (s.control[h] ?? 'KMT') === 'KMT' && !plaOcc.has(h) && !plaZ.has(h))
+    // Track surrounded status for 2nd/7th/12th Army Groups (including active railway supply sources per 1.22)
+    const kmtSources = [...events.kmtRailwaySources(s)]
     for (const f of ['第二兵团', '第七兵团', '十二兵团']) {
       const hq = kmtHqs[f]
       const linked = hq && kmtSources.some(src => hasSupplyLine(hq.hex, src, kmtBlocked, 9))
@@ -236,8 +286,12 @@ export function createCampaign(data: any, script: number[] = []) {
   function finishCampaign(s: any) {
     // lobster-trace: hh.session.order
     // lobster-trace: hh.release.game
+    // lobster-trace: hh.scenarios.scen12
+    // lobster-trace: hh.scenarios.scen4
+    // lobster-trace: hh.scenarios.scen56
     checkImmediate(s)
     if (s.outcome) return
+    events.applyTreeBark(s)
     const bd = breakdown(s)
     if (bd.townBonus && !s.ledger.some((e: any) => e.id === 'final_towns')) {
       s.vp.PLA += bd.townBonus
@@ -260,44 +314,53 @@ export function createCampaign(data: any, script: number[] = []) {
       }
     }
     const diff = s.vp.PLA - s.vp.KMT
-    const winner = diff >= 1 ? 'PLA' : diff <= -1 ? 'KMT' : 'DRAW'
-    s.outcome = { winner, reason: 'vp', diff, clause: '淮4.6', breakdown: breakdown(s) }
-    add(s, '剧本终局：解放军 ' + s.vp.PLA + ' : 蒋军 ' + s.vp.KMT + ' → ' + (winner === 'DRAW' ? '平局' : army[winner] + '胜'))
+    const res = evaluateScenarioVictory(spec, diff)
+    s.outcome = { winner: res.winner, major: res.major, label: res.label, reason: 'vp', diff, clause: spec.id === 'scen_3' ? '淮4.6' : '淮' + spec.id.slice(-1) + '.6', breakdown: breakdown(s) }
+    add(s, '剧本终局：解放军 ' + s.vp.PLA + ' : 蒋军 ' + s.vp.KMT + ' → ' + res.label)
   }
 
   function nextPhase(s: any) {
     // lobster-trace: hh.session.order
     // lobster-trace: hh.release.game
+    // lobster-trace: hh.events.campaign
+    // lobster-trace: hh.scenarios.scen4
+    const ct = s.date?.campaignTurn ?? s.turn
     if (s.phase === 0) {
-      const a = roll(s), b = roll(s)
-      s.air = Math.min(12, a + b)
-      add(s, '11 月空军点重置 · ' + a + ' + ' + b + ' = ' + s.air)
+      const baseDice = s.date?.airDice ?? (s.date?.month === '12月' ? 1 : 2)
+      const dropMax = !!(s.events.xuzhouCapturedTurn && s.turn > s.events.xuzhouCapturedTurn)
+      const rolls = Array.from({ length: baseDice + (dropMax ? 1 : 0) }, () => roll(s))
+      const kept = dropMax ? [...rolls].sort((a, b) => a - b).slice(0, baseDice) : rolls
+      s.air = Math.min(12, kept.reduce((n, v) => n + v, 0))
+      add(s, s.date.month + '空军点重置 · ' + rolls.join(' + ') + (dropMax ? '（占领徐州去最大）' : '') + ' = ' + s.air)
       if (s.date.days === '11-12日' && !s.events.duYumingReplaced && s.units[data.ids.liuZhi]?.hex) {
         const lz = s.units[data.ids.liuZhi], dy = s.units[data.ids.duYuming]
         dy.hex = lz.hex; lz.hex = null
         s.events.duYumingReplaced = true; s.events.mainForcePhobia = false
         add(s, '事件 · 杜聿明于 ' + dy.hex + ' 替换刘峙，主力恐惧症失效')
       }
+      events.onPrep(s)
     }
     if (s.phase === 1) {
       runSupplyPhase(s)
       checkImmediate(s)
       if (s.outcome) return
     }
-    if (s.phase === 2 && s.queue.reinforcement296.length) {
-      const r = roll(s)
-      const id = s.queue.reinforcement296[0]
-      const occ = at(s, '2424')
-      if (r >= 5 && !occ.some(u => u.side === 'PLA') && capacity(s, '2424', [s.units[id]])) {
-        s.units[id].hex = '2424'
-        s.queue.reinforcement296 = []
-        add(s, '增援 · 52军296师骰 ' + r + '，于 2424 入场')
-      } else {
-        add(s, '增援 · 52军296师骰 ' + r + '，未入场')
+    if (s.phase === 2) {
+      if (spec.roll296Threshold && ct >= (spec.roll296FromCampaignTurn ?? 1) && s.queue.reinforcement296.length) {
+        const r = roll(s)
+        const id = s.queue.reinforcement296[0]
+        const occ = at(s, '2424')
+        if (r >= spec.roll296Threshold && !occ.some(u => u.side === 'PLA') && capacity(s, '2424', [s.units[id]])) {
+          s.units[id].hex = '2424'
+          s.queue.reinforcement296 = []
+          add(s, '增援 · 52军296师骰 ' + r + '，于 2424 入场')
+        } else {
+          add(s, '增援 · 52军296师骰 ' + r + '，未入场')
+        }
       }
     }
     if (s.phase === 7) {
-      for (const u of list(s)) if(!u.isolated)u.spent = false
+      for (const u of list(s)) if (!u.isolated) u.spent = false
       for (const h of Object.keys(s.forts)) if (!at(s, h).some(u => u.side === 'KMT')) delete s.forts[h]
       for (const f of ['第二兵团', '第七兵团', '十二兵团']) {
         const since = s.surroundedSince[f]
@@ -317,23 +380,36 @@ export function createCampaign(data: any, script: number[] = []) {
           add(s, '空投手谕 · 蒋军邻接碾庄集 +2 VP')
         }
       }
+      events.onEndTurn(s)
+      s.tempSupplied = []; s.transportUsed = false; s.skipActions = false; s.breakoutHexes = []
       checkImmediate(s)
       if (s.outcome) return
-      if (s.turn >= 4) { finishCampaign(s); return }
+      if (s.turn >= (s.maxTurns ?? spec.turns)) { finishCampaign(s); return }
       s.turn++
       s.date = structuredClone(calendar[s.turn - 1])
     }
-    s.phase = (s.phase + 1) % 8
+    s.phase = (s.phase === 2 && s.skipActions) ? 7 : (s.phase + 1) % 8
+    if (s.phase === 2 && spec.bonusReplacementsTurn && s.turn === spec.bonusReplacementsTurn) {
+      s.replacements = Math.min(19, s.replacements + 2)
+      add(s, '增援 · 11月25-26日解放军补员点数 +2')
+    }
     s.rail = 2; s.combat = false; s.formations = []; s.moving = null
     for (const u of list(s)) { u.done = false; u.mp = stat(u, 'move'); u.walked = 0 }
+    if ([3, 4, 5, 6].includes(s.phase)) events.onActionStart(s, s.phase)
     add(s, '进入' + phases[s.phase] + '阶段')
   }
 
   // Share the M2 action state machine while keeping scenario scoring and D4 roads.
   const field=createField({data,list,at,side,adjacent,zoc,capacity,hasSupplyLine,check,add,roll,damage:applyStepLoss})
   const setup=createOpening({data,start,list,at,capacity,dist,zoc,roll,damage:applyStepLoss,check,add})
+  const events=createEvents({data,map,list,at,adjacent,dist,zoc,hasSupplyLine,capacity,roll,damage:applyStepLoss,check,add,spec,breakdown})
   const tactics = createGame({map, units:data.units, ...data.tables},script,{
-    onEnter:setup.checkAssembly,add,participants,damage:applyStepLoss, roadBlocked:corridorBlocked,stackCheck:true,delay:field.delay,evade:field.evade
+    onEnter:(s:any,u:any,h:string)=>{setup.checkAssembly(s,u,h);events.onUnitEnter(s,u,h)},
+    onOccupy:events.onOccupy,
+    onBattleRoll:events.onBattleRoll,
+    siegeBonus:events.siegeBonus,
+    breakout:(s:any,attackers:any[])=>attackers.some(u=>(s.breakoutHexes??[]).includes(u.hex)),
+    add,participants,damage:applyStepLoss, roadBlocked:corridorBlocked,stackCheck:true,delay:field.delay,evade:field.evade
   })
   const {eligible, supporters, odds, routes} = tactics
 
@@ -352,11 +428,14 @@ export function createCampaign(data: any, script: number[] = []) {
         const ak = 'annih:' + u.formation
         if (s.formationLosses[u.formation] >= entry.annihilationReq && !s.ledger.some((e: any) => e.id === ak)) {
           s.vp.PLA += entry.annihilationVP; s.ledger.push({ id: ak, turn: s.turn, side: 'PLA', delta: entry.annihilationVP, clause: '淮1.22' })
+          s.kmtReorgReady = [...(s.kmtReorgReady ?? []), { availableTurn: s.turn + 1, from: u.formation }]
+          add(s, '解锁整编师 · ' + u.formation + ' 被全歼，下回合增援阶段可部署')
         }
       }
     }
     if (u.steps <= 0) {
       u.hex = null
+      events.captureAssetsCheck(s, u)
       if (u.side==='KMT' && (u.small||u.type==='hq'||u.setup.formation==='徐州剿总'||u.setup.formation==='整编')){
         s.vp.PLA++
         s.ledger.push({id:'elim:'+u.id,turn:s.turn,side:'PLA',delta:1,clause:'淮1.22'})
@@ -370,6 +449,7 @@ export function createCampaign(data: any, script: number[] = []) {
         for (const v of list(s)) if (v.formation === u.formation) v.status = 2
       }
     }
+    if (!s.opening) events.checkXubengDefeat(s)
   }
 
   function settleBattle(s: any) {
@@ -418,6 +498,53 @@ export function createCampaign(data: any, script: number[] = []) {
         s.options.airdroppedOrder=!s.options.airdroppedOrder
         add(s,'空投手谕 · '+(s.options.airdroppedOrder?'开启':'关闭'))
         break
+      case 'toggleOption':
+        check(s.turn===1 && ['partyAssets','campaignStalemate','strategicStalemate','assembly'].includes(cmd.key),'开局选项已锁定')
+        s.options[cmd.key]=!s.options[cmd.key]
+        if(cmd.key==='partyAssets' && pack.partyAssetsId){
+          const pa=s.units[pack.partyAssetsId]
+          if(s.options.partyAssets){pa.hex='4206';pa.steps=1;add(s,'党产物资随第 44 军于 4206 初设')}
+          else{pa.hex=null;add(s,'已移除党产物资')}
+        }
+        break
+      case 'transport': events.transportDetach(s, cmd.hex); break
+      case 'reorg': events.deployReorg(s, cmd); break
+      case 'exitBoard': events.exitBoard(s, cmd.id); break
+      case 'truce':
+        check(spec.stalemate==='truce4' && s.options.strategicStalemate && s.phase===0 && ['PLA','KMT'].includes(cmd.side),'战略僵持未启用')
+        s.truceVotes[cmd.side]=!s.truceVotes[cmd.side]
+        add(s,army[cmd.side]+(s.truceVotes[cmd.side]?'宣告休战':'取消休战'))
+        break
+      case 'wave': {
+        check(s.phase===2,'增援波次仅限增援阶段')
+        const ct=s.date?.campaignTurn??s.turn
+        const w=(pack.waves??[]).find((x:any)=>x.key===cmd.key)
+        check(w && ct>=w.campaignTurn && !s.wavesDone.includes(w.key),'该增援波次尚未抵达或已入场')
+        const target=cmd.hex && w.hexes.includes(cmd.hex)?cmd.hex:w.hexes[0]
+        const u=s.units[cmd.id]
+        check(u && !u.hex && w.ids.includes(u.id),'非本波次待援单位')
+        check(!at(s,target).some(x=>x.side!==u.side) && capacity(s,target,[u]),'目标增援格不可放置')
+        u.hex=target
+        if(w.key==='bengbu')s.queue.bengbu=s.queue.bengbu.filter((x:string)=>x!==u.id)
+        if(w.vpPenalty && !s.reserve35Done){
+          s.reserve35Done=true;s.vp.PLA-=w.vpPenalty
+          s.ledger.push({id:'reserve35',turn:s.turn,side:'PLA',delta:-w.vpPenalty,clause:'淮6.51'})
+          add(s,'预备第 35 军启用，解放军 VP -'+w.vpPenalty)
+        }
+        add(s,'增援 · '+u.name+' 于 '+target+' 入场')
+        if(w.ids.every((id:string)=>s.units[id].hex))s.wavesDone.push(w.key)
+        break
+      }
+      case 'earlyFlank': {
+        check(s.phase===2 && s.date?.campaignTurn===2 && !s.earlyFlankUsed,'仅限 11 月 7-8 日提前急进一个纵队')
+        const valid=(pack.earlyFlankEligible??[]).filter((id:string)=>s.units[id].formation===cmd.formation && !s.units[id].hex)
+        check(valid.length>0,'所选纵队无效或已入场')
+        const target=cmd.hex && ['0018','0019','0020','0021','0022','0023','0024'].includes(cmd.hex)?cmd.hex:'0020'
+        for(const id of valid){const u=s.units[id];u.hex=target;u.status=1}
+        s.earlyFlankUsed=true
+        add(s,'中野提前急进 · '+cmd.formation+' 带疲惫于 '+target+' 入场')
+        break
+      }
       case 'next': nextPhase(s); break
       case 'flip':case 'build':case 'demolish':case 'politics':case 'sweep':case 'rebuild':
         field.execute(s,cmd)
@@ -479,15 +606,18 @@ export function createCampaign(data: any, script: number[] = []) {
     try { parsed = JSON.parse(raw) } catch { throw Error('JSON 解析失败：文件截断或格式损坏') }
     const s = parsed?.state ?? parsed
     if (parsed?.schemaVersion !== undefined && parsed.schemaVersion !== 2) throw Error('存档版本不兼容：schemaVersion=' + parsed.schemaVersion)
-    if (s?.schema !== 2 || s?.rules !== 'HH-0.1-SCEN3' || s?.scenarioId !== 'scen_3') throw Error('存档版本不兼容：非剧本 3 v2 格式')
-    if (!Number.isInteger(s.turn) || s.turn < 1 || s.turn > 4) throw Error('回合越界：' + s.turn)
+    if (s?.schema !== 2 || s?.scenarioId !== scenarioId) throw Error('存档版本或剧本不兼容：期望 ' + scenarioId + '，实际 ' + String(s?.scenarioId))
+    if (scenarioId === 'scen_3' && s?.rules !== 'HH-0.1-SCEN3') throw Error('存档版本不兼容：非剧本 3 v2 格式')
+    if (!Number.isInteger(s.turn) || s.turn < 1 || s.turn > (s.maxTurns ?? spec.turns)) throw Error('回合越界：' + s.turn)
     if (!Number.isInteger(s.phase) || !phases[s.phase]) throw Error('阶段无效：' + s.phase)
     if (!s.units || typeof s.units !== 'object') throw Error('单位数据缺失')
     for (const id of Object.keys(s.units)) {
       if (!Object.hasOwn(data.units, id)) throw Error('不存在的单位 ID：' + id)
       const u = s.units[id], base=data.units[id]
       check(u?.id===id && Number.isInteger(u.steps) && u.steps>=0 && u.steps<=base.maxSteps, '单位状态无效：'+id)
-      for(const key of ['name','type','side','formation','attack','defense','maxSteps','move','quality','range','support','sprite','small','independent','setup','parentCode']) u[key]=base[key]
+      const keepDynamic=base.setup?.formation==='整编' || (base.setup?.armyGroup==='中野'&&base.setup?.formation==='十一纵') || Object.hasOwn(pack.formationOverrides??{},id)
+      for(const key of ['name','type','side','attack','defense','maxSteps','move','quality','range','support','sprite','small','independent','setup','parentCode']) u[key]=base[key]
+      if(!keepDynamic)u.formation=base.formation
       if (u.hex !== null && (!Object.hasOwn(map,u.hex)||map[u.hex].water)) throw Error('格号无效：' + id + '@' + u.hex)
     }
     for (const id of Object.keys(data.units)) {
@@ -496,7 +626,12 @@ export function createCampaign(data: any, script: number[] = []) {
     check(s.date?.days===calendar[s.turn-1].days && s.date?.month===calendar[s.turn-1].month,'存档日期不匹配')
     check(Array.isArray(s.log)&&Array.isArray(s.ledger)&&Array.isArray(s.formations)&&Array.isArray(s.broken),'存档记录不完整')
     field.migrate(s)
-    check([s.rev,s.seed,s.cursor,s.air,s.replacements,s.liquidation,s.vp?.PLA,s.vp?.KMT].every(n=>Number.isSafeInteger(n)&&n>=0),'存档计数无效')
+    s.kmtReorgReady=Array.isArray(s.kmtReorgReady)?s.kmtReorgReady:[]
+    s.wavesDone=Array.isArray(s.wavesDone)?s.wavesDone:[]
+    s.tempSupplied=Array.isArray(s.tempSupplied)?s.tempSupplied:[]
+    s.breakoutHexes=Array.isArray(s.breakoutHexes)?s.breakoutHexes:[]
+    s.truceVotes=s.truceVotes??{PLA:false,KMT:false}
+    check([s.rev,s.seed,s.cursor,s.air,s.replacements,s.liquidation,s.vp?.KMT].every(n=>Number.isSafeInteger(n)&&n>=0) && Number.isSafeInteger(s.vp?.PLA),'存档计数无效')
     check(s.queue && Array.isArray(s.queue.bengbu) && Array.isArray(s.queue.reinforcement296),'缺少增援队列')
     const queue=[...s.queue.bengbu,...s.queue.reinforcement296]
     check(new Set(queue).size===queue.length && queue.every(k=>Object.hasOwn(s.units,k)&&!s.units[k].hex),'无效增援队列')
@@ -530,27 +665,30 @@ export function createCampaign(data: any, script: number[] = []) {
     return s
   }
 
-  return { opening:setup.opening,setup,field, cell:tactics.cell, start, apply, restore, routes, odds, eligible, supporters, selectHex, phases, army, side, enemy, stat, list, at, dist, zoc, breakdown }
+  return { scenarioId, spec, pack, opening:setup.opening,setup,field,events, cell:tactics.cell, start, apply, restore, routes, odds, eligible, supporters, selectHex, phases, army, side, enemy, stat, list, at, dist, zoc, breakdown }
 }
 
 export function exportSave(state: any) {
   // lobster-trace: hh.release.export
+  const sid = state?.scenarioId ?? 'scen_3'
   return JSON.stringify({
     schemaVersion: 2,
-    rulesVersion: 'HH-0.1-SCEN3',
+    rulesVersion: state?.rules ?? (sid === 'scen_3' ? 'HH-0.1-SCEN3' : 'HH-0.1-' + sid.toUpperCase()),
     dataVersion: '1.0.0',
-    scenarioId: 'scen_3',
+    scenarioId: sid,
     state,
   })
 }
 
-export function importSave(raw: string, game: any) {
+export function importSave(raw: string, game: any, expectedScenarioId?: string) {
   // lobster-trace: hh.release.export
   // lobster-trace: hh.release.reject
+  // lobster-trace: hh.scenarios.switcher
   let env: any
   try { env = JSON.parse(raw) } catch { throw Error('JSON 解析失败：文件截断或格式损坏') }
-  if (!env || typeof env !== 'object' || env.schemaVersion !== 2 || env.scenarioId !== 'scen_3') {
-    throw Error('存档版本不兼容：schemaVersion=' + String(env?.schemaVersion))
+  const target = expectedScenarioId ?? game?.scenarioId ?? 'scen_3'
+  if (!env || typeof env !== 'object' || env.schemaVersion !== 2 || env.scenarioId !== target) {
+    throw Error('存档版本或剧本不兼容：schemaVersion=' + String(env?.schemaVersion) + ' scenarioId=' + String(env?.scenarioId))
   }
   return game.restore(raw)
 }
@@ -566,11 +704,12 @@ export function safeImportSave(raw: string, currentState: any, store: any, game:
   }
 }
 
-export function createCampaignStorage(db: any, game: any) {
+export function createCampaignStorage(db: any, game: any, scenarioId = game?.scenarioId ?? 'scen_3') {
   // lobster-trace: hh.release.export
   // lobster-trace: hh.release.reject
   // lobster-trace: hh.release.viewer
-  const slot = 'huaihai.scen3.v2'
+  // lobster-trace: hh.scenarios.switcher
+  const slot = scenarioId === 'scen_3' ? 'huaihai.scen3.v2' : 'huaihai.' + scenarioId + '.v2'
   return {
     slot,
     save(state: any) {
@@ -585,7 +724,7 @@ export function createCampaignStorage(db: any, game: any) {
     },
     load() {
       const raw = db.getItem(slot)
-      return raw === null ? null : importSave(raw, game)
+      return raw === null ? null : importSave(raw, game, scenarioId)
     },
   }
 }

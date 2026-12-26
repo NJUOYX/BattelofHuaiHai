@@ -175,3 +175,12 @@
 | T.opening.score | hh.opening.score | WO | I | 移除名单、初损记入损失和计分账本，第三绥区、剿总及指挥部得分有来源，民兵不送分，导入后不重复。 | planned |
 | T.opening.assembly | hh.opening.assembly | WO | I | 历史选项默认关，开启后有关单位离蚌埠超过两格即移除余下待援，恰好两格及其他部队不触发，296 师不受影响。 | planned |
 | T.opening.handoff | hh.opening.handoff | WO | I | 离线页面从蒋军部署到解放军确认，恢复后可走完四回合。旧档跳过初始化，非法中间态拒绝加载。 | planned |
+| T.events.logistics | hh.events.logistics | WP | I | 校验铁路补给源连通、徐剿离开 2310 上限降为 9、独立运输支队每回合限一次掷 1D6 ≥4。 | planned |
+| T.events.refugees | hh.events.refugees | WP | I | 校验徐州难民 1–4 回合封锁徐蚌道路及主力恐惧症邻接徐州即胜。 | planned |
+| T.events.xubeng | hh.events.xubeng | WP | I | 校验迫近作业 +1/+2、徐蚌会战失利重镇即算与取消素质修正、自行突围移除工事进攻。 | planned |
+| T.events.campaign | hh.events.campaign | WP | I | 校验南北对进、转进淮河、张克侠何基沣、廖运周、王张十一纵、电报大捷、孙元良与占领徐州。 | planned |
+| T.events.reorg | hh.events.reorg | WP | I | 校验解放军耗 2 补员放置整编旅及蒋军编制全歼下回合放置整编师。 | planned |
+| T.scenarios.scen12 | hh.scenarios.scen12 | WP | I | 校验剧本 1/2 突然打响、增援波次、296 师掷 6、党产物资及胜负阈值。 | planned |
+| T.scenarios.scen4 | hh.scenarios.scen4 | WP | I | 校验剧本 4 初设、徐蚌失利、僵持跳过行动、11/25-26 补员 +2 及胜负阈值。 | planned |
+| T.scenarios.scen56 | hh.scenarios.scen56 | WP | I | 校验剧本 5/6 树皮充饥、预备 35 军、战役/战略僵持选项及大胜判定。 | planned |
+| T.scenarios.switcher | hh.scenarios.switcher | WP | I | 校验离线包六剧本切换、独立存档槽位与跨剧本导入拦截。 | planned |

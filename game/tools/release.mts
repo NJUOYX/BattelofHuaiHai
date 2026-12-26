@@ -14,6 +14,7 @@ import {
 
 import { PERIPHERAL_TOWNS } from '../core/outcome.mts'
 import { plaSupplySources } from '../core/supply.mts'
+import { SCENARIO_SPECS, buildScenarioPack } from '../scenarios/catalog.mts'
 
 function pickLegalHexes(catalog: any, predicate: (h: any) => boolean) {
   // lobster-trace: hh.release.offline
@@ -187,7 +188,7 @@ export function buildScenario3Data() {
     control[h] = 'PLA'
   }
 
-  return {
+  const basePack = {
     map,
     units,
     initialDeployments,
@@ -209,6 +210,25 @@ export function buildScenario3Data() {
       scoringTable: playerAid.scoringTable,
     },
   }
+  const scenarios: Record<string, any> = {
+    scen_3: {
+      initialDeployments,
+      forts,
+      control,
+      initialSupply: setup.supply,
+      formationOverrides: {},
+      stepLosses: {},
+      initialFormationLosses: {},
+      queue: basePack.queue,
+      waves: [],
+      earlyFlankEligible: [],
+      partyAssetsId: null,
+    },
+  }
+  for (const sid of ['scen_1', 'scen_2', 'scen_4', 'scen_5', 'scen_6']) {
+    scenarios[sid] = buildScenarioPack(map, units, SCENARIO_SPECS[sid], setup.supplyMax)
+  }
+  return { ...basePack, scenarios }
 }
 
 export function buildRelease() {
@@ -223,7 +243,7 @@ export function buildRelease() {
   const webpUri = (p: string) => 'data:image/webp;base64,' + readFileSync(new URL('../' + p, import.meta.url)).toString('base64')
 
   const data = buildScenario3Data()
-  const campaignSrc = stripTypeScriptTypes(['../scenarios/scen_3','actions','field','opening','campaign']
+  const campaignSrc = stripTypeScriptTypes(['../scenarios/scen_3','../scenarios/catalog','actions','field','opening','events','campaign']
     .map(name=>read('core/'+name+'.mts').replace(/^import .*$/gm,'')).join('\n'))
     .replace(/^export (function|const) /gm, '$1 ')
     .replace(/[ \t]+$/gm, '')
@@ -239,7 +259,7 @@ export function buildRelease() {
     'const campaignData=' + JSON.stringify(data) + ';',
     read('core/tactics.mts').replace(/^export function /gm,'function '),
     campaignSrc,
-    'window.campaignApi={createCampaign,exportSave,importSave,safeImportSave,createCampaignStorage};',
+    'window.campaignApi={createCampaign,exportSave,importSave,safeImportSave,createCampaignStorage,SCENARIO_SPECS};',
     'window.campaignData=campaignData;',
     uiSrc,
   ].join('\n')
