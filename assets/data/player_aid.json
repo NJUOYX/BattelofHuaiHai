@@ -1,0 +1,39 @@
+{
+  "scoringTable": {
+    "title": "单位歼灭/重创得分表（要求：损失的兵力级。消灭=单位被移除）",
+    "corps": [
+      { "name": "第二兵团", "heavyDamageReq": 9,  "heavyDamageVP": 5, "annihilationReq": 21, "annihilationVP": 15 },
+      { "name": "第六兵团", "heavyDamageReq": 7,  "heavyDamageVP": 3, "annihilationReq": 16, "annihilationVP": 9  },
+      { "name": "第七兵团", "heavyDamageReq": 9,  "heavyDamageVP": 4, "annihilationReq": 20, "annihilationVP": 13 },
+      { "name": "第八兵团", "heavyDamageReq": 4,  "heavyDamageVP": 2, "annihilationReq": 9,  "annihilationVP": 6  },
+      { "name": "十二兵团", "heavyDamageReq": 9,  "heavyDamageVP": 4, "annihilationReq": 20, "annihilationVP": 13 },
+      { "name": "十三兵团", "heavyDamageReq": 5,  "heavyDamageVP": 3, "annihilationReq": 11, "annihilationVP": 6  },
+      { "name": "十六兵团", "heavyDamageReq": 4,  "heavyDamageVP": 2, "annihilationReq": 7,  "annihilationVP": 4  },
+      { "name": "第一绥区", "heavyDamageReq": 5,  "heavyDamageVP": 1, "annihilationReq": 11, "annihilationVP": 5  },
+      { "name": "第三绥区", "heavyDamageReq": 4,  "heavyDamageVP": 0, "annihilationReq": 7,  "annihilationVP": 3  }
+    ],
+    "unitEliminationScoring": [
+      { "category": "整编/剿总/小规模", "scoreText": "1", "score": 1 },
+      { "category": "指挥部", "scoreText": "蒋军1/解放军2", "kmtScore": 1, "plaScore": 2 },
+      { "category": "解放军", "scoreText": "2（非小规模）", "score": 2 }
+    ]
+  },
+  "eventCards": [
+    { "order": 1,  "title": "海洲难民（一）", "limit": "一", "condition": "1948年11月5-6日回合开始时。", "effect": "1-5回合，连云港-徐州道路无效。4-7回合，徐州-蚌埠道路无效。" },
+    { "order": 2,  "title": "徐州难民（一）", "limit": "一", "condition": "徐剿指挥部不在徐州时。", "effect": "1-4回合，徐州-蚌埠道路无效。" },
+    { "order": 3,  "title": "主力恐惧症（一）", "limit": "一", "condition": "1948年11月5-6日开始的每个回合。", "effect": "解放军单位进入徐州相邻格，解放军立刻获胜。", "linksTo": "杜聿明（一）" },
+    { "order": 4,  "title": "杜聿明（一）", "limit": "一", "condition": "1948年11月11-12日开始时。", "effect": "杜聿明替换刘峙。当前回合开始，主力恐惧症失效。" },
+    { "order": 5,  "title": "电报大捷（多）", "limit": "多", "condition": "蒋军夺回被占领的重镇时。", "effect": "清算点数-1。" },
+    { "order": 6,  "title": "迫近作业（二）", "limit": "二", "condition": "当解放军进攻工事掷骰出现1时。", "effect": "下回合开始，解放军进攻工事时战斗判定点数+1。第二次触发，战斗判定点数+2。" },
+    { "order": 7,  "title": "张克侠、何基沣（多）", "limit": "多", "condition": "准备阶段，蒋军三绥区任意单位相邻解放军单位。", "effect": "解放军对三绥区所有单位进行1次政治攻势，骰点+1。" },
+    { "order": 8,  "title": "廖运周（一）", "limit": "一", "condition": "准备阶段，蒋军12兵团任意单位相邻解放军单位。", "effect": "移除任意一枚14/85军的单位。解放军补员点数+1。" },
+    { "order": 9,  "title": "王张十一纵（一）", "limit": "一", "condition": "从1948年12月5-6日的回合开始，第十二兵团被全歼。", "effect": "中野第十一纵队视为华野编制下。" },
+    { "order": 10, "title": "占领徐州（一）", "limit": "一", "condition": "徐州被解放军占领。", "effect": "下回合开始，蒋军空军2D6除最大。每个解放军命令阶段，解放军所有炮兵单位翻回正面。" },
+    { "order": 11, "title": "徐蚌会战失利（一）", "limit": "一", "condition": "满足下列任意2个：A宿县被占领 / B徐州被占领 / C蚌埠被占领 / D第7兵团全歼 / E第2兵团全歼 / F第12兵团全歼。", "effect": "立刻计分重镇占领，游戏结束后不再计分占领。优待俘虏判定时，取消蒋军素质修正。" },
+    { "order": 12, "title": "南北对进（多）", "limit": "多", "condition": "徐蚌会战失利时。", "effect": "回合结束阶段，徐州-蚌埠所有补给源不存在解放军单位和其控制区，蒋军+1VP。徐蚌会战触发，则蒋军+5VP。" },
+    { "order": 13, "title": "转进淮河（多）", "limit": "多", "condition": "同时满足：A徐蚌会战失利；B未重创/全歼的蒋军兵团（不包括徐剿）≤2个。", "effect": "当前回合开始，蒋军单位从任意边界格离开得分。非小规模单位每点兵力+1VP、指挥部单位+1VP。" },
+    { "order": 14, "title": "孙飞将军元良（多）", "limit": "多", "condition": "移动阶段开始时，十六兵团指挥部6格内存在解放军。", "effect": "十六兵团指挥部必须最大速度撤向宿县-徐州剿总。" },
+    { "order": 15, "title": "自行突围（多）", "limit": "多", "condition": "徐蚌会战失利，任意被围困的蒋军工事堆叠。", "effect": "每次战斗行动开始，每个堆叠掷骰点数≥5，立刻突围。移除工事，格内所有单位必须进攻。第2/7/12/13/徐剿突围判定骰点+1，16兵团骰点-1。" },
+    { "order": 16, "title": "南京电令解围", "limit": "持续", "condition": "被围困（指挥部无法与补给源建运输线或距离≥10）发生于第2/12/7兵团之一时。", "effect": "下回合开始每回合结束阶段若仍被围困，掷1D6≤4则清算点数+1。每有1个其他编制（含72、107军）单位与被围困兵团相邻，判定骰点-1。" }
+  ]
+}

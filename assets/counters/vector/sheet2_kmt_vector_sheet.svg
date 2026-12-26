@@ -1,0 +1,1635 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2600" width="2000" height="2600">
+<rect width="2000" height="2600" fill="#181b20"/>
+<g transform="translate(0,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#42464d"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XXXX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="74" y="79" width="52" height="34" fill="#f2f0ea"/>
+<text x="100" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="23" font-weight="900" fill="#2b2f31" text-anchor="middle">HQ</text>
+<text x="42" y="90" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="middle">刘</text>
+<text x="42" y="112" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="middle">峙</text>
+<text x="46" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#e04638" text-anchor="middle">6</text>
+<text x="124" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">1-6</text>
+</g>
+<g transform="translate(200,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">260</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">107</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-3-3</text>
+</g>
+<g transform="translate(400,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">261</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">107</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-3-3</text>
+</g>
+<g transform="translate(600,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">整编</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">288</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">116</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-2-3</text>
+</g>
+<g transform="translate(800,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">整编</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">287</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">116</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-2-3</text>
+</g>
+<g transform="translate(1000,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">296</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">52</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(1200,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#e38732"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第八兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">119</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">68</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(1400,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">党产物资</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">0</text>
+<rect x="36" y="64" width="128" height="58" rx="6" fill="#dcdad2" stroke="#1a1c1f" stroke-width="2"/>
+<rect x="52" y="82" width="96" height="24" rx="3" fill="#3a3d42"/>
+<circle cx="70" cy="110" r="7" fill="#1a1c1f"/><circle cx="130" cy="110" r="7" fill="#1a1c1f"/>
+<text x="100" y="172" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">0-3</text>
+</g>
+<g transform="translate(1600,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#42464d"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XXXX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="74" y="79" width="52" height="34" fill="#f2f0ea"/>
+<text x="100" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="23" font-weight="900" fill="#2b2f31" text-anchor="middle">HQ</text>
+<text x="42" y="82" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">杜</text>
+<text x="42" y="100" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">聿</text>
+<text x="42" y="118" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">明</text>
+<text x="46" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#e04638" text-anchor="middle">6</text>
+<text x="124" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">1-6</text>
+</g>
+<g transform="translate(1800,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6a7446"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XXXX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="74" y="79" width="52" height="34" fill="#f2f0ea"/>
+<text x="100" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="23" font-weight="900" fill="#2b2f31" text-anchor="middle">HQ</text>
+<text x="42" y="82" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">邱</text>
+<text x="42" y="100" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">清</text>
+<text x="42" y="118" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">泉</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">2BG</text>
+<text x="46" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#e04638" text-anchor="middle">4</text>
+<text x="124" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#efb042" text-anchor="middle">1<tspan fill="#f2f0ea">⁺-6</tspan></text>
+</g>
+<g transform="translate(0,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6a7446"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">N44</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">2BG</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-2-3</text>
+</g>
+<g transform="translate(200,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6a7446"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="none" stroke="#f2f0ea" stroke-width="2.4" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">X</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="113" x2="126" y2="79" stroke="#f2f0ea" stroke-width="2.6"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">Q1</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">2BG</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-1-5</text>
+</g>
+<g transform="translate(400,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6a7446"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">45</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">5</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">5-5-3</text>
+</g>
+<g transform="translate(600,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6a7446"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">46</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">5</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(800,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6a7446"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">200</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">5</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">5-5-3</text>
+</g>
+<g transform="translate(1000,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6a7446"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">32</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">70</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">4-5-3</text>
+</g>
+<g transform="translate(1200,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6a7446"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="none" stroke="#f2f0ea" stroke-width="2.4" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.0"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.0"/>
+<rect x="83" y="87" width="34" height="18" rx="9" fill="none" stroke="#f2f0ea" stroke-width="2.4"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">96</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">70</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">6-4-5</text>
+</g>
+<g transform="translate(1400,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6a7446"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">139</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">70</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">4-5-3</text>
+</g>
+<g transform="translate(1600,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6a7446"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">51</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">74</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(1800,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6a7446"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">58</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">74</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(0,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6a7446"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">112</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">12</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-2-3</text>
+</g>
+<g transform="translate(200,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6a7446"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">238</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">12</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-3-3</text>
+</g>
+<g transform="translate(400,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">34</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">72</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-3-3</text>
+</g>
+<g transform="translate(600,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">233</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">72</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-3-3</text>
+</g>
+<g transform="translate(800,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">整编</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">122</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">72</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-2-3</text>
+</g>
+<g transform="translate(1000,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#826242"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XXXX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="74" y="79" width="52" height="34" fill="#f2f0ea"/>
+<text x="100" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="23" font-weight="900" fill="#2b2f31" text-anchor="middle">HQ</text>
+<text x="42" y="82" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">孙</text>
+<text x="42" y="100" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">元</text>
+<text x="42" y="118" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">良</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">16BG</text>
+<text x="46" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#e04638" text-anchor="middle">3</text>
+<text x="124" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#efb042" text-anchor="middle">1<tspan fill="#f2f0ea">-6</tspan></text>
+</g>
+<g transform="translate(1200,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#826242"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">122</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">41</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(1400,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#826242"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">124</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">41</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(1600,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#826242"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.0"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.0"/>
+<rect x="83" y="87" width="34" height="18" rx="9" fill="none" stroke="#f2f0ea" stroke-width="2.4"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">125</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">47</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">4-3-5</text>
+</g>
+<g transform="translate(1800,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#826242"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">127</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">47</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(0,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c79663"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XXXX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="74" y="79" width="52" height="34" fill="#f2f0ea"/>
+<text x="100" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="23" font-weight="900" fill="#2b2f31" text-anchor="middle">HQ</text>
+<text x="42" y="82" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">李</text>
+<text x="42" y="100" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">延</text>
+<text x="42" y="118" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">年</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">6BG</text>
+<text x="46" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#e04638" text-anchor="middle">3</text>
+<text x="124" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#efb042" text-anchor="middle">1<tspan fill="#f2f0ea">-6</tspan></text>
+</g>
+<g transform="translate(200,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c79663"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">99</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">99</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(400,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c79663"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">92</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">99</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(600,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c79663"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">103</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">39</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(800,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c79663"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">147</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">39</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(1000,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c79663"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">8</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">54</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(1200,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c79663"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">198</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">54</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(1400,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c79663"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">291</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">54</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(1600,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c79663"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">141</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">96</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-2-3</text>
+</g>
+<g transform="translate(1800,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c79663"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第六兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">22</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">96</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-2-3</text>
+</g>
+<g transform="translate(0,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#363c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第七兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XXXX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="74" y="79" width="52" height="34" fill="#f2f0ea"/>
+<text x="100" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="23" font-weight="900" fill="#2b2f31" text-anchor="middle">HQ</text>
+<text x="42" y="82" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">黄</text>
+<text x="42" y="100" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">百</text>
+<text x="42" y="118" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">韬</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">7BG</text>
+<text x="46" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#e04638" text-anchor="middle">4</text>
+<text x="124" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#efb042" text-anchor="middle">1<tspan fill="#f2f0ea">-6</tspan></text>
+</g>
+<g transform="translate(200,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#363c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第七兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">40</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">25</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">5-5-3</text>
+</g>
+<g transform="translate(400,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#363c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第七兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">108</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">25</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">5-5-3</text>
+</g>
+<g transform="translate(600,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#363c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第七兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">148</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">25</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">5-5-3</text>
+</g>
+<g transform="translate(800,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#363c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第七兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">152</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">63</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(1000,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#363c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第七兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">186</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">63</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(1200,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#363c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第七兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">156</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">64</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(1400,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#363c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第七兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">159</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">64</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(1600,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#363c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第七兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">44</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">100</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">4-4-3</text>
+</g>
+<g transform="translate(1800,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#363c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第七兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">63</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">100</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">4-4-3</text>
+</g>
+<g transform="translate(0,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c74c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十三兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XXXX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="74" y="79" width="52" height="34" fill="#f2f0ea"/>
+<text x="100" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="23" font-weight="900" fill="#2b2f31" text-anchor="middle">HQ</text>
+<text x="42" y="90" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="middle">李</text>
+<text x="42" y="112" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="middle">弥</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">13BG</text>
+<text x="46" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#e04638" text-anchor="middle">3</text>
+<text x="124" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#efb042" text-anchor="middle">1<tspan fill="#f2f0ea">-6</tspan></text>
+</g>
+<g transform="translate(200,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c74c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十三兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">42</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">8</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(400,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c74c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十三兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">170</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">8</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(600,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c74c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十三兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">237</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">8</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(800,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c74c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十三兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">3</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">9</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(1000,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c74c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十三兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">166</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">9</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(1200,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#c74c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十三兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">253</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">9</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(1400,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">整编</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">180</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">115</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-2-3</text>
+</g>
+<g transform="translate(1600,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">整编</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">39</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">115</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-2-3</text>
+</g>
+<g transform="translate(1800,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#363c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第七兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">150</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">44</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-3-3</text>
+</g>
+<g transform="translate(0,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#1a1c20"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XXXX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="74" y="79" width="52" height="34" fill="#f2f0ea"/>
+<text x="100" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="23" font-weight="900" fill="#2b2f31" text-anchor="middle">HQ</text>
+<text x="42" y="90" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="middle">黄</text>
+<text x="42" y="112" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="middle">维</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">12BG</text>
+<text x="46" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#e04638" text-anchor="middle">4</text>
+<text x="124" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#efb042" text-anchor="middle">1<tspan fill="#f2f0ea">⁺-6</tspan></text>
+</g>
+<g transform="translate(200,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#1a1c20"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">18</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">10</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">5-5-3</text>
+</g>
+<g transform="translate(400,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#1a1c20"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">75</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">10</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">5-5-3</text>
+</g>
+<g transform="translate(600,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#1a1c20"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="none" stroke="#f2f0ea" stroke-width="2.4" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">114</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">10</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">5-5-3</text>
+</g>
+<g transform="translate(800,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#1a1c20"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">10</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">14</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-3-3</text>
+</g>
+<g transform="translate(1000,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#1a1c20"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">85</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">14</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-3-3</text>
+</g>
+<g transform="translate(1200,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#1a1c20"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">11</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">18</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">5-5-3</text>
+</g>
+<g transform="translate(1400,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#1a1c20"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">49</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">18</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">5-5-3</text>
+</g>
+<g transform="translate(1600,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#1a1c20"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="none" stroke="#f2f0ea" stroke-width="2.4" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.0"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.0"/>
+<rect x="83" y="87" width="34" height="18" rx="9" fill="none" stroke="#f2f0ea" stroke-width="2.4"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">118</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">18</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">6-4-5</text>
+</g>
+<g transform="translate(1800,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#1a1c20"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">23</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">85</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(0,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#e38732"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第八兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XXXX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="74" y="79" width="52" height="34" fill="#f2f0ea"/>
+<text x="100" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="23" font-weight="900" fill="#2b2f31" text-anchor="middle">HQ</text>
+<text x="42" y="82" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">刘</text>
+<text x="42" y="100" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">汝</text>
+<text x="42" y="118" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">明</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">8BG</text>
+<text x="46" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#e04638" text-anchor="middle">3</text>
+<text x="124" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#efb042" text-anchor="middle">1<tspan fill="#f2f0ea">-6</tspan></text>
+</g>
+<g transform="translate(200,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#e38732"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第八兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">29</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">55</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(400,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#e38732"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第八兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">74</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">55</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(600,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#e38732"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第八兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">181</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">55</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(800,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#e38732"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第八兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">81</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">68</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(1000,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#e38732"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第八兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">143</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">68</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(1200,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6aa892"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第三绥区</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">38</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">59</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-3-3</text>
+</g>
+<g transform="translate(1400,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6aa892"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第三绥区</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">180</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">59</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-3-3</text>
+</g>
+<g transform="translate(1600,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6aa892"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第三绥区</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">37</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">77</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-3-3</text>
+</g>
+<g transform="translate(1800,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6aa892"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第三绥区</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">132</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">77</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-3-3</text>
+</g>
+<g transform="translate(0,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#6aa892"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第三绥区</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XXXX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="74" y="79" width="52" height="34" fill="#f2f0ea"/>
+<text x="100" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="23" font-weight="900" fill="#2b2f31" text-anchor="middle">HQ</text>
+<text x="42" y="82" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">冯</text>
+<text x="42" y="100" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">治</text>
+<text x="42" y="118" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2f0ea" text-anchor="middle">安</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">3SQ</text>
+<text x="46" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#e04638" text-anchor="middle">3</text>
+<text x="124" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#efb042" text-anchor="middle">1<tspan fill="#f2f0ea">-6</tspan></text>
+</g>
+<g transform="translate(200,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#9e3354"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第一绥区</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XXXX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="74" y="79" width="52" height="34" fill="#f2f0ea"/>
+<text x="100" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="23" font-weight="900" fill="#2b2f31" text-anchor="middle">HQ</text>
+<text x="42" y="90" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="middle">周</text>
+<text x="42" y="112" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="middle">喦</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">1SQ</text>
+<text x="46" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#e04638" text-anchor="middle">3</text>
+<text x="124" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#efb042" text-anchor="middle">1<tspan fill="#f2f0ea">-6</tspan></text>
+</g>
+<g transform="translate(400,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#9e3354"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第一绥区</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">59</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">4</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(600,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#9e3354"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第一绥区</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">90</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">4</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(800,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#9e3354"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第一绥区</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">145</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">21</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(1000,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#9e3354"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第一绥区</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">146</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">21</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(1200,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#9e3354"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第一绥区</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">41</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">51</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(1400,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#9e3354"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第一绥区</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">113</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">51</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-4-3</text>
+</g>
+<g transform="translate(1600,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#1a1c20"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">110</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">85</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(1800,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#1a1c20"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十二兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">216</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">85</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">3-3-3</text>
+</g>
+<g transform="translate(0,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="66" y="18" width="118" height="32" rx="4" fill="#363c46"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第七兵团</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">2</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">XX</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">162</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">44</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">2-3-3</text>
+</g>
+<g transform="translate(200,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="none" stroke="#f2f0ea" stroke-width="2.4" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">II</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="82" y="86" width="36" height="20" rx="10" fill="none" stroke="#f2f0ea" stroke-width="2.6"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">1-1</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">ZJ</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">1-1-5</text>
+</g>
+<g transform="translate(400,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="none" stroke="#f2f0ea" stroke-width="2.4" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">II</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="82" y="86" width="36" height="20" rx="10" fill="none" stroke="#f2f0ea" stroke-width="2.6"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">1-2</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">ZJ</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">1-0-5</text>
+</g>
+<g transform="translate(600,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="none" stroke="#f2f0ea" stroke-width="2.4" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">II</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="82" y="86" width="36" height="20" rx="10" fill="none" stroke="#f2f0ea" stroke-width="2.6"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">1-3</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">ZJ</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">1-0-5</text>
+</g>
+<g transform="translate(800,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="none" stroke="#f2f0ea" stroke-width="2.4" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">II</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="82" y="86" width="36" height="20" rx="10" fill="none" stroke="#f2f0ea" stroke-width="2.6"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">2-1</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">ZJ</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">1-1-5</text>
+</g>
+<g transform="translate(1000,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">II</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<line x1="74" y1="79" x2="126" y2="113" stroke="#f2f0ea" stroke-width="2.0"/>
+<line x1="126" y1="79" x2="74" y2="113" stroke="#f2f0ea" stroke-width="2.0"/>
+<circle cx="90" cy="109" r="3.2" fill="#f2f0ea"/>
+<circle cx="110" cy="109" r="3.2" fill="#f2f0ea"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">ZQ</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">1-1-6</text>
+</g>
+<g transform="translate(1200,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="none" stroke="#f2f0ea" stroke-width="2.4" text-anchor="middle">3</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">III</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<rect x="81" y="85" width="38" height="22" rx="10" fill="none" stroke="#f2f0ea" stroke-width="2.4"/>
+<circle cx="100" cy="96" r="6" fill="#f2f0ea"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">1</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">ZJ</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="46" font-weight="900" text-anchor="middle"><tspan fill="#e08d28">2⁺-2</tspan><tspan fill="#f2f0ea">-5</tspan></text>
+</g>
+<g transform="translate(1400,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">II</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<circle cx="100" cy="96" r="7.5" fill="#f2f0ea"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">P4</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="46" font-weight="900" text-anchor="middle"><tspan fill="#e08d28">2⁺-1</tspan><tspan fill="#f2f0ea">-3</tspan></text>
+</g>
+<g transform="translate(1600,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">II</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<circle cx="100" cy="96" r="7.5" fill="#f2f0ea"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">P8</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="46" font-weight="900" text-anchor="middle"><tspan fill="#e08d28">2⁺-1</tspan><tspan fill="#f2f0ea">-3</tspan></text>
+</g>
+<g transform="translate(1800,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">II</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<circle cx="100" cy="96" r="7.5" fill="#f2f0ea"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">P9</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="46" font-weight="900" text-anchor="middle"><tspan fill="#e08d28">2⁺-1</tspan><tspan fill="#f2f0ea">-3</tspan></text>
+</g>
+<g transform="translate(0,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">II</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<circle cx="100" cy="96" r="7.5" fill="#f2f0ea"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">P10</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="46" font-weight="900" text-anchor="middle"><tspan fill="#e08d28">2⁺-1</tspan><tspan fill="#f2f0ea">-3</tspan></text>
+</g>
+<g transform="translate(200,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">II</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<circle cx="100" cy="96" r="7.5" fill="#f2f0ea"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">P13</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="46" font-weight="900" text-anchor="middle"><tspan fill="#e08d28">2⁺-1</tspan><tspan fill="#f2f0ea">-3</tspan></text>
+</g>
+<g transform="translate(400,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">II</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<circle cx="100" cy="102" r="5.5" fill="#f2f0ea"/>
+<line x1="100" y1="98" x2="100" y2="84" stroke="#f2f0ea" stroke-width="2.4"/>
+<polyline points="94,90 100,83 106,90" fill="none" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">P13</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="46" font-weight="900" text-anchor="middle"><tspan fill="#e08d28">2-1</tspan><tspan fill="#f2f0ea">-3</tspan></text>
+</g>
+<g transform="translate(600,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">II</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<circle cx="100" cy="102" r="5.5" fill="#f2f0ea"/>
+<line x1="100" y1="98" x2="100" y2="84" stroke="#f2f0ea" stroke-width="2.4"/>
+<polyline points="94,90 100,83 106,90" fill="none" stroke="#f2f0ea" stroke-width="2.2"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">P14</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="46" font-weight="900" text-anchor="middle"><tspan fill="#e08d28">2-1</tspan><tspan fill="#f2f0ea">-3</tspan></text>
+</g>
+<g transform="translate(800,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">III</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<polyline points="84,105 84,89 116,89 116,105" fill="none" stroke="#f2f0ea" stroke-width="2.8"/>
+<line x1="100" y1="89" x2="100" y2="105" stroke="#f2f0ea" stroke-width="2.8"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">1</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">GB</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">1-1-4</text>
+</g>
+<g transform="translate(1000,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">III</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<polyline points="84,105 84,89 116,89 116,105" fill="none" stroke="#f2f0ea" stroke-width="2.8"/>
+<line x1="100" y1="89" x2="100" y2="105" stroke="#f2f0ea" stroke-width="2.8"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">2</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">GB</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">1-1-4</text>
+</g>
+<g transform="translate(1200,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">III</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<polyline points="84,105 84,89 116,89 116,105" fill="none" stroke="#f2f0ea" stroke-width="2.8"/>
+<line x1="100" y1="89" x2="100" y2="105" stroke="#f2f0ea" stroke-width="2.8"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">4</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">GB</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">1-1-4</text>
+</g>
+<g transform="translate(1400,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">III</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<polyline points="84,105 84,89 116,89 116,105" fill="none" stroke="#f2f0ea" stroke-width="2.8"/>
+<line x1="100" y1="89" x2="100" y2="105" stroke="#f2f0ea" stroke-width="2.8"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">9</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">GB</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">1-1-4</text>
+</g>
+<g transform="translate(1600,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">III</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<polyline points="84,105 84,89 116,89 116,105" fill="none" stroke="#f2f0ea" stroke-width="2.8"/>
+<line x1="100" y1="89" x2="100" y2="105" stroke="#f2f0ea" stroke-width="2.8"/>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">20</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">GB</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">1-1-4</text>
+</g>
+<g transform="translate(1800,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#e5e1c3" stroke="#424034" stroke-width="3"/>
+<text x="100" y="54" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#212326" text-anchor="middle">补员点</text>
+<circle cx="64" cy="92" r="10" fill="#222428"/>
+<rect x="54" y="106" width="20" height="46" rx="6" fill="#222428"/>
+<circle cx="100" cy="92" r="10" fill="#222428"/>
+<rect x="90" y="106" width="20" height="46" rx="6" fill="#222428"/>
+<circle cx="136" cy="92" r="10" fill="#222428"/>
+<rect x="126" y="106" width="20" height="46" rx="6" fill="#222428"/>
+</g>
+<g transform="translate(0,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">1</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">X</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<text x="100" y="105" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#f2f0ea" text-anchor="middle">P</text>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">LB</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">P</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">0-2-2</text>
+</g>
+<g transform="translate(200,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">0</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">III</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<text x="100" y="105" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#f2f0ea" text-anchor="middle">P</text>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">27</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">XB</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">0-1-2</text>
+</g>
+<g transform="translate(400,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">0</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">X</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<text x="100" y="105" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#f2f0ea" text-anchor="middle">P</text>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">2</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">JJ</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">0-1-2</text>
+</g>
+<g transform="translate(600,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">0</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">X</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<text x="100" y="105" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#f2f0ea" text-anchor="middle">P</text>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">7</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">JJ</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">0-1-2</text>
+</g>
+<g transform="translate(800,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">0</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">X</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<text x="100" y="105" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#f2f0ea" text-anchor="middle">P</text>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">9</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">JJ</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">0-1-2</text>
+</g>
+<g transform="translate(1000,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">0</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">X</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<text x="100" y="105" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#f2f0ea" text-anchor="middle">P</text>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">16</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">JJ</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">0-1-2</text>
+</g>
+<g transform="translate(1200,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<rect x="10" y="124" width="180" height="66" rx="8" fill="#505456" opacity="0.65"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">徐州剿总</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">0</text>
+<text x="100" y="72" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="16" font-weight="800" fill="#f2f0ea" text-anchor="middle">X</text>
+<rect x="74" y="79" width="52" height="34" fill="#2b2f31" stroke="#f2f0ea" stroke-width="2.4"/>
+<text x="100" y="105" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#f2f0ea" text-anchor="middle">P</text>
+<text x="68" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="21" font-weight="800" fill="#f2f0ea" text-anchor="end">18</text>
+<text x="132" y="104" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="20" font-weight="800" fill="#f2f0ea" text-anchor="start">JJ</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">0-1-2</text>
+</g>
+<g transform="translate(1400,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#1b1c20" stroke="#6a3028" stroke-width="3"/>
+<text x="100" y="52" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#df4b3b" text-anchor="middle">清算点数</text>
+<circle cx="100" cy="118" r="42" fill="#3a332b" stroke="#9e8762" stroke-width="3"/>
+<text x="100" y="132" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="38" font-weight="900" fill="#e6cfa3" text-anchor="middle">蒋</text>
+</g>
+<g transform="translate(1600,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b75b3" stroke="#183f61" stroke-width="3"/>
+<path d="M52,102 L148,54 L126,86 L138,100 L114,94 L66,114 Z" fill="#132b42"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="26" font-weight="900" fill="#f0f5fa" text-anchor="middle">空军点数</text>
+</g>
+<g transform="translate(1800,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#1f73b5" stroke="#1c1f24" stroke-width="3"/>
+<text x="100" y="54" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#f7f4eb" text-anchor="middle">胜利分</text>
+<rect x="78" y="88" width="44" height="36" rx="8" fill="#f2f5f8" stroke="#1c1f24" stroke-width="2.5"/>
+<rect x="86" y="122" width="28" height="58" rx="4" fill="#f2f5f8" stroke="#1c1f24" stroke-width="2.5"/>
+</g>
+<g transform="translate(0,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2efe8" stroke="#363940" stroke-width="3"/>
+<rect x="18" y="22" width="164" height="32" rx="4" fill="#42464d"/>
+<text x="100" y="46" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">徐州剿总</text>
+<rect x="44" y="76" width="70" height="36" rx="4" fill="#3a3d34"/>
+<path d="M116,86 L146,86 L156,102 L156,112 L116,112 Z" fill="#2c2f28"/>
+<circle cx="64" cy="116" r="11" fill="#1c1d1f"/><circle cx="138" cy="116" r="11" fill="#1c1d1f"/>
+<text x="100" y="172" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="44" font-weight="900" fill="#42464d" text-anchor="middle">12</text>
+</g>
+<g transform="translate(200,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2efe8" stroke="#363940" stroke-width="3"/>
+<rect x="18" y="22" width="164" height="32" rx="4" fill="#363c46"/>
+<text x="100" y="46" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第七兵团</text>
+<rect x="44" y="76" width="70" height="36" rx="4" fill="#3a3d34"/>
+<path d="M116,86 L146,86 L156,102 L156,112 L116,112 Z" fill="#2c2f28"/>
+<circle cx="64" cy="116" r="11" fill="#1c1d1f"/><circle cx="138" cy="116" r="11" fill="#1c1d1f"/>
+<text x="100" y="172" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="44" font-weight="900" fill="#363c46" text-anchor="middle">3</text>
+</g>
+<g transform="translate(400,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2efe8" stroke="#363940" stroke-width="3"/>
+<rect x="18" y="22" width="164" height="32" rx="4" fill="#1a1c20"/>
+<text x="100" y="46" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十二兵团</text>
+<rect x="44" y="76" width="70" height="36" rx="4" fill="#3a3d34"/>
+<path d="M116,86 L146,86 L156,102 L156,112 L116,112 Z" fill="#2c2f28"/>
+<circle cx="64" cy="116" r="11" fill="#1c1d1f"/><circle cx="138" cy="116" r="11" fill="#1c1d1f"/>
+<text x="100" y="172" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="44" font-weight="900" fill="#1a1c20" text-anchor="middle">4</text>
+</g>
+<g transform="translate(600,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2efe8" stroke="#363940" stroke-width="3"/>
+<rect x="18" y="22" width="164" height="32" rx="4" fill="#6a7446"/>
+<text x="100" y="46" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第二兵团</text>
+<rect x="44" y="76" width="70" height="36" rx="4" fill="#3a3d34"/>
+<path d="M116,86 L146,86 L156,102 L156,112 L116,112 Z" fill="#2c2f28"/>
+<circle cx="64" cy="116" r="11" fill="#1c1d1f"/><circle cx="138" cy="116" r="11" fill="#1c1d1f"/>
+<text x="100" y="172" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="44" font-weight="900" fill="#6a7446" text-anchor="middle">4</text>
+</g>
+<g transform="translate(800,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2efe8" stroke="#363940" stroke-width="3"/>
+<rect x="18" y="22" width="164" height="32" rx="4" fill="#826242"/>
+<text x="100" y="46" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十六兵团</text>
+<rect x="44" y="76" width="70" height="36" rx="4" fill="#3a3d34"/>
+<path d="M116,86 L146,86 L156,102 L156,112 L116,112 Z" fill="#2c2f28"/>
+<circle cx="64" cy="116" r="11" fill="#1c1d1f"/><circle cx="138" cy="116" r="11" fill="#1c1d1f"/>
+<text x="100" y="172" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="44" font-weight="900" fill="#826242" text-anchor="middle">3</text>
+</g>
+<g transform="translate(1000,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2efe8" stroke="#363940" stroke-width="3"/>
+<rect x="18" y="22" width="164" height="32" rx="4" fill="#e38732"/>
+<text x="100" y="46" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第八兵团</text>
+<rect x="44" y="76" width="70" height="36" rx="4" fill="#3a3d34"/>
+<path d="M116,86 L146,86 L156,102 L156,112 L116,112 Z" fill="#2c2f28"/>
+<circle cx="64" cy="116" r="11" fill="#1c1d1f"/><circle cx="138" cy="116" r="11" fill="#1c1d1f"/>
+<text x="100" y="172" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="44" font-weight="900" fill="#e38732" text-anchor="middle">2</text>
+</g>
+<g transform="translate(1200,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2efe8" stroke="#363940" stroke-width="3"/>
+<rect x="18" y="22" width="164" height="32" rx="4" fill="#c74c46"/>
+<text x="100" y="46" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">十三兵团</text>
+<rect x="44" y="76" width="70" height="36" rx="4" fill="#3a3d34"/>
+<path d="M116,86 L146,86 L156,102 L156,112 L116,112 Z" fill="#2c2f28"/>
+<circle cx="64" cy="116" r="11" fill="#1c1d1f"/><circle cx="138" cy="116" r="11" fill="#1c1d1f"/>
+<text x="100" y="172" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="44" font-weight="900" fill="#c74c46" text-anchor="middle">3</text>
+</g>
+<g transform="translate(1400,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2efe8" stroke="#363940" stroke-width="3"/>
+<rect x="18" y="22" width="164" height="32" rx="4" fill="#c79663"/>
+<text x="100" y="46" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第六兵团</text>
+<rect x="44" y="76" width="70" height="36" rx="4" fill="#3a3d34"/>
+<path d="M116,86 L146,86 L156,102 L156,112 L116,112 Z" fill="#2c2f28"/>
+<circle cx="64" cy="116" r="11" fill="#1c1d1f"/><circle cx="138" cy="116" r="11" fill="#1c1d1f"/>
+<text x="100" y="172" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="44" font-weight="900" fill="#c79663" text-anchor="middle">2</text>
+</g>
+<g transform="translate(1600,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2efe8" stroke="#363940" stroke-width="3"/>
+<rect x="18" y="22" width="164" height="32" rx="4" fill="#9e3354"/>
+<text x="100" y="46" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第一绥区</text>
+<rect x="44" y="76" width="70" height="36" rx="4" fill="#3a3d34"/>
+<path d="M116,86 L146,86 L156,102 L156,112 L116,112 Z" fill="#2c2f28"/>
+<circle cx="64" cy="116" r="11" fill="#1c1d1f"/><circle cx="138" cy="116" r="11" fill="#1c1d1f"/>
+<text x="100" y="172" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="44" font-weight="900" fill="#9e3354" text-anchor="middle">2</text>
+</g>
+<g transform="translate(1800,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2efe8" stroke="#363940" stroke-width="3"/>
+<rect x="18" y="22" width="164" height="32" rx="4" fill="#6aa892"/>
+<text x="100" y="46" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第三绥区</text>
+<rect x="44" y="76" width="70" height="36" rx="4" fill="#3a3d34"/>
+<path d="M116,86 L146,86 L156,102 L156,112 L116,112 Z" fill="#2c2f28"/>
+<circle cx="64" cy="116" r="11" fill="#1c1d1f"/><circle cx="138" cy="116" r="11" fill="#1c1d1f"/>
+<text x="100" y="172" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="44" font-weight="900" fill="#6aa892" text-anchor="middle">2</text>
+</g>
+</svg>

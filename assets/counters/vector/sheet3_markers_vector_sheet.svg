@@ -1,0 +1,977 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 2600" width="2000" height="2600">
+<rect width="2000" height="2600" fill="#181b20"/>
+<g transform="translate(0,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#6db5d4" stroke="#224c63" stroke-width="3"/>
+<text x="26" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="32" font-weight="900" fill="#17384d">1</text>
+<path d="M46,112 L152,66 L130,98 L142,112 L116,104 L62,126 Z" fill="#1c4966"/>
+<polygon points="150,126 174,140 174,166 150,180 126,166 126,140" fill="#f0f5f8" stroke="#1c4966" stroke-width="2.5"/>
+<text x="150" y="162" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#1c4966" text-anchor="middle">+1</text>
+</g>
+<g transform="translate(200,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#6db5d4" stroke="#224c63" stroke-width="3"/>
+<text x="26" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="32" font-weight="900" fill="#17384d">1</text>
+<path d="M46,112 L152,66 L130,98 L142,112 L116,104 L62,126 Z" fill="#1c4966"/>
+<polygon points="150,126 174,140 174,166 150,180 126,166 126,140" fill="#f0f5f8" stroke="#1c4966" stroke-width="2.5"/>
+<text x="150" y="162" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#1c4966" text-anchor="middle">+1</text>
+</g>
+<g transform="translate(400,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#6db5d4" stroke="#224c63" stroke-width="3"/>
+<text x="26" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="32" font-weight="900" fill="#17384d">1</text>
+<path d="M46,112 L152,66 L130,98 L142,112 L116,104 L62,126 Z" fill="#1c4966"/>
+<polygon points="150,126 174,140 174,166 150,180 126,166 126,140" fill="#f0f5f8" stroke="#1c4966" stroke-width="2.5"/>
+<text x="150" y="162" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#1c4966" text-anchor="middle">+1</text>
+</g>
+<g transform="translate(600,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#6db5d4" stroke="#224c63" stroke-width="3"/>
+<text x="26" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="32" font-weight="900" fill="#17384d">1</text>
+<path d="M46,112 L152,66 L130,98 L142,112 L116,104 L62,126 Z" fill="#1c4966"/>
+<polygon points="150,126 174,140 174,166 150,180 126,166 126,140" fill="#f0f5f8" stroke="#1c4966" stroke-width="2.5"/>
+<text x="150" y="162" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#1c4966" text-anchor="middle">+1</text>
+</g>
+<g transform="translate(800,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#6db5d4" stroke="#224c63" stroke-width="3"/>
+<text x="26" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="32" font-weight="900" fill="#17384d">1</text>
+<path d="M46,112 L152,66 L130,98 L142,112 L116,104 L62,126 Z" fill="#1c4966"/>
+<polygon points="150,126 174,140 174,166 150,180 126,166 126,140" fill="#f0f5f8" stroke="#1c4966" stroke-width="2.5"/>
+<text x="150" y="162" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#1c4966" text-anchor="middle">+1</text>
+</g>
+<g transform="translate(1000,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#3da380" stroke="#1b4d3c" stroke-width="3"/>
+<text x="24" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="28" font-weight="900" fill="#f0f7f4">1≥6</text>
+<path d="M62,92 A38,34 0 0,1 138,92 Z" fill="#f0f7f4"/>
+<line x1="66" y1="92" x2="100" y2="140" stroke="#f0f7f4" stroke-width="2.4"/>
+<line x1="134" y1="92" x2="100" y2="140" stroke="#f0f7f4" stroke-width="2.4"/>
+<rect x="86" y="138" width="28" height="24" rx="3" fill="#f0f7f4"/>
+</g>
+<g transform="translate(1200,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#6db5d4" stroke="#224c63" stroke-width="3"/>
+<text x="26" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="32" font-weight="900" fill="#17384d">1</text>
+<path d="M46,112 L152,66 L130,98 L142,112 L116,104 L62,126 Z" fill="#1c4966"/>
+<polygon points="150,126 174,140 174,166 150,180 126,166 126,140" fill="#f0f5f8" stroke="#1c4966" stroke-width="2.5"/>
+<text x="150" y="162" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#1c4966" text-anchor="middle">+1</text>
+</g>
+<g transform="translate(1400,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#6db5d4" stroke="#224c63" stroke-width="3"/>
+<text x="26" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="32" font-weight="900" fill="#17384d">1</text>
+<path d="M46,112 L152,66 L130,98 L142,112 L116,104 L62,126 Z" fill="#1c4966"/>
+<polygon points="150,126 174,140 174,166 150,180 126,166 126,140" fill="#f0f5f8" stroke="#1c4966" stroke-width="2.5"/>
+<text x="150" y="162" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#1c4966" text-anchor="middle">+1</text>
+</g>
+<g transform="translate(1600,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#6db5d4" stroke="#224c63" stroke-width="3"/>
+<text x="26" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="32" font-weight="900" fill="#17384d">1</text>
+<path d="M46,112 L152,66 L130,98 L142,112 L116,104 L62,126 Z" fill="#1c4966"/>
+<polygon points="150,126 174,140 174,166 150,180 126,166 126,140" fill="#f0f5f8" stroke="#1c4966" stroke-width="2.5"/>
+<text x="150" y="162" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#1c4966" text-anchor="middle">+1</text>
+</g>
+<g transform="translate(1800,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#6db5d4" stroke="#224c63" stroke-width="3"/>
+<text x="26" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="32" font-weight="900" fill="#17384d">1</text>
+<path d="M46,112 L152,66 L130,98 L142,112 L116,104 L62,126 Z" fill="#1c4966"/>
+<polygon points="150,126 174,140 174,166 150,180 126,166 126,140" fill="#f0f5f8" stroke="#1c4966" stroke-width="2.5"/>
+<text x="150" y="162" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="24" font-weight="900" fill="#1c4966" text-anchor="middle">+1</text>
+</g>
+<g transform="translate(0,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(200,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(400,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(600,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(800,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(1000,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(1200,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(1400,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(1600,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(1800,200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(0,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(200,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(400,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(600,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(800,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(1000,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(1200,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(1400,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(1600,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(1800,400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+<g transform="translate(0,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#b4aa9a" stroke="#2c2a26" stroke-width="3"/>
+<path d="M32,72 L56,52 L84,70 L114,50 L144,70 L168,54" fill="none" stroke="#23201c" stroke-width="4.5" stroke-linejoin="round"/>
+<line x1="32" y1="80" x2="168" y2="80" stroke="#23201c" stroke-width="3" stroke-dasharray="10,6"/>
+<text x="100" y="128" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#1d1b18" text-anchor="middle">一级工事</text>
+<text x="100" y="166" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="30" font-weight="900" fill="#1d1b18" text-anchor="middle">01</text>
+</g>
+<g transform="translate(200,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#b4aa9a" stroke="#2c2a26" stroke-width="3"/>
+<path d="M32,72 L56,52 L84,70 L114,50 L144,70 L168,54" fill="none" stroke="#23201c" stroke-width="4.5" stroke-linejoin="round"/>
+<line x1="32" y1="80" x2="168" y2="80" stroke="#23201c" stroke-width="3" stroke-dasharray="10,6"/>
+<text x="100" y="128" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#1d1b18" text-anchor="middle">一级工事</text>
+<text x="100" y="166" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="30" font-weight="900" fill="#1d1b18" text-anchor="middle">02</text>
+</g>
+<g transform="translate(400,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#b4aa9a" stroke="#2c2a26" stroke-width="3"/>
+<path d="M32,72 L56,52 L84,70 L114,50 L144,70 L168,54" fill="none" stroke="#23201c" stroke-width="4.5" stroke-linejoin="round"/>
+<line x1="32" y1="80" x2="168" y2="80" stroke="#23201c" stroke-width="3" stroke-dasharray="10,6"/>
+<text x="100" y="128" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#1d1b18" text-anchor="middle">一级工事</text>
+<text x="100" y="166" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="30" font-weight="900" fill="#1d1b18" text-anchor="middle">03</text>
+</g>
+<g transform="translate(600,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#b4aa9a" stroke="#2c2a26" stroke-width="3"/>
+<path d="M32,72 L56,52 L84,70 L114,50 L144,70 L168,54" fill="none" stroke="#23201c" stroke-width="4.5" stroke-linejoin="round"/>
+<line x1="32" y1="80" x2="168" y2="80" stroke="#23201c" stroke-width="3" stroke-dasharray="10,6"/>
+<text x="100" y="128" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#1d1b18" text-anchor="middle">一级工事</text>
+<text x="100" y="166" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="30" font-weight="900" fill="#1d1b18" text-anchor="middle">04</text>
+</g>
+<g transform="translate(800,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#b4aa9a" stroke="#2c2a26" stroke-width="3"/>
+<path d="M32,72 L56,52 L84,70 L114,50 L144,70 L168,54" fill="none" stroke="#23201c" stroke-width="4.5" stroke-linejoin="round"/>
+<line x1="32" y1="80" x2="168" y2="80" stroke="#23201c" stroke-width="3" stroke-dasharray="10,6"/>
+<text x="100" y="128" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#1d1b18" text-anchor="middle">一级工事</text>
+<text x="100" y="166" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="30" font-weight="900" fill="#1d1b18" text-anchor="middle">05</text>
+</g>
+<g transform="translate(1000,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#b4aa9a" stroke="#2c2a26" stroke-width="3"/>
+<path d="M32,72 L56,52 L84,70 L114,50 L144,70 L168,54" fill="none" stroke="#23201c" stroke-width="4.5" stroke-linejoin="round"/>
+<line x1="32" y1="80" x2="168" y2="80" stroke="#23201c" stroke-width="3" stroke-dasharray="10,6"/>
+<text x="100" y="128" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#1d1b18" text-anchor="middle">一级工事</text>
+<text x="100" y="166" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="30" font-weight="900" fill="#1d1b18" text-anchor="middle">06</text>
+</g>
+<g transform="translate(1200,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#b4aa9a" stroke="#2c2a26" stroke-width="3"/>
+<path d="M32,72 L56,52 L84,70 L114,50 L144,70 L168,54" fill="none" stroke="#23201c" stroke-width="4.5" stroke-linejoin="round"/>
+<line x1="32" y1="80" x2="168" y2="80" stroke="#23201c" stroke-width="3" stroke-dasharray="10,6"/>
+<text x="100" y="128" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#1d1b18" text-anchor="middle">一级工事</text>
+<text x="100" y="166" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="30" font-weight="900" fill="#1d1b18" text-anchor="middle">07</text>
+</g>
+<g transform="translate(1400,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#b4aa9a" stroke="#2c2a26" stroke-width="3"/>
+<path d="M32,72 L56,52 L84,70 L114,50 L144,70 L168,54" fill="none" stroke="#23201c" stroke-width="4.5" stroke-linejoin="round"/>
+<line x1="32" y1="80" x2="168" y2="80" stroke="#23201c" stroke-width="3" stroke-dasharray="10,6"/>
+<text x="100" y="128" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#1d1b18" text-anchor="middle">一级工事</text>
+<text x="100" y="166" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="30" font-weight="900" fill="#1d1b18" text-anchor="middle">08</text>
+</g>
+<g transform="translate(1600,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#b4aa9a" stroke="#2c2a26" stroke-width="3"/>
+<path d="M32,72 L56,52 L84,70 L114,50 L144,70 L168,54" fill="none" stroke="#23201c" stroke-width="4.5" stroke-linejoin="round"/>
+<line x1="32" y1="80" x2="168" y2="80" stroke="#23201c" stroke-width="3" stroke-dasharray="10,6"/>
+<text x="100" y="128" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#1d1b18" text-anchor="middle">一级工事</text>
+<text x="100" y="166" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="30" font-weight="900" fill="#1d1b18" text-anchor="middle">09</text>
+</g>
+<g transform="translate(1800,600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#b4aa9a" stroke="#2c2a26" stroke-width="3"/>
+<path d="M32,72 L56,52 L84,70 L114,50 L144,70 L168,54" fill="none" stroke="#23201c" stroke-width="4.5" stroke-linejoin="round"/>
+<line x1="32" y1="80" x2="168" y2="80" stroke="#23201c" stroke-width="3" stroke-dasharray="10,6"/>
+<text x="100" y="128" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#1d1b18" text-anchor="middle">一级工事</text>
+<text x="100" y="166" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="30" font-weight="900" fill="#1d1b18" text-anchor="middle">10</text>
+</g>
+<g transform="translate(0,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(200,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(400,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(600,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(800,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1000,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1200,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1400,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1600,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1800,800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(0,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(200,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(400,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(600,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(800,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1000,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1200,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1400,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1600,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1800,1000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(0,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(200,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(400,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(600,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(800,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#1f73b5" stroke="#1c1f24" stroke-width="3"/>
+<text x="100" y="54" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#f7f4eb" text-anchor="middle">胜利分×10</text>
+<rect x="78" y="88" width="44" height="36" rx="8" fill="#f2f5f8" stroke="#1c1f24" stroke-width="2.5"/>
+<rect x="86" y="122" width="28" height="58" rx="4" fill="#f2f5f8" stroke="#1c1f24" stroke-width="2.5"/>
+</g>
+<g transform="translate(1000,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#b82820" stroke="#1c1f24" stroke-width="3"/>
+<text x="100" y="54" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#f7f4eb" text-anchor="middle">胜利分×10</text>
+<rect x="78" y="88" width="44" height="36" rx="8" fill="#e8ad52" stroke="#1c1f24" stroke-width="2.5"/>
+<rect x="86" y="122" width="28" height="58" rx="4" fill="#e8ad52" stroke="#1c1f24" stroke-width="2.5"/>
+</g>
+<g transform="translate(1200,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1400,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1600,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1800,1200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(0,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(200,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(400,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(600,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(800,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1000,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1200,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1400,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1600,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1800,1400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(0,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(200,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(400,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(600,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(800,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d8b384" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#7d4b18" text-anchor="middle">1</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#7d4b18" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1000,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1200,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1400,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1600,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1800,1600)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(0,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(200,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(400,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(600,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(800,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1000,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1200,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1400,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1600,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1800,1800)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(0,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(200,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(400,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(600,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(800,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1000,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1200,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1400,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1600,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(1800,2000)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#d97828" stroke="#4a341c" stroke-width="3"/>
+<text x="100" y="130" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="88" font-weight="900" fill="#ffffff" text-anchor="middle">3</text>
+<text x="100" y="172" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="700" fill="#ffffff" opacity="0.75" text-anchor="middle">疲劳值</text>
+</g>
+<g transform="translate(0,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(200,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(400,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(600,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(800,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(1000,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(1200,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(1400,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(1600,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(1800,2200)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(0,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(200,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(400,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(600,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(800,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(1000,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(1200,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(1400,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(1600,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+<g transform="translate(1800,2400)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+</svg>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<g transform="translate(0,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#211816" stroke="#63352c" stroke-width="3"/>
+<polygon points="100,32 162,134 38,134" fill="#cf3c2d" stroke="#f0b6a8" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="100" y="118" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="60" font-weight="900" fill="#211816" text-anchor="middle">!</text>
+<text x="100" y="174" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="34" font-weight="900" fill="#e6533e" text-anchor="middle">0-1-1</text>
+</g>
+</svg>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 290" width="1040" height="290">
+  <defs>
+    <linearGradient id="card-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#272b32"/>
+      <stop offset="100%" stop-color="#1b1e24"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0,0)">
+    <rect x="0" y="0" width="1040" height="290" rx="8" fill="url(#card-bg)" stroke="#3e4552" stroke-width="2"/>
+    <rect x="0" y="0" width="1040" height="46" rx="8" fill="#171a1f"/>
+    <rect x="0" y="38" width="1040" height="8" fill="#171a1f"/>
+    <line x1="0" y1="46" x2="1040" y2="46" stroke="#8d996c" stroke-width="2.5"/>
+    <text x="20" y="31" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="800" fill="#f2efe8">地形效果表</text>
+    <text x="68" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="800" fill="#aeb6c2" text-anchor="middle">地形</text>
+    <text x="68" y="212" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="800" fill="#aeb6c2" text-anchor="middle">移动消耗</text>
+    <text x="68" y="262" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="800" fill="#aeb6c2" text-anchor="middle">战斗影响</text>
+    <rect x="154.0" y="62" width="112" height="74" rx="3" fill="#edeae0" stroke="#e4e0d6" stroke-width="4"/>
+    <rect x="156.0" y="64" width="108" height="70" fill="#ece8dc" stroke="#a6a193" stroke-width="1"/>
+    <text x="210.0" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2efe8" text-anchor="middle">平地</text>
+    <text x="210.0" y="210" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="700" fill="#e8e6e0" text-anchor="middle">1</text>
+    <text x="210.0" y="264" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="700" fill="#e8e6e0" text-anchor="middle">无</text>
+    <rect x="302.0" y="62" width="112" height="74" rx="3" fill="#edeae0" stroke="#e4e0d6" stroke-width="4"/>
+    <rect x="304.0" y="64" width="108" height="70" fill="#8c926a"/>
+    <path d="M314.0,118 Q340.0,80 364.0,114 Q384.0,86 404.0,120 Z" fill="#707652" stroke="#4f5439" stroke-width="1.5"/>
+    <text x="358.0" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2efe8" text-anchor="middle">山地</text>
+    <text x="358.0" y="210" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="700" fill="#e8e6e0" text-anchor="middle">2</text>
+    <text x="358.0" y="230" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="12.5" fill="#aeb6c2" text-anchor="middle">（装甲不可进）</text>
+    <text x="358.0" y="264" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="700" fill="#e8e6e0" text-anchor="middle">左移1列</text>
+    <rect x="450.0" y="62" width="112" height="74" rx="3" fill="#edeae0" stroke="#e4e0d6" stroke-width="4"/>
+    <path d="M478.0,65 C495.0,88 480.0,114 516.0,118 L558.0,118" fill="none" stroke="#2b556a" stroke-width="15" stroke-linecap="round"/>
+    <path d="M478.0,65 C495.0,88 480.0,114 516.0,118 L558.0,118" fill="none" stroke="#99cede" stroke-width="10.5" stroke-linecap="round"/>
+    <text x="506.0" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2efe8" text-anchor="middle">河流</text>
+    <text x="506.0" y="212" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="800" text-anchor="middle"><tspan fill="#df4b3b">+2</tspan><tspan fill="#d0d6df">/</tspan><tspan fill="#4c94d4">+1D6</tspan></text>
+    <text x="506.0" y="264" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="700" fill="#e8e6e0" text-anchor="middle">攻击减半</text>
+    <rect x="598.0" y="62" width="112" height="74" rx="3" fill="#edeae0" stroke="#e4e0d6" stroke-width="4"/>
+    <circle cx="632.0" cy="91" r="14" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+    <circle cx="632.0" cy="91" r="10.2" fill="#1e2126"/>
+    <circle cx="676.0" cy="109" r="15" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+    <circle cx="676.0" cy="109" r="11.2" fill="#d6631c"/>
+    <text x="654.0" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2efe8" text-anchor="middle">村县/重镇</text>
+    <text x="654.0" y="210" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="700" fill="#e8e6e0" text-anchor="middle">无/+1</text>
+    <text x="654.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="12" fill="#aeb6c2" text-anchor="middle">（一枚）</text>
+    <text x="654.0" y="271" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15.5" font-weight="700" fill="#e8e6e0" text-anchor="middle">防御+1/防御x2</text>
+    <rect x="746.0" y="62" width="112" height="74" rx="3" fill="#edeae0" stroke="#e4e0d6" stroke-width="4"/>
+    <path d="M748.0,64 L856.0,64 L856.0,134 L806.0,134 Q790.0,96 748.0,116 Z" fill="#3a5c76" stroke="#223b4d" stroke-width="1.8"/>
+    <text x="802.0" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2efe8" text-anchor="middle">湖泊/全湖海</text>
+    <text x="802.0" y="210" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="700" fill="#e8e6e0" text-anchor="middle">不可</text>
+    <text x="802.0" y="264" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="700" fill="#e8e6e0" text-anchor="middle">不可</text>
+    <rect x="894.0" y="62" width="112" height="74" rx="3" fill="#edeae0" stroke="#e4e0d6" stroke-width="4"/>
+    <line x1="922.0" y1="66" x2="908.0" y2="132" stroke="#b64128" stroke-width="5"/>
+    <line x1="988.0" y1="66" x2="968.0" y2="132" stroke="#181b20" stroke-width="11"/>
+    <line x1="988.0" y1="66" x2="968.0" y2="132" stroke="#f4f3ec" stroke-width="6" stroke-dasharray="10,9"/>
+    <text x="950.0" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2efe8" text-anchor="middle">道路/铁路</text>
+    <text x="950.0" y="210" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="700" fill="#e8e6e0" text-anchor="middle">1</text>
+    <text x="950.0" y="230" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="12.5" fill="#aeb6c2" text-anchor="middle">（忽略其他地形）</text>
+    <text x="950.0" y="264" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="700" fill="#e8e6e0" text-anchor="middle">无</text>
+  </g>
+</svg>

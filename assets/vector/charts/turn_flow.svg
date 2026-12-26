@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520">
+  <defs>
+    <linearGradient id="card-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#272b32"/>
+      <stop offset="100%" stop-color="#1b1e24"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0,0)">
+    <rect x="0" y="0" width="400" height="520" rx="8" fill="url(#card-bg)" stroke="#3e4552" stroke-width="2"/>
+    <rect x="0" y="0" width="400" height="52" rx="8" fill="#171a1f"/>
+    <rect x="0" y="44" width="400" height="8" fill="#171a1f"/>
+    <line x1="0" y1="52" x2="400" y2="52" stroke="#9aa4b2" stroke-width="2"/>
+    <text x="20" y="34" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2efe8">回合流程表</text>
+    <text x="22" y="82" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f4f2ec">◆ 准备阶段</text>
+    <text x="38" y="105" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 调整蒋军空军点数。</text>
+    <text x="22" y="134" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f4f2ec">◆ 后勤补给阶段</text>
+    <text x="38" y="157" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 进行孤立裁决。</text>
+    <text x="22" y="186" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f4f2ec">◆ 增援阶段</text>
+    <text x="38" y="209" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 放置增援。</text>
+    <text x="38" y="231" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 单位补损重建。</text>
+    <text x="22" y="260" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16.5" font-weight="700" fill="#eceae4"><tspan fill="#d94a38">◆ 解放军</tspan>第一行动（移动/战斗）</text>
+    <text x="22" y="290" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16.5" font-weight="700" fill="#eceae4"><tspan fill="#4c94d4">◆ 蒋军</tspan>第一行动（战斗）</text>
+    <text x="22" y="320" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16.5" font-weight="700" fill="#eceae4"><tspan fill="#d94a38">◆ 解放军</tspan>第二行动（移动/战斗）</text>
+    <text x="22" y="350" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16.5" font-weight="700" fill="#eceae4"><tspan fill="#4c94d4">◆ 蒋军</tspan>第二行动（移动）</text>
+    <text x="22" y="380" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16.5" font-weight="700" fill="#eceae4"><tspan fill="#d94a38">◆ 解放军</tspan>第三行动（移动/战斗）</text>
+    <text x="22" y="410" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16.5" font-weight="700" fill="#eceae4"><tspan fill="#4c94d4">◆ 蒋军</tspan>第三行动（移动/战斗）</text>
+    <text x="22" y="440" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f4f2ec">◆ 结束阶段</text>
+    <text x="38" y="463" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 回合记录条推进1格，检查胜利。</text>
+    <text x="38" y="485" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 炮兵恢复，弃置工事。</text>
+    <text x="38" y="507" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 南北对进，电令解围。</text>
+  </g>
+</svg>

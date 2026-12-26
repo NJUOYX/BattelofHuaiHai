@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 520" width="500" height="520">
+  <defs>
+    <linearGradient id="card-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#272b32"/>
+      <stop offset="100%" stop-color="#1b1e24"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0,0)">
+    <rect x="0" y="0" width="500" height="520" rx="8" fill="url(#card-bg)" stroke="#3e4552" stroke-width="2"/>
+    <rect x="0" y="0" width="500" height="52" rx="8" fill="#171a1f"/>
+    <rect x="0" y="44" width="500" height="8" fill="#171a1f"/>
+    <line x1="0" y1="52" x2="500" y2="52" stroke="#e08e36" stroke-width="2.5"/>
+    <text x="20" y="34" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2efe8">孤立裁决</text>
+    <text x="22" y="80" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4"><tspan fill="#d94a38" font-weight="800">◆ </tspan>单位在指挥范围内，可以建立运输线，且</text>
+    <text x="40" y="102" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4">指挥部可以与己方补给源相连。</text>
+    <text x="22" y="132" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4"><tspan fill="#4c94d4" font-weight="800">◆ 消耗搭载补给：</tspan>指挥部搭载补给-1，指挥</text>
+    <text x="40" y="154" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4">范围内的所有单位有补给。</text>
+    <text x="22" y="182" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4"><tspan fill="#4c94d4" font-weight="800">◆ 后勤输送：</tspan>补给源的（道路）距离：</text>
+    <text x="40" y="205" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#cfd6e0">0格内，掷1枚骰子，点数≥3，搭载补给+2。</text>
+    <text x="40" y="226" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#cfd6e0">3格内，掷1枚骰子，点数≥4，搭载补给+1。</text>
+    <text x="40" y="247" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#cfd6e0">6格内，掷1枚骰子，点数≥5，搭载补给+1。</text>
+    <text x="40" y="268" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#cfd6e0">9格内，掷1枚骰子，点数≥6，搭载补给+1。</text>
+    <text x="22" y="295" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4"><tspan fill="#4c94d4" font-weight="800">◆ 运输支队：</tspan>点数≥4，格内有补给。</text>
+    <text x="22" y="321" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4"><tspan fill="#4c94d4" font-weight="800">◆ 空投补给：</tspan>点数≥6，搭载补给+1。</text>
+    <line x1="20" y1="343" x2="480" y2="343" stroke="#39404c" stroke-width="1"/>
+    <text x="22" y="367" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15.5" font-weight="800" fill="#ee9b38">◆ 孤立效果</text>
+    <text x="40" y="388" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#d5dce5">战斗后失能。无法发起低于3倍的攻击。移动时只能慢速行军。</text>
+    <text x="22" y="414" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15.5" font-weight="800" fill="#ee9b38">◆ 疲惫效果</text>
+    <text x="40" y="435" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#d5dce5">攻、防、移减半。</text>
+    <text x="22" y="461" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15.5" font-weight="800" fill="#ee9b38">◆ 失能效果</text>
+    <text x="40" y="482" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#d5dce5">攻击力为0，防御力为1，移动力为1。</text>
+  </g>
+</svg>

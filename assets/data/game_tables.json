@@ -1,0 +1,2791 @@
+{
+  "meta": {
+    "gameTitle": "大决战：淮海战役",
+    "tagline": [
+      "兵棋",
+      "战例",
+      "推演",
+      "教具"
+    ],
+    "source": "Extracted & verified from bottom reference panel of resources/map.jpg"
+  },
+  "prisonerTable": {
+    "title": "投诚俘虏裁决表",
+    "columns": [
+      "损3",
+      "损4",
+      "损5-6",
+      "政攻"
+    ],
+    "rows": [
+      {
+        "roll": 1,
+        "cells": {
+          "损3": {
+            "prisoners": 0,
+            "fatigue": false,
+            "color": "white",
+            "code": "0"
+          },
+          "损4": {
+            "prisoners": 0,
+            "fatigue": false,
+            "color": "white",
+            "code": "0"
+          },
+          "损5-6": {
+            "prisoners": 0,
+            "fatigue": false,
+            "color": "white",
+            "code": "0"
+          },
+          "政攻": {
+            "prisoners": 0,
+            "fatigue": false,
+            "color": "white",
+            "code": "0"
+          }
+        }
+      },
+      {
+        "roll": 2,
+        "cells": {
+          "损3": {
+            "prisoners": 0,
+            "fatigue": false,
+            "color": "white",
+            "code": "0"
+          },
+          "损4": {
+            "prisoners": 0,
+            "fatigue": false,
+            "color": "white",
+            "code": "0"
+          },
+          "损5-6": {
+            "prisoners": 1,
+            "fatigue": false,
+            "color": "white",
+            "code": "1"
+          },
+          "政攻": {
+            "prisoners": 0,
+            "fatigue": false,
+            "color": "white",
+            "code": "0"
+          }
+        }
+      },
+      {
+        "roll": 3,
+        "cells": {
+          "损3": {
+            "prisoners": 0,
+            "fatigue": false,
+            "color": "white",
+            "code": "0"
+          },
+          "损4": {
+            "prisoners": 1,
+            "fatigue": false,
+            "color": "white",
+            "code": "1"
+          },
+          "损5-6": {
+            "prisoners": 1,
+            "fatigue": false,
+            "color": "white",
+            "code": "1"
+          },
+          "政攻": {
+            "prisoners": 0,
+            "fatigue": false,
+            "color": "white",
+            "code": "0"
+          }
+        }
+      },
+      {
+        "roll": 4,
+        "cells": {
+          "损3": {
+            "prisoners": 1,
+            "fatigue": false,
+            "color": "white",
+            "code": "1"
+          },
+          "损4": {
+            "prisoners": 1,
+            "fatigue": false,
+            "color": "white",
+            "code": "1"
+          },
+          "损5-6": {
+            "prisoners": 1,
+            "fatigue": false,
+            "color": "white",
+            "code": "1"
+          },
+          "政攻": {
+            "prisoners": 0,
+            "fatigue": true,
+            "color": "orange",
+            "code": "0o"
+          }
+        }
+      },
+      {
+        "roll": 5,
+        "cells": {
+          "损3": {
+            "prisoners": 1,
+            "fatigue": false,
+            "color": "white",
+            "code": "1"
+          },
+          "损4": {
+            "prisoners": 1,
+            "fatigue": false,
+            "color": "white",
+            "code": "1"
+          },
+          "损5-6": {
+            "prisoners": 2,
+            "fatigue": false,
+            "color": "white",
+            "code": "2"
+          },
+          "政攻": {
+            "prisoners": 0,
+            "fatigue": true,
+            "color": "orange",
+            "code": "0o"
+          }
+        }
+      },
+      {
+        "roll": 6,
+        "cells": {
+          "损3": {
+            "prisoners": 1,
+            "fatigue": false,
+            "color": "white",
+            "code": "1"
+          },
+          "损4": {
+            "prisoners": 2,
+            "fatigue": false,
+            "color": "white",
+            "code": "2"
+          },
+          "损5-6": {
+            "prisoners": 2,
+            "fatigue": false,
+            "color": "white",
+            "code": "2"
+          },
+          "政攻": {
+            "prisoners": 1,
+            "fatigue": false,
+            "color": "white",
+            "code": "1"
+          }
+        }
+      },
+      {
+        "roll": 7,
+        "cells": {
+          "损3": {
+            "prisoners": 2,
+            "fatigue": false,
+            "color": "white",
+            "code": "2"
+          },
+          "损4": {
+            "prisoners": 2,
+            "fatigue": false,
+            "color": "white",
+            "code": "2"
+          },
+          "损5-6": {
+            "prisoners": 3,
+            "fatigue": false,
+            "color": "white",
+            "code": "3"
+          },
+          "政攻": {
+            "prisoners": 1,
+            "fatigue": true,
+            "color": "orange",
+            "code": "1o"
+          }
+        }
+      }
+    ],
+    "notes": [
+      "#（白）：被俘虏的兵力点。  #（橙）：疲劳+1。",
+      "一级工事/二级工事：骰点-1/-2。",
+      "疲惫/失能：骰点+1。",
+      "蒋军素质修正：每点骰点-1。",
+      "徐蚌会战失利：取消素质修正。"
+    ]
+  },
+  "crtPLA": {
+    "title": "地面战斗结果表-解放军专用",
+    "faction": "PLA",
+    "factionLabel": "解放军专用",
+    "accentColor": "#d94a38",
+    "columns": [
+      "1/2",
+      "1/1",
+      "2/1",
+      "3/1",
+      "4/1",
+      "5/1",
+      "6/1+"
+    ],
+    "rows": [
+      {
+        "roll": 1,
+        "cells": {
+          "1/2": {
+            "raw": "1r/0",
+            "attacker": {
+              "loss": 1,
+              "color": "red",
+              "fatigue": false,
+              "disorganize": true,
+              "retreat": false,
+              "display": "1",
+              "code": "1r"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "1/1": {
+            "raw": "1o/0",
+            "attacker": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "2/1": {
+            "raw": "1/0",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "3/1": {
+            "raw": "0/0o",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0o"
+            }
+          },
+          "4/1": {
+            "raw": "0/0o_",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "0",
+              "code": "0o_"
+            }
+          },
+          "5/1": {
+            "raw": "1/1_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1_"
+            }
+          },
+          "6/1+": {
+            "raw": "1/1o_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1o_"
+            }
+          }
+        }
+      },
+      {
+        "roll": 2,
+        "cells": {
+          "1/2": {
+            "raw": "1o/0",
+            "attacker": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "1/1": {
+            "raw": "1/0",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "2/1": {
+            "raw": "0/0o",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0o"
+            }
+          },
+          "3/1": {
+            "raw": "1/0o_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "0",
+              "code": "0o_"
+            }
+          },
+          "4/1": {
+            "raw": "1/1_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1_"
+            }
+          },
+          "5/1": {
+            "raw": "1/1o_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1o_"
+            }
+          },
+          "6/1+": {
+            "raw": "0/1_",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1_"
+            }
+          }
+        }
+      },
+      {
+        "roll": 3,
+        "cells": {
+          "1/2": {
+            "raw": "1/0",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "1/1": {
+            "raw": "0o/0o",
+            "attacker": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0o"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0o"
+            }
+          },
+          "2/1": {
+            "raw": "1/0o_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "0",
+              "code": "0o_"
+            }
+          },
+          "3/1": {
+            "raw": "1/1_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1_"
+            }
+          },
+          "4/1": {
+            "raw": "1/1o_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1o_"
+            }
+          },
+          "5/1": {
+            "raw": "0/1_",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1_"
+            }
+          },
+          "6/1+": {
+            "raw": "0/2",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "2",
+              "code": "2"
+            }
+          }
+        }
+      },
+      {
+        "roll": 4,
+        "cells": {
+          "1/2": {
+            "raw": "0o/0",
+            "attacker": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0o"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "1/1": {
+            "raw": "1/0_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "0",
+              "code": "0_"
+            }
+          },
+          "2/1": {
+            "raw": "1/1_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1_"
+            }
+          },
+          "3/1": {
+            "raw": "1/1o_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1o_"
+            }
+          },
+          "4/1": {
+            "raw": "0/1_",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1_"
+            }
+          },
+          "5/1": {
+            "raw": "0/2",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "2",
+              "code": "2"
+            }
+          },
+          "6/1+": {
+            "raw": "0/2_",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "2",
+              "code": "2_"
+            }
+          }
+        }
+      },
+      {
+        "roll": 5,
+        "cells": {
+          "1/2": {
+            "raw": "1/0_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "0",
+              "code": "0_"
+            }
+          },
+          "1/1": {
+            "raw": "1/1",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            }
+          },
+          "2/1": {
+            "raw": "1o/1o_",
+            "attacker": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1o_"
+            }
+          },
+          "3/1": {
+            "raw": "0/1_",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1_"
+            }
+          },
+          "4/1": {
+            "raw": "0/2",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "2",
+              "code": "2"
+            }
+          },
+          "5/1": {
+            "raw": "0/2_",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "2",
+              "code": "2_"
+            }
+          },
+          "6/1+": {
+            "raw": "0/2o_",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "2",
+              "code": "2o_"
+            }
+          }
+        }
+      },
+      {
+        "roll": 6,
+        "cells": {
+          "1/2": {
+            "raw": "1/1",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            }
+          },
+          "1/1": {
+            "raw": "1o/1o_",
+            "attacker": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1o_"
+            }
+          },
+          "2/1": {
+            "raw": "0/1_",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1_"
+            }
+          },
+          "3/1": {
+            "raw": "0/2",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "2",
+              "code": "2"
+            }
+          },
+          "4/1": {
+            "raw": "0/2_",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "2",
+              "code": "2_"
+            }
+          },
+          "5/1": {
+            "raw": "0/2o_",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "2",
+              "code": "2o_"
+            }
+          },
+          "6/1+": {
+            "raw": "0/3r",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 3,
+              "color": "red",
+              "fatigue": false,
+              "disorganize": true,
+              "retreat": false,
+              "display": "3",
+              "code": "3r"
+            }
+          }
+        }
+      },
+      {
+        "roll": 7,
+        "cells": {
+          "1/2": {
+            "raw": "1o/1o_",
+            "attacker": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1o_"
+            }
+          },
+          "1/1": {
+            "raw": "1/1_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "1",
+              "code": "1_"
+            }
+          },
+          "2/1": {
+            "raw": "1/2",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "2",
+              "code": "2"
+            }
+          },
+          "3/1": {
+            "raw": "0/2",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "2",
+              "code": "2"
+            }
+          },
+          "4/1": {
+            "raw": "0/2o",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "2",
+              "code": "2o"
+            }
+          },
+          "5/1": {
+            "raw": "0/3r",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 3,
+              "color": "red",
+              "fatigue": false,
+              "disorganize": true,
+              "retreat": false,
+              "display": "3",
+              "code": "3r"
+            }
+          },
+          "6/1+": {
+            "raw": "0/4r",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 4,
+              "color": "red",
+              "fatigue": false,
+              "disorganize": true,
+              "retreat": false,
+              "display": "4",
+              "code": "4r"
+            }
+          }
+        }
+      }
+    ],
+    "legend": [
+      {
+        "symbol": "/",
+        "color": "white",
+        "underline": false,
+        "text": "左侧是攻方承受的结果，右侧是守方承受的结果。"
+      },
+      {
+        "symbol": "#",
+        "color": "white",
+        "underline": false,
+        "text": "每点数字承受兵力-1，参战战力高的单位优先受损。"
+      },
+      {
+        "symbol": "#",
+        "color": "orange",
+        "underline": false,
+        "text": "疲劳+1，已经疲惫的单位失能。"
+      },
+      {
+        "symbol": "#",
+        "color": "red",
+        "underline": false,
+        "text": "单位失能，已经失能的单位承受兵力-1。（民兵移除，放置1回合后）"
+      },
+      {
+        "symbol": "#",
+        "color": "white",
+        "underline": true,
+        "text": "所有单位撤退一格，无法撤退的单位失能。（民兵移除，放置2回合后）"
+      }
+    ]
+  },
+  "crtKMT": {
+    "title": "地面战斗结果表-蒋军专用",
+    "faction": "KMT",
+    "factionLabel": "蒋军专用",
+    "accentColor": "#4c94d4",
+    "columns": [
+      "1/2",
+      "1/1",
+      "2/1",
+      "3/1",
+      "4/1",
+      "5/1",
+      "6/1+"
+    ],
+    "rows": [
+      {
+        "roll": 1,
+        "cells": {
+          "1/2": {
+            "raw": "1r/0",
+            "attacker": {
+              "loss": 1,
+              "color": "red",
+              "fatigue": false,
+              "disorganize": true,
+              "retreat": false,
+              "display": "1",
+              "code": "1r"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "1/1": {
+            "raw": "1o/0",
+            "attacker": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "2/1": {
+            "raw": "1/0",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "3/1": {
+            "raw": "0/0o",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0o"
+            }
+          },
+          "4/1": {
+            "raw": "0o/1",
+            "attacker": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0o"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            }
+          },
+          "5/1": {
+            "raw": "0/1",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            }
+          },
+          "6/1+": {
+            "raw": "0/1o",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            }
+          }
+        }
+      },
+      {
+        "roll": 2,
+        "cells": {
+          "1/2": {
+            "raw": "1o/0",
+            "attacker": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "1/1": {
+            "raw": "1/0",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "2/1": {
+            "raw": "0/0o",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0o"
+            }
+          },
+          "3/1": {
+            "raw": "0o/1",
+            "attacker": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0o"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            }
+          },
+          "4/1": {
+            "raw": "0/1",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            }
+          },
+          "5/1": {
+            "raw": "0/1o",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            }
+          },
+          "6/1+": {
+            "raw": "0/2",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "2",
+              "code": "2"
+            }
+          }
+        }
+      },
+      {
+        "roll": 3,
+        "cells": {
+          "1/2": {
+            "raw": "1/0",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "1/1": {
+            "raw": "0o/0o",
+            "attacker": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0o"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0o"
+            }
+          },
+          "2/1": {
+            "raw": "1o/0o_",
+            "attacker": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "0",
+              "code": "0o_"
+            }
+          },
+          "3/1": {
+            "raw": "1/1",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            }
+          },
+          "4/1": {
+            "raw": "0/1o",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            }
+          },
+          "5/1": {
+            "raw": "1/2",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "2",
+              "code": "2"
+            }
+          },
+          "6/1+": {
+            "raw": "1/2o_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "2",
+              "code": "2o_"
+            }
+          }
+        }
+      },
+      {
+        "roll": 4,
+        "cells": {
+          "1/2": {
+            "raw": "0o/0",
+            "attacker": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0o"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            }
+          },
+          "1/1": {
+            "raw": "1o/0o_",
+            "attacker": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "0",
+              "code": "0o_"
+            }
+          },
+          "2/1": {
+            "raw": "1/1",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            }
+          },
+          "3/1": {
+            "raw": "1/1o",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            }
+          },
+          "4/1": {
+            "raw": "1/2",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "2",
+              "code": "2"
+            }
+          },
+          "5/1": {
+            "raw": "1/2o_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "2",
+              "code": "2o_"
+            }
+          },
+          "6/1+": {
+            "raw": "1/3",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 3,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "3",
+              "code": "3"
+            }
+          }
+        }
+      },
+      {
+        "roll": 5,
+        "cells": {
+          "1/2": {
+            "raw": "1o/0_",
+            "attacker": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            },
+            "defender": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": true,
+              "display": "0",
+              "code": "0_"
+            }
+          },
+          "1/1": {
+            "raw": "1/1",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            }
+          },
+          "2/1": {
+            "raw": "1/1o",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            }
+          },
+          "3/1": {
+            "raw": "1/2",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "2",
+              "code": "2"
+            }
+          },
+          "4/1": {
+            "raw": "1/2o_",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "2",
+              "code": "2o_"
+            }
+          },
+          "5/1": {
+            "raw": "1/3",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 3,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "3",
+              "code": "3"
+            }
+          },
+          "6/1+": {
+            "raw": "0/3o",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 3,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "3",
+              "code": "3o"
+            }
+          }
+        }
+      },
+      {
+        "roll": 6,
+        "cells": {
+          "1/2": {
+            "raw": "1/1",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            }
+          },
+          "1/1": {
+            "raw": "1/1o",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            }
+          },
+          "2/1": {
+            "raw": "1/2",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "2",
+              "code": "2"
+            }
+          },
+          "3/1": {
+            "raw": "1o/2o_",
+            "attacker": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "2",
+              "code": "2o_"
+            }
+          },
+          "4/1": {
+            "raw": "1/3",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 3,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "3",
+              "code": "3"
+            }
+          },
+          "5/1": {
+            "raw": "0/3o",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 3,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "3",
+              "code": "3o"
+            }
+          },
+          "6/1+": {
+            "raw": "0/4r",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 4,
+              "color": "red",
+              "fatigue": false,
+              "disorganize": true,
+              "retreat": false,
+              "display": "4",
+              "code": "4r"
+            }
+          }
+        }
+      },
+      {
+        "roll": 7,
+        "cells": {
+          "1/2": {
+            "raw": "1/1o",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            }
+          },
+          "1/1": {
+            "raw": "1o/2",
+            "attacker": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "2",
+              "code": "2"
+            }
+          },
+          "2/1": {
+            "raw": "1o/2o_",
+            "attacker": {
+              "loss": 1,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1o"
+            },
+            "defender": {
+              "loss": 2,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": true,
+              "display": "2",
+              "code": "2o_"
+            }
+          },
+          "3/1": {
+            "raw": "1/3",
+            "attacker": {
+              "loss": 1,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "1",
+              "code": "1"
+            },
+            "defender": {
+              "loss": 3,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "3",
+              "code": "3"
+            }
+          },
+          "4/1": {
+            "raw": "0/3o",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 3,
+              "color": "orange",
+              "fatigue": true,
+              "disorganize": false,
+              "retreat": false,
+              "display": "3",
+              "code": "3o"
+            }
+          },
+          "5/1": {
+            "raw": "0/4r",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 4,
+              "color": "red",
+              "fatigue": false,
+              "disorganize": true,
+              "retreat": false,
+              "display": "4",
+              "code": "4r"
+            }
+          },
+          "6/1+": {
+            "raw": "0/5r",
+            "attacker": {
+              "loss": 0,
+              "color": "white",
+              "fatigue": false,
+              "disorganize": false,
+              "retreat": false,
+              "display": "0",
+              "code": "0"
+            },
+            "defender": {
+              "loss": 5,
+              "color": "red",
+              "fatigue": false,
+              "disorganize": true,
+              "retreat": false,
+              "display": "5",
+              "code": "5r"
+            }
+          }
+        }
+      }
+    ],
+    "legend": [
+      {
+        "symbol": "/",
+        "color": "white",
+        "underline": false,
+        "text": "左侧是攻方承受的结果，右侧是守方承受的结果。"
+      },
+      {
+        "symbol": "#",
+        "color": "white",
+        "underline": false,
+        "text": "每点数字承受兵力-1，参战战力高的单位优先受损。"
+      },
+      {
+        "symbol": "#",
+        "color": "orange",
+        "underline": false,
+        "text": "疲劳+1，已经疲惫的单位失能。"
+      },
+      {
+        "symbol": "#",
+        "color": "red",
+        "underline": false,
+        "text": "单位失能，已经失能的单位承受兵力-1。（民兵移除，放置1回合后）"
+      },
+      {
+        "symbol": "#",
+        "color": "white",
+        "underline": true,
+        "text": "所有单位撤退一格，无法撤退的单位失能。（民兵移除，放置2回合后）"
+      }
+    ]
+  },
+  "turnSequence": {
+    "title": "回合流程表",
+    "phases": [
+      {
+        "id": "prep",
+        "name": "准备阶段",
+        "faction": "both",
+        "steps": [
+          "调整蒋军空军点数。"
+        ]
+      },
+      {
+        "id": "logistics",
+        "name": "后勤补给阶段",
+        "faction": "both",
+        "steps": [
+          "进行孤立裁决。"
+        ]
+      },
+      {
+        "id": "reinforce",
+        "name": "增援阶段",
+        "faction": "both",
+        "steps": [
+          "放置增援。",
+          "单位补损重建。"
+        ]
+      },
+      {
+        "id": "pla_act_1",
+        "name": "解放军第一行动（移动/战斗）",
+        "faction": "PLA",
+        "actions": [
+          "move",
+          "combat"
+        ],
+        "steps": []
+      },
+      {
+        "id": "kmt_act_1",
+        "name": "蒋军第一行动（战斗）",
+        "faction": "KMT",
+        "actions": [
+          "combat"
+        ],
+        "steps": []
+      },
+      {
+        "id": "pla_act_2",
+        "name": "解放军第二行动（移动/战斗）",
+        "faction": "PLA",
+        "actions": [
+          "move",
+          "combat"
+        ],
+        "steps": []
+      },
+      {
+        "id": "kmt_act_2",
+        "name": "蒋军第二行动（移动）",
+        "faction": "KMT",
+        "actions": [
+          "move"
+        ],
+        "steps": []
+      },
+      {
+        "id": "pla_act_3",
+        "name": "解放军第三行动（移动/战斗）",
+        "faction": "PLA",
+        "actions": [
+          "move",
+          "combat"
+        ],
+        "steps": []
+      },
+      {
+        "id": "kmt_act_3",
+        "name": "蒋军第三行动（移动/战斗）",
+        "faction": "KMT",
+        "actions": [
+          "move",
+          "combat"
+        ],
+        "steps": []
+      },
+      {
+        "id": "end",
+        "name": "结束阶段",
+        "faction": "both",
+        "steps": [
+          "回合记录条推进1格，检查胜利。",
+          "炮兵恢复，弃置工事。",
+          "南北对进，电令解围。"
+        ]
+      }
+    ]
+  },
+  "isolationRules": {
+    "title": "孤立裁决",
+    "supplyChecks": [
+      {
+        "faction": "PLA",
+        "markerColor": "#d94a38",
+        "text": "单位在指挥范围内，可以建立运输线，且指挥部可以与己方补给源相连。"
+      },
+      {
+        "faction": "KMT",
+        "markerColor": "#4c94d4",
+        "title": "消耗搭载补给",
+        "text": "指挥部搭载补给-1，指挥范围内的所有单位有补给。"
+      },
+      {
+        "faction": "KMT",
+        "markerColor": "#4c94d4",
+        "title": "后勤输送",
+        "subtitle": "补给源的（道路）距离：",
+        "tiers": [
+          {
+            "maxRoadHexes": 0,
+            "dice": "1D6",
+            "target": 3,
+            "supplyGain": 2,
+            "text": "0格内，掷1枚骰子，点数≥3，搭载补给+2。"
+          },
+          {
+            "maxRoadHexes": 3,
+            "dice": "1D6",
+            "target": 4,
+            "supplyGain": 1,
+            "text": "3格内，掷1枚骰子，点数≥4，搭载补给+1。"
+          },
+          {
+            "maxRoadHexes": 6,
+            "dice": "1D6",
+            "target": 5,
+            "supplyGain": 1,
+            "text": "6格内，掷1枚骰子，点数≥5，搭载补给+1。"
+          },
+          {
+            "maxRoadHexes": 9,
+            "dice": "1D6",
+            "target": 6,
+            "supplyGain": 1,
+            "text": "9格内，掷1枚骰子，点数≥6，搭载补给+1。"
+          }
+        ]
+      },
+      {
+        "faction": "KMT",
+        "markerColor": "#4c94d4",
+        "title": "运输支队",
+        "text": "点数≥4，格内有补给。"
+      },
+      {
+        "faction": "KMT",
+        "markerColor": "#4c94d4",
+        "title": "空投补给",
+        "text": "点数≥6，搭载补给+1。"
+      }
+    ],
+    "statusEffects": [
+      {
+        "id": "isolated",
+        "name": "孤立效果",
+        "markerColor": "#e08e36",
+        "text": "战斗后失能。无法发起低于3倍的攻击。移动时只能慢速行军。"
+      },
+      {
+        "id": "fatigued",
+        "name": "疲惫效果",
+        "markerColor": "#e08e36",
+        "text": "攻、防、移减半。"
+      },
+      {
+        "id": "disorganized",
+        "name": "失能效果",
+        "markerColor": "#e08e36",
+        "text": "攻击力为0，防御力为1，移动力为1。"
+      }
+    ]
+  },
+  "terrainEffects": {
+    "title": "地形效果表",
+    "entries": [
+      {
+        "id": "plain",
+        "name": "平地",
+        "moveCost": "1",
+        "moveNote": "",
+        "combatEffect": "无",
+        "combatNote": ""
+      },
+      {
+        "id": "mountain",
+        "name": "山地",
+        "moveCost": "2",
+        "moveNote": "（装甲不可进）",
+        "combatEffect": "左移1列",
+        "combatNote": ""
+      },
+      {
+        "id": "river",
+        "name": "河流",
+        "moveCost": "+2/+1D6",
+        "moveNote": "解放军+2 / 蒋军+1D6",
+        "combatEffect": "攻击减半",
+        "combatNote": ""
+      },
+      {
+        "id": "settlement",
+        "name": "村县/重镇",
+        "moveCost": "无/+1",
+        "moveNote": "",
+        "combatEffect": "防御+1/防御x2",
+        "combatNote": "（一枚）"
+      },
+      {
+        "id": "water",
+        "name": "湖泊/全湖海",
+        "moveCost": "不可",
+        "moveNote": "",
+        "combatEffect": "不可",
+        "combatNote": ""
+      },
+      {
+        "id": "infrastructure",
+        "name": "道路/铁路",
+        "moveCost": "1",
+        "moveNote": "（忽略其他地形）",
+        "combatEffect": "无",
+        "combatNote": ""
+      }
+    ]
+  },
+  "turnTrack": {
+    "title": "回合记录条",
+    "months": [
+      {
+        "year": "一九四八年",
+        "month": "十一月",
+        "airPointsDice": "2D6"
+      },
+      {
+        "year": "一九四八年",
+        "month": "十二月",
+        "airPointsDice": "1D6"
+      },
+      {
+        "year": "一九四九年",
+        "month": "一月",
+        "airPointsDice": "2D6"
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "days": "1-2日"
+      },
+      {
+        "turn": 2,
+        "days": "3-4日"
+      },
+      {
+        "turn": 3,
+        "days": "5-6日"
+      },
+      {
+        "turn": 4,
+        "days": "7-8日"
+      },
+      {
+        "turn": 5,
+        "days": "9-10日"
+      },
+      {
+        "turn": 6,
+        "days": "11-12日"
+      },
+      {
+        "turn": 7,
+        "days": "13-14日"
+      },
+      {
+        "turn": 8,
+        "days": "15-16日"
+      },
+      {
+        "turn": 9,
+        "days": "17-18日"
+      },
+      {
+        "turn": 10,
+        "days": "19-20日"
+      },
+      {
+        "turn": 11,
+        "days": "21-22日"
+      },
+      {
+        "turn": 12,
+        "days": "23-24日"
+      },
+      {
+        "turn": 13,
+        "days": "25-26日"
+      },
+      {
+        "turn": 14,
+        "days": "27-28日"
+      },
+      {
+        "turn": 15,
+        "days": "29-31日"
+      }
+    ]
+  },
+  "generalTrack": {
+    "title": "综合记录条",
+    "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  }
+}

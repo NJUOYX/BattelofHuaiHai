@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 290" width="980" height="290">
+  <defs>
+    <linearGradient id="card-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#272b32"/>
+      <stop offset="100%" stop-color="#1b1e24"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0,0)">
+    <rect x="0" y="0" width="980" height="290" rx="8" fill="url(#card-bg)" stroke="#3e4552" stroke-width="2"/>
+    <text x="20" y="34" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f2efe8">综合记录条</text>
+    <rect x="20" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="63.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">0</text>
+    <rect x="115" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="158.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">1</text>
+    <rect x="210" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="253.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">2</text>
+    <rect x="305" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="348.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">3</text>
+    <rect x="400" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="443.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">4</text>
+    <rect x="495" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="538.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">5</text>
+    <rect x="590" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="633.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">6</text>
+    <rect x="685" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="728.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">7</text>
+    <rect x="780" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="823.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">8</text>
+    <rect x="875" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="918.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">9</text>
+    <text x="95" y="180" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="21" font-weight="800" fill="#dcd9d0" text-anchor="middle">☆ 兵棋 ☆</text>
+    <text x="95" y="208" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="21" font-weight="800" fill="#dcd9d0" text-anchor="middle">☆ 战例 ☆</text>
+    <text x="95" y="236" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="21" font-weight="800" fill="#dcd9d0" text-anchor="middle">☆ 推演 ☆</text>
+    <text x="95" y="264" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="21" font-weight="800" fill="#dcd9d0" text-anchor="middle">☆ 教具 ☆</text>
+    <rect x="180" y="158" width="776" height="114" fill="#17191d" stroke="#e4e1d8" stroke-width="3.5"/>
+    <text x="372" y="238" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="70" font-weight="900" fill="#eceae3" text-anchor="middle" letter-spacing="14">大决战</text>
+    <rect x="572" y="169" width="372" height="92" fill="#eceae3"/>
+    <text x="758" y="236" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="60" font-weight="900" fill="#16181c" text-anchor="middle" letter-spacing="6">淮海战役</text>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<g transform="translate(0,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#3da380" stroke="#1b4d3c" stroke-width="3"/>
+<text x="24" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="28" font-weight="900" fill="#f0f7f4">1≥6</text>
+<path d="M62,92 A38,34 0 0,1 138,92 Z" fill="#f0f7f4"/>
+<line x1="66" y1="92" x2="100" y2="140" stroke="#f0f7f4" stroke-width="2.4"/>
+<line x1="134" y1="92" x2="100" y2="140" stroke="#f0f7f4" stroke-width="2.4"/>
+<rect x="86" y="138" width="28" height="24" rx="3" fill="#f0f7f4"/>
+</g>
+</svg>

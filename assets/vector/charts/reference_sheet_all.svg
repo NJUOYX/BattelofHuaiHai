@@ -1,0 +1,664 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2880 1072" width="2880" height="1072">
+  <defs>
+    <linearGradient id="card-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#272b32"/>
+      <stop offset="100%" stop-color="#1b1e24"/>
+    </linearGradient>
+  </defs>
+  <rect width="2880" height="1072" fill="#121418"/>
+  <g transform="translate(24,24)">
+    <rect x="0" y="0" width="480" height="520" rx="8" fill="url(#card-bg)" stroke="#3e4552" stroke-width="2"/>
+    <rect x="0" y="0" width="480" height="52" rx="8" fill="#171a1f"/>
+    <rect x="0" y="44" width="480" height="8" fill="#171a1f"/>
+    <line x1="0" y1="52" x2="480" y2="52" stroke="#d99a3a" stroke-width="2.5"/>
+    <text x="20" y="34" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2efe8">投诚俘虏裁决表</text>
+    <rect x="16" y="62" width="448" height="38" rx="4" fill="#14171c"/>
+    <text x="48" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="700" fill="#9aa4b2" text-anchor="middle">骰点</text>
+    <text x="138.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">损3</text>
+    <text x="230.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">损4</text>
+    <text x="322.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">损5-6</text>
+    <text x="414.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">政攻</text>
+    <text x="48" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">1</text>
+    <text x="138.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">0</text>
+    <text x="230.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">0</text>
+    <text x="322.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">0</text>
+    <text x="414.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">0</text>
+    <rect x="16" y="144" width="448" height="40" fill="#ffffff" opacity="0.035"/>
+    <text x="48" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">2</text>
+    <text x="138.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">0</text>
+    <text x="230.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">0</text>
+    <text x="322.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">1</text>
+    <text x="414.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">0</text>
+    <text x="48" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">3</text>
+    <text x="138.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">0</text>
+    <text x="230.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">1</text>
+    <text x="322.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">1</text>
+    <text x="414.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">0</text>
+    <rect x="16" y="224" width="448" height="40" fill="#ffffff" opacity="0.035"/>
+    <text x="48" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">4</text>
+    <text x="138.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">1</text>
+    <text x="230.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">1</text>
+    <text x="322.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">1</text>
+    <text x="414.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ee9b38" text-anchor="middle">0</text>
+    <text x="48" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">5</text>
+    <text x="138.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">1</text>
+    <text x="230.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">1</text>
+    <text x="322.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">2</text>
+    <text x="414.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ee9b38" text-anchor="middle">0</text>
+    <rect x="16" y="304" width="448" height="40" fill="#ffffff" opacity="0.035"/>
+    <text x="48" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">6</text>
+    <text x="138.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">1</text>
+    <text x="230.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">2</text>
+    <text x="322.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">2</text>
+    <text x="414.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">1</text>
+    <text x="48" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">7</text>
+    <text x="138.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">2</text>
+    <text x="230.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">2</text>
+    <text x="322.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f0eee9" text-anchor="middle">3</text>
+    <text x="414.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ee9b38" text-anchor="middle">1</text>
+    <line x1="18" y1="388" x2="462" y2="388" stroke="#39404c" stroke-width="1"/>
+    <text x="22" y="404" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#cfd5de"><tspan font-weight="800" fill="#f0eee9">#</tspan>: 被俘虏的兵力点。  <tspan font-weight="800" fill="#ee9b38">#</tspan>: 疲劳+1。</text>
+    <text x="22" y="427" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#cfd5de">一级工事/二级工事：骰点-1/-2。</text>
+    <text x="22" y="450" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#cfd5de">疲惫/失能：骰点+1。</text>
+    <text x="22" y="473" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#cfd5de">蒋军素质修正：每点骰点-1。</text>
+    <text x="22" y="496" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#cfd5de">徐蚌会战失利：取消素质修正。</text>
+  </g>
+  <g transform="translate(524,24)">
+    <rect x="0" y="0" width="680" height="520" rx="8" fill="url(#card-bg)" stroke="#3e4552" stroke-width="2"/>
+    <rect x="0" y="0" width="680" height="52" rx="8" fill="#171a1f"/>
+    <rect x="0" y="44" width="680" height="8" fill="#171a1f"/>
+    <line x1="0" y1="52" x2="680" y2="52" stroke="#d94a38" stroke-width="2.5"/>
+    <text x="20" y="34" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2efe8">地面战斗结果表 - <tspan fill="#d94a38">解放军专用</tspan></text>
+    <rect x="16" y="62" width="648" height="38" rx="4" fill="#14171c"/>
+    <text x="48" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="700" fill="#9aa4b2" text-anchor="middle">骰点</text>
+    <text x="136.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">1/2</text>
+    <text x="220.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">1/1</text>
+    <text x="304.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">2/1</text>
+    <text x="388.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">3/1</text>
+    <text x="472.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">4/1</text>
+    <text x="556.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">5/1</text>
+    <text x="640.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">6/1+</text>
+    <text x="48" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">1</text>
+    <text x="125.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e34c3b" text-anchor="end">1</text>
+    <text x="136.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="209.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">1</text>
+    <text x="220.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="293.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="304.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="377.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="388.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">0</text>
+    <text x="461.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="472.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">0</text>
+    <line x1="481.0" y1="135" x2="496.0" y2="135" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="545.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="556.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <line x1="565.0" y1="135" x2="580.0" y2="135" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="629.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="640.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <line x1="649.0" y1="135" x2="664.0" y2="135" stroke="#ee9b38" stroke-width="2.4"/>
+    <rect x="16" y="144" width="648" height="40" fill="#ffffff" opacity="0.035"/>
+    <text x="48" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">2</text>
+    <text x="125.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">1</text>
+    <text x="136.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="209.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="220.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="293.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="304.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">0</text>
+    <text x="377.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="388.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">0</text>
+    <line x1="397.0" y1="175" x2="412.0" y2="175" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="461.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="472.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <line x1="481.0" y1="175" x2="496.0" y2="175" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="545.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="556.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <line x1="565.0" y1="175" x2="580.0" y2="175" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="629.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="640.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <line x1="649.0" y1="175" x2="664.0" y2="175" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="48" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">3</text>
+    <text x="125.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="136.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="209.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">0</text>
+    <text x="220.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">0</text>
+    <text x="293.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="304.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">0</text>
+    <line x1="313.0" y1="215" x2="328.0" y2="215" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="377.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="388.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <line x1="397.0" y1="215" x2="412.0" y2="215" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="461.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="472.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <line x1="481.0" y1="215" x2="496.0" y2="215" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="545.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="556.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <line x1="565.0" y1="215" x2="580.0" y2="215" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="629.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="640.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <rect x="16" y="224" width="648" height="40" fill="#ffffff" opacity="0.035"/>
+    <text x="48" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">4</text>
+    <text x="125.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">0</text>
+    <text x="136.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="209.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="220.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <line x1="229.0" y1="255" x2="244.0" y2="255" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="293.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="304.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <line x1="313.0" y1="255" x2="328.0" y2="255" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="377.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="388.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <line x1="397.0" y1="255" x2="412.0" y2="255" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="461.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="472.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <line x1="481.0" y1="255" x2="496.0" y2="255" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="545.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="556.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <text x="629.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="640.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <line x1="649.0" y1="255" x2="664.0" y2="255" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="48" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">5</text>
+    <text x="125.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="136.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <line x1="145.0" y1="295" x2="160.0" y2="295" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="209.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="220.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <text x="293.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">1</text>
+    <text x="304.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <line x1="313.0" y1="295" x2="328.0" y2="295" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="377.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="388.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <line x1="397.0" y1="295" x2="412.0" y2="295" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="461.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="472.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <text x="545.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="556.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <line x1="565.0" y1="295" x2="580.0" y2="295" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="629.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="640.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">2</text>
+    <line x1="649.0" y1="295" x2="664.0" y2="295" stroke="#ee9b38" stroke-width="2.4"/>
+    <rect x="16" y="304" width="648" height="40" fill="#ffffff" opacity="0.035"/>
+    <text x="48" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">6</text>
+    <text x="125.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="136.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <text x="209.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">1</text>
+    <text x="220.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <line x1="229.0" y1="335" x2="244.0" y2="335" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="293.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="304.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <line x1="313.0" y1="335" x2="328.0" y2="335" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="377.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="388.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <text x="461.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="472.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <line x1="481.0" y1="335" x2="496.0" y2="335" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="545.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="556.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">2</text>
+    <line x1="565.0" y1="335" x2="580.0" y2="335" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="629.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="640.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e34c3b" text-anchor="start">3</text>
+    <text x="48" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">7</text>
+    <text x="125.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">1</text>
+    <text x="136.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <line x1="145.0" y1="375" x2="160.0" y2="375" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="209.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="220.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <line x1="229.0" y1="375" x2="244.0" y2="375" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="293.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="304.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <text x="377.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="388.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <text x="461.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="472.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">2</text>
+    <text x="545.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="556.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e34c3b" text-anchor="start">3</text>
+    <text x="629.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="640.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e34c3b" text-anchor="start">4</text>
+    <line x1="18" y1="388" x2="662" y2="388" stroke="#39404c" stroke-width="1"/>
+    <text x="24" y="404" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" font-weight="800" fill="#f0eee9">/</text>
+    <text x="42" y="404" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#cfd5de">: 左侧是攻方承受的结果，右侧是守方承受的结果。</text>
+    <text x="24" y="427" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" font-weight="800" fill="#f0eee9">#</text>
+    <text x="42" y="427" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#cfd5de">: 每点数字承受兵力-1，参战战力高的单位优先受损。</text>
+    <text x="24" y="450" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" font-weight="800" fill="#ee9b38">#</text>
+    <text x="42" y="450" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#cfd5de">: 疲劳+1，已经疲惫的单位失能。</text>
+    <text x="24" y="473" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" font-weight="800" fill="#e34c3b">#</text>
+    <text x="42" y="473" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#cfd5de">: 单位失能，已经失能的单位承受兵力-1。（民兵移除，放置1回合后）</text>
+    <text x="24" y="496" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" font-weight="800" fill="#f0eee9">#</text>
+    <line x1="23" y1="499" x2="34" y2="499" stroke="#f0eee9" stroke-width="2"/>
+    <text x="42" y="496" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#cfd5de">: 所有单位撤退一格，无法撤退的单位失能。（民兵移除，放置2回合后）</text>
+  </g>
+  <g transform="translate(1224,24)">
+    <rect x="0" y="0" width="400" height="520" rx="8" fill="url(#card-bg)" stroke="#3e4552" stroke-width="2"/>
+    <rect x="0" y="0" width="400" height="52" rx="8" fill="#171a1f"/>
+    <rect x="0" y="44" width="400" height="8" fill="#171a1f"/>
+    <line x1="0" y1="52" x2="400" y2="52" stroke="#9aa4b2" stroke-width="2"/>
+    <text x="20" y="34" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2efe8">回合流程表</text>
+    <text x="22" y="82" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f4f2ec">◆ 准备阶段</text>
+    <text x="38" y="105" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 调整蒋军空军点数。</text>
+    <text x="22" y="134" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f4f2ec">◆ 后勤补给阶段</text>
+    <text x="38" y="157" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 进行孤立裁决。</text>
+    <text x="22" y="186" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f4f2ec">◆ 增援阶段</text>
+    <text x="38" y="209" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 放置增援。</text>
+    <text x="38" y="231" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 单位补损重建。</text>
+    <text x="22" y="260" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16.5" font-weight="700" fill="#eceae4"><tspan fill="#d94a38">◆ 解放军</tspan>第一行动（移动/战斗）</text>
+    <text x="22" y="290" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16.5" font-weight="700" fill="#eceae4"><tspan fill="#4c94d4">◆ 蒋军</tspan>第一行动（战斗）</text>
+    <text x="22" y="320" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16.5" font-weight="700" fill="#eceae4"><tspan fill="#d94a38">◆ 解放军</tspan>第二行动（移动/战斗）</text>
+    <text x="22" y="350" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16.5" font-weight="700" fill="#eceae4"><tspan fill="#4c94d4">◆ 蒋军</tspan>第二行动（移动）</text>
+    <text x="22" y="380" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16.5" font-weight="700" fill="#eceae4"><tspan fill="#d94a38">◆ 解放军</tspan>第三行动（移动/战斗）</text>
+    <text x="22" y="410" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16.5" font-weight="700" fill="#eceae4"><tspan fill="#4c94d4">◆ 蒋军</tspan>第三行动（移动/战斗）</text>
+    <text x="22" y="440" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f4f2ec">◆ 结束阶段</text>
+    <text x="38" y="463" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 回合记录条推进1格，检查胜利。</text>
+    <text x="38" y="485" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 炮兵恢复，弃置工事。</text>
+    <text x="38" y="507" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#c4ccd6">— 南北对进，电令解围。</text>
+  </g>
+  <g transform="translate(1644,24)">
+    <rect x="0" y="0" width="500" height="520" rx="8" fill="url(#card-bg)" stroke="#3e4552" stroke-width="2"/>
+    <rect x="0" y="0" width="500" height="52" rx="8" fill="#171a1f"/>
+    <rect x="0" y="44" width="500" height="8" fill="#171a1f"/>
+    <line x1="0" y1="52" x2="500" y2="52" stroke="#e08e36" stroke-width="2.5"/>
+    <text x="20" y="34" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2efe8">孤立裁决</text>
+    <text x="22" y="80" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4"><tspan fill="#d94a38" font-weight="800">◆ </tspan>单位在指挥范围内，可以建立运输线，且</text>
+    <text x="40" y="102" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4">指挥部可以与己方补给源相连。</text>
+    <text x="22" y="132" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4"><tspan fill="#4c94d4" font-weight="800">◆ 消耗搭载补给：</tspan>指挥部搭载补给-1，指挥</text>
+    <text x="40" y="154" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4">范围内的所有单位有补给。</text>
+    <text x="22" y="182" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4"><tspan fill="#4c94d4" font-weight="800">◆ 后勤输送：</tspan>补给源的（道路）距离：</text>
+    <text x="40" y="205" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#cfd6e0">0格内，掷1枚骰子，点数≥3，搭载补给+2。</text>
+    <text x="40" y="226" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#cfd6e0">3格内，掷1枚骰子，点数≥4，搭载补给+1。</text>
+    <text x="40" y="247" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#cfd6e0">6格内，掷1枚骰子，点数≥5，搭载补给+1。</text>
+    <text x="40" y="268" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#cfd6e0">9格内，掷1枚骰子，点数≥6，搭载补给+1。</text>
+    <text x="22" y="295" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4"><tspan fill="#4c94d4" font-weight="800">◆ 运输支队：</tspan>点数≥4，格内有补给。</text>
+    <text x="22" y="321" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14.5" fill="#eceae4"><tspan fill="#4c94d4" font-weight="800">◆ 空投补给：</tspan>点数≥6，搭载补给+1。</text>
+    <line x1="20" y1="343" x2="480" y2="343" stroke="#39404c" stroke-width="1"/>
+    <text x="22" y="367" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15.5" font-weight="800" fill="#ee9b38">◆ 孤立效果</text>
+    <text x="40" y="388" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#d5dce5">战斗后失能。无法发起低于3倍的攻击。移动时只能慢速行军。</text>
+    <text x="22" y="414" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15.5" font-weight="800" fill="#ee9b38">◆ 疲惫效果</text>
+    <text x="40" y="435" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#d5dce5">攻、防、移减半。</text>
+    <text x="22" y="461" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15.5" font-weight="800" fill="#ee9b38">◆ 失能效果</text>
+    <text x="40" y="482" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#d5dce5">攻击力为0，防御力为1，移动力为1。</text>
+  </g>
+  <g transform="translate(2164,24)">
+    <rect x="0" y="0" width="680" height="520" rx="8" fill="url(#card-bg)" stroke="#3e4552" stroke-width="2"/>
+    <rect x="0" y="0" width="680" height="52" rx="8" fill="#171a1f"/>
+    <rect x="0" y="44" width="680" height="8" fill="#171a1f"/>
+    <line x1="0" y1="52" x2="680" y2="52" stroke="#4c94d4" stroke-width="2.5"/>
+    <text x="20" y="34" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2efe8">地面战斗结果表 - <tspan fill="#4c94d4">蒋军专用</tspan></text>
+    <rect x="16" y="62" width="648" height="38" rx="4" fill="#14171c"/>
+    <text x="48" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="700" fill="#9aa4b2" text-anchor="middle">骰点</text>
+    <text x="136.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">1/2</text>
+    <text x="220.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">1/1</text>
+    <text x="304.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">2/1</text>
+    <text x="388.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">3/1</text>
+    <text x="472.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">4/1</text>
+    <text x="556.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">5/1</text>
+    <text x="640.0" y="88" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f0eee9" text-anchor="middle">6/1+</text>
+    <text x="48" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">1</text>
+    <text x="125.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e34c3b" text-anchor="end">1</text>
+    <text x="136.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="209.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">1</text>
+    <text x="220.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="293.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="304.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="377.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="388.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">0</text>
+    <text x="461.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">0</text>
+    <text x="472.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <text x="545.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="556.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <text x="629.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="640.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="131" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <rect x="16" y="144" width="648" height="40" fill="#ffffff" opacity="0.035"/>
+    <text x="48" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">2</text>
+    <text x="125.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">1</text>
+    <text x="136.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="209.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="220.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="293.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="304.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">0</text>
+    <text x="377.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">0</text>
+    <text x="388.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <text x="461.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="472.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <text x="545.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="556.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <text x="629.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="640.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="171" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <text x="48" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">3</text>
+    <text x="125.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="136.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="209.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">0</text>
+    <text x="220.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">0</text>
+    <text x="293.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">1</text>
+    <text x="304.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">0</text>
+    <line x1="313.0" y1="215" x2="328.0" y2="215" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="377.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="388.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <text x="461.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="472.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <text x="545.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="556.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <text x="629.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="640.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="211" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">2</text>
+    <line x1="649.0" y1="215" x2="664.0" y2="215" stroke="#ee9b38" stroke-width="2.4"/>
+    <rect x="16" y="224" width="648" height="40" fill="#ffffff" opacity="0.035"/>
+    <text x="48" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">4</text>
+    <text x="125.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">0</text>
+    <text x="136.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <text x="209.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">1</text>
+    <text x="220.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">0</text>
+    <line x1="229.0" y1="255" x2="244.0" y2="255" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="293.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="304.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <text x="377.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="388.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <text x="461.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="472.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <text x="545.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="556.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">2</text>
+    <line x1="565.0" y1="255" x2="580.0" y2="255" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="629.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="640.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">3</text>
+    <text x="48" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">5</text>
+    <text x="125.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">1</text>
+    <text x="136.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">0</text>
+    <line x1="145.0" y1="295" x2="160.0" y2="295" stroke="#f0eee9" stroke-width="2.4"/>
+    <text x="209.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="220.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <text x="293.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="304.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <text x="377.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="388.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <text x="461.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="472.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">2</text>
+    <line x1="481.0" y1="295" x2="496.0" y2="295" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="545.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="556.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">3</text>
+    <text x="629.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="640.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="291" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">3</text>
+    <rect x="16" y="304" width="648" height="40" fill="#ffffff" opacity="0.035"/>
+    <text x="48" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">6</text>
+    <text x="125.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="136.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">1</text>
+    <text x="209.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="220.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <text x="293.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="304.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <text x="377.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">1</text>
+    <text x="388.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">2</text>
+    <line x1="397.0" y1="335" x2="412.0" y2="335" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="461.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="472.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">3</text>
+    <text x="545.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="556.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">3</text>
+    <text x="629.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="640.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="331" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e34c3b" text-anchor="start">4</text>
+    <text x="48" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e6e4de" text-anchor="middle">7</text>
+    <text x="125.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="136.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="147.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">1</text>
+    <text x="209.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">1</text>
+    <text x="220.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="231.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">2</text>
+    <text x="293.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="end">1</text>
+    <text x="304.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="315.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">2</text>
+    <line x1="313.0" y1="375" x2="328.0" y2="375" stroke="#ee9b38" stroke-width="2.4"/>
+    <text x="377.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">1</text>
+    <text x="388.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="399.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="start">3</text>
+    <text x="461.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="472.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="483.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#ee9b38" text-anchor="start">3</text>
+    <text x="545.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="556.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="567.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e34c3b" text-anchor="start">4</text>
+    <text x="629.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#f0eee9" text-anchor="end">0</text>
+    <text x="640.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="600" fill="#b7bec8" text-anchor="middle">/</text>
+    <text x="651.0" y="371" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="21" font-weight="800" fill="#e34c3b" text-anchor="start">5</text>
+    <line x1="18" y1="388" x2="662" y2="388" stroke="#39404c" stroke-width="1"/>
+    <text x="24" y="404" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" font-weight="800" fill="#f0eee9">/</text>
+    <text x="42" y="404" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#cfd5de">: 左侧是攻方承受的结果，右侧是守方承受的结果。</text>
+    <text x="24" y="427" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" font-weight="800" fill="#f0eee9">#</text>
+    <text x="42" y="427" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#cfd5de">: 每点数字承受兵力-1，参战战力高的单位优先受损。</text>
+    <text x="24" y="450" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" font-weight="800" fill="#ee9b38">#</text>
+    <text x="42" y="450" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#cfd5de">: 疲劳+1，已经疲惫的单位失能。</text>
+    <text x="24" y="473" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" font-weight="800" fill="#e34c3b">#</text>
+    <text x="42" y="473" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#cfd5de">: 单位失能，已经失能的单位承受兵力-1。（民兵移除，放置1回合后）</text>
+    <text x="24" y="496" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" font-weight="800" fill="#f0eee9">#</text>
+    <line x1="23" y1="499" x2="34" y2="499" stroke="#f0eee9" stroke-width="2"/>
+    <text x="42" y="496" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#cfd5de">: 所有单位撤退一格，无法撤退的单位失能。（民兵移除，放置2回合后）</text>
+  </g>
+  <g transform="translate(510,566)">
+    <rect x="0" y="0" width="1860" height="170" rx="8" fill="url(#card-bg)" stroke="#3e4552" stroke-width="2"/>
+    <text x="20" y="32" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f2efe8">回合记录条</text>
+    <rect x="20" y="48" width="134" height="102" rx="5" fill="#2c313a" stroke="#464f5e" stroke-width="1.5"/>
+    <text x="146" y="68" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15" font-weight="800" fill="#5da9e9" text-anchor="end">2D6</text>
+    <text x="87.0" y="98" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="17" font-weight="700" fill="#eceae4" text-anchor="middle">一九四八年</text>
+    <text x="87.0" y="128" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="19" font-weight="800" fill="#f4f2ec" text-anchor="middle">十一月</text>
+    <rect x="166" y="48" width="134" height="102" rx="5" fill="#2c313a" stroke="#464f5e" stroke-width="1.5"/>
+    <text x="292" y="68" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15" font-weight="800" fill="#5da9e9" text-anchor="end">1D6</text>
+    <text x="233.0" y="98" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="17" font-weight="700" fill="#eceae4" text-anchor="middle">一九四八年</text>
+    <text x="233.0" y="128" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="19" font-weight="800" fill="#f4f2ec" text-anchor="middle">十二月</text>
+    <rect x="312" y="48" width="134" height="102" rx="5" fill="#2c313a" stroke="#464f5e" stroke-width="1.5"/>
+    <text x="438" y="68" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15" font-weight="800" fill="#5da9e9" text-anchor="end">2D6</text>
+    <text x="379.0" y="98" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="17" font-weight="700" fill="#eceae4" text-anchor="middle">一九四九年</text>
+    <text x="379.0" y="128" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="19" font-weight="800" fill="#f4f2ec" text-anchor="middle">一月</text>
+    <rect x="466" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="508.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">1</text>
+    <text x="508.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">1-2日</text>
+    <rect x="558" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="600.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">2</text>
+    <text x="600.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">3-4日</text>
+    <rect x="650" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="692.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">3</text>
+    <text x="692.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">5-6日</text>
+    <rect x="742" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="784.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">4</text>
+    <text x="784.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">7-8日</text>
+    <rect x="834" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="876.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">5</text>
+    <text x="876.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">9-10日</text>
+    <rect x="926" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="968.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">6</text>
+    <text x="968.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">11-12日</text>
+    <rect x="1018" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1060.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">7</text>
+    <text x="1060.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">13-14日</text>
+    <rect x="1110" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1152.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">8</text>
+    <text x="1152.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">15-16日</text>
+    <rect x="1202" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1244.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">9</text>
+    <text x="1244.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">17-18日</text>
+    <rect x="1294" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1336.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">10</text>
+    <text x="1336.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">19-20日</text>
+    <rect x="1386" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1428.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">11</text>
+    <text x="1428.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">21-22日</text>
+    <rect x="1478" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1520.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">12</text>
+    <text x="1520.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">23-24日</text>
+    <rect x="1570" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1612.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">13</text>
+    <text x="1612.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">25-26日</text>
+    <rect x="1662" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1704.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">14</text>
+    <text x="1704.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">27-28日</text>
+    <rect x="1754" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1796.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">15</text>
+    <text x="1796.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">29-31日</text>
+  </g>
+  <g transform="translate(418,758)">
+    <rect x="0" y="0" width="1040" height="290" rx="8" fill="url(#card-bg)" stroke="#3e4552" stroke-width="2"/>
+    <rect x="0" y="0" width="1040" height="46" rx="8" fill="#171a1f"/>
+    <rect x="0" y="38" width="1040" height="8" fill="#171a1f"/>
+    <line x1="0" y1="46" x2="1040" y2="46" stroke="#8d996c" stroke-width="2.5"/>
+    <text x="20" y="31" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="20" font-weight="800" fill="#f2efe8">地形效果表</text>
+    <text x="68" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="800" fill="#aeb6c2" text-anchor="middle">地形</text>
+    <text x="68" y="212" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="800" fill="#aeb6c2" text-anchor="middle">移动消耗</text>
+    <text x="68" y="262" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="800" fill="#aeb6c2" text-anchor="middle">战斗影响</text>
+    <rect x="154.0" y="62" width="112" height="74" rx="3" fill="#edeae0" stroke="#e4e0d6" stroke-width="4"/>
+    <rect x="156.0" y="64" width="108" height="70" fill="#ece8dc" stroke="#a6a193" stroke-width="1"/>
+    <text x="210.0" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2efe8" text-anchor="middle">平地</text>
+    <text x="210.0" y="210" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="700" fill="#e8e6e0" text-anchor="middle">1</text>
+    <text x="210.0" y="264" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="700" fill="#e8e6e0" text-anchor="middle">无</text>
+    <rect x="302.0" y="62" width="112" height="74" rx="3" fill="#edeae0" stroke="#e4e0d6" stroke-width="4"/>
+    <rect x="304.0" y="64" width="108" height="70" fill="#8c926a"/>
+    <path d="M314.0,118 Q340.0,80 364.0,114 Q384.0,86 404.0,120 Z" fill="#707652" stroke="#4f5439" stroke-width="1.5"/>
+    <text x="358.0" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2efe8" text-anchor="middle">山地</text>
+    <text x="358.0" y="210" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="700" fill="#e8e6e0" text-anchor="middle">2</text>
+    <text x="358.0" y="230" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="12.5" fill="#aeb6c2" text-anchor="middle">（装甲不可进）</text>
+    <text x="358.0" y="264" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="700" fill="#e8e6e0" text-anchor="middle">左移1列</text>
+    <rect x="450.0" y="62" width="112" height="74" rx="3" fill="#edeae0" stroke="#e4e0d6" stroke-width="4"/>
+    <path d="M478.0,65 C495.0,88 480.0,114 516.0,118 L558.0,118" fill="none" stroke="#2b556a" stroke-width="15" stroke-linecap="round"/>
+    <path d="M478.0,65 C495.0,88 480.0,114 516.0,118 L558.0,118" fill="none" stroke="#99cede" stroke-width="10.5" stroke-linecap="round"/>
+    <text x="506.0" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2efe8" text-anchor="middle">河流</text>
+    <text x="506.0" y="212" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="18" font-weight="800" text-anchor="middle"><tspan fill="#df4b3b">+2</tspan><tspan fill="#d0d6df">/</tspan><tspan fill="#4c94d4">+1D6</tspan></text>
+    <text x="506.0" y="264" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="700" fill="#e8e6e0" text-anchor="middle">攻击减半</text>
+    <rect x="598.0" y="62" width="112" height="74" rx="3" fill="#edeae0" stroke="#e4e0d6" stroke-width="4"/>
+    <circle cx="632.0" cy="91" r="14" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+    <circle cx="632.0" cy="91" r="10.2" fill="#1e2126"/>
+    <circle cx="676.0" cy="109" r="15" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+    <circle cx="676.0" cy="109" r="11.2" fill="#d6631c"/>
+    <text x="654.0" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2efe8" text-anchor="middle">村县/重镇</text>
+    <text x="654.0" y="210" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="700" fill="#e8e6e0" text-anchor="middle">无/+1</text>
+    <text x="654.0" y="251" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="12" fill="#aeb6c2" text-anchor="middle">（一枚）</text>
+    <text x="654.0" y="271" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15.5" font-weight="700" fill="#e8e6e0" text-anchor="middle">防御+1/防御x2</text>
+    <rect x="746.0" y="62" width="112" height="74" rx="3" fill="#edeae0" stroke="#e4e0d6" stroke-width="4"/>
+    <path d="M748.0,64 L856.0,64 L856.0,134 L806.0,134 Q790.0,96 748.0,116 Z" fill="#3a5c76" stroke="#223b4d" stroke-width="1.8"/>
+    <text x="802.0" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2efe8" text-anchor="middle">湖泊/全湖海</text>
+    <text x="802.0" y="210" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="700" fill="#e8e6e0" text-anchor="middle">不可</text>
+    <text x="802.0" y="264" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="700" fill="#e8e6e0" text-anchor="middle">不可</text>
+    <rect x="894.0" y="62" width="112" height="74" rx="3" fill="#edeae0" stroke="#e4e0d6" stroke-width="4"/>
+    <line x1="922.0" y1="66" x2="908.0" y2="132" stroke="#b64128" stroke-width="5"/>
+    <line x1="988.0" y1="66" x2="968.0" y2="132" stroke="#181b20" stroke-width="11"/>
+    <line x1="988.0" y1="66" x2="968.0" y2="132" stroke="#f4f3ec" stroke-width="6" stroke-dasharray="10,9"/>
+    <text x="950.0" y="168" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="800" fill="#f2efe8" text-anchor="middle">道路/铁路</text>
+    <text x="950.0" y="210" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="17" font-weight="700" fill="#e8e6e0" text-anchor="middle">1</text>
+    <text x="950.0" y="230" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="12.5" fill="#aeb6c2" text-anchor="middle">（忽略其他地形）</text>
+    <text x="950.0" y="264" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" font-weight="700" fill="#e8e6e0" text-anchor="middle">无</text>
+  </g>
+  <g transform="translate(1482,758)">
+    <rect x="0" y="0" width="980" height="290" rx="8" fill="url(#card-bg)" stroke="#3e4552" stroke-width="2"/>
+    <text x="20" y="34" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f2efe8">综合记录条</text>
+    <rect x="20" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="63.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">0</text>
+    <rect x="115" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="158.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">1</text>
+    <rect x="210" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="253.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">2</text>
+    <rect x="305" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="348.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">3</text>
+    <rect x="400" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="443.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">4</text>
+    <rect x="495" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="538.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">5</text>
+    <rect x="590" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="633.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">6</text>
+    <rect x="685" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="728.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">7</text>
+    <rect x="780" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="823.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">8</text>
+    <rect x="875" y="48" width="86" height="86" rx="5" fill="#242830" stroke="#424a59" stroke-width="1.5"/>
+    <text x="918.0" y="103" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="30" font-weight="800" fill="#f2efe8" text-anchor="middle">9</text>
+    <text x="95" y="180" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="21" font-weight="800" fill="#dcd9d0" text-anchor="middle">☆ 兵棋 ☆</text>
+    <text x="95" y="208" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="21" font-weight="800" fill="#dcd9d0" text-anchor="middle">☆ 战例 ☆</text>
+    <text x="95" y="236" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="21" font-weight="800" fill="#dcd9d0" text-anchor="middle">☆ 推演 ☆</text>
+    <text x="95" y="264" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="21" font-weight="800" fill="#dcd9d0" text-anchor="middle">☆ 教具 ☆</text>
+    <rect x="180" y="158" width="776" height="114" fill="#17191d" stroke="#e4e1d8" stroke-width="3.5"/>
+    <text x="372" y="238" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="70" font-weight="900" fill="#eceae3" text-anchor="middle" letter-spacing="14">大决战</text>
+    <rect x="572" y="169" width="372" height="92" fill="#eceae3"/>
+    <text x="758" y="236" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="60" font-weight="900" fill="#16181c" text-anchor="middle" letter-spacing="6">淮海战役</text>
+  </g>
+</svg>

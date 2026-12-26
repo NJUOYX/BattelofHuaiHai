@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<g transform="translate(0,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2f1ec" stroke="#2c3540" stroke-width="3"/>
+<circle cx="100" cy="86" r="22" fill="#1e5799"/>
+<circle cx="100" cy="86" r="15" fill="none" stroke="#f2f1ec" stroke-width="3.5"/>
+<polygon points="136.0,86.0 119.8,82.9 119.8,89.1" fill="#1e5799"/>
+<polygon points="131.2,104.0 118.7,93.2 115.5,98.6" fill="#1e5799"/>
+<polygon points="118.0,117.2 112.6,101.5 107.2,104.7" fill="#1e5799"/>
+<polygon points="100.0,122.0 103.1,105.8 96.9,105.8" fill="#1e5799"/>
+<polygon points="82.0,117.2 92.8,104.7 87.4,101.5" fill="#1e5799"/>
+<polygon points="68.8,104.0 84.5,98.6 81.3,93.2" fill="#1e5799"/>
+<polygon points="64.0,86.0 80.2,89.1 80.2,82.9" fill="#1e5799"/>
+<polygon points="68.8,68.0 81.3,78.8 84.5,73.4" fill="#1e5799"/>
+<polygon points="82.0,54.8 87.4,70.5 92.8,67.3" fill="#1e5799"/>
+<polygon points="100.0,50.0 96.9,66.2 103.1,66.2" fill="#1e5799"/>
+<polygon points="118.0,54.8 107.2,67.3 112.6,70.5" fill="#1e5799"/>
+<polygon points="131.2,68.0 115.5,73.4 118.7,78.8" fill="#1e5799"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#1b3a63" text-anchor="middle">敌占区</text>
+</g>
+</svg>

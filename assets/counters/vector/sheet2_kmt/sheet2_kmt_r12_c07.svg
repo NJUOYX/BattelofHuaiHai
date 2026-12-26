@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<g transform="translate(0,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#f2efe8" stroke="#363940" stroke-width="3"/>
+<rect x="18" y="22" width="164" height="32" rx="4" fill="#c79663"/>
+<text x="100" y="46" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">第六兵团</text>
+<rect x="44" y="76" width="70" height="36" rx="4" fill="#3a3d34"/>
+<path d="M116,86 L146,86 L156,102 L156,112 L116,112 Z" fill="#2c2f28"/>
+<circle cx="64" cy="116" r="11" fill="#1c1d1f"/><circle cx="138" cy="116" r="11" fill="#1c1d1f"/>
+<text x="100" y="172" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="44" font-weight="900" fill="#c79663" text-anchor="middle">2</text>
+</g>
+</svg>

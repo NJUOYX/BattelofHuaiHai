@@ -1,0 +1,38 @@
+{
+  "title": "大决战：淮海战役",
+  "subtitle": "兵棋战例推演教具",
+  "canvasWidth": 4380,
+  "canvasHeight": 2642,
+  "hexOrientation": "flat-top",
+  "offsetLayout": "even-q-down",
+  "cols": 47,
+  "rows": 24,
+  "colRange": [
+    0,
+    46
+  ],
+  "rowRange": [
+    1,
+    24
+  ],
+  "hexRadius": 60.0,
+  "hexWidth": 120.0,
+  "hexHeight": 103.923048,
+  "colStep": 90.0,
+  "rowStep": 103.923048,
+  "originX": 120.0,
+  "originY": 100.0,
+  "formulas": {
+    "hexCenterX": "originX + col * colStep",
+    "hexCenterY": "originY + (row - 1 + (col % 2 === 0 ? 0.5 : 0)) * rowStep",
+    "offsetToAxial": "q = col; r_axial = (row - 1) - Math.floor((col + (col & 1)) / 2)"
+  },
+  "edgeDirections": [
+    "N",
+    "NE",
+    "SE",
+    "S",
+    "SW",
+    "NW"
+  ]
+}

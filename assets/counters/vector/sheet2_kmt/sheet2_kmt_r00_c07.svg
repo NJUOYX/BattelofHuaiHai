@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<g transform="translate(0,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b2f31" stroke="#1a1c1f" stroke-width="3"/>
+<text x="125" y="42" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="22" font-weight="800" fill="#f2f0ea" text-anchor="middle">党产物资</text>
+<text x="38" y="48" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="36" font-weight="900" fill="#f2f0ea" text-anchor="middle">0</text>
+<rect x="36" y="64" width="128" height="58" rx="6" fill="#dcdad2" stroke="#1a1c1f" stroke-width="2"/>
+<rect x="52" y="82" width="96" height="24" rx="3" fill="#3a3d42"/>
+<circle cx="70" cy="110" r="7" fill="#1a1c1f"/><circle cx="130" cy="110" r="7" fill="#1a1c1f"/>
+<text x="100" y="172" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="48" font-weight="900" fill="#f2f0ea" text-anchor="middle">0-3</text>
+</g>
+</svg>

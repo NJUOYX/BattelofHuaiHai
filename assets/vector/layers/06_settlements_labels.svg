@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4380 2642" width="4380" height="2642">
+  <defs>
+    <clipPath id="board-clip">
+      <path d="M89,101L60,152L90,204L60,256L90,308L60,360L90,412L60,464L90,516L60,568L90,620L60,672L90,724L60,775L90,827L60,879L90,931L60,983L90,1035L60,1087L90,1139L60,1191L90,1243L60,1295L90,1347L60,1399L90,1451L60,1503L90,1555L60,1607L90,1659L60,1711L90,1763L60,1815L90,1867L60,1919L90,1971L60,2023L90,2075L60,2126L90,2178L60,2230L90,2282L60,2334L90,2386L60,2438L90,2490L60,2542L90,2594L150,2594L180,2542L240,2542L270,2594L330,2594L360,2542L420,2542L450,2594L510,2594L540,2542L600,2542L630,2594L690,2594L720,2542L780,2542L810,2594L870,2594L900,2542L960,2542L990,2594L1050,2594L1080,2542L1140,2542L1170,2594L1230,2594L1260,2542L1320,2542L1350,2594L1410,2594L1440,2542L1500,2542L1530,2594L1590,2594L1620,2542L1680,2542L1710,2594L1770,2594L1800,2542L1860,2542L1890,2594L1950,2594L1980,2542L2040,2542L2070,2594L2130,2594L2160,2542L2220,2542L2250,2594L2310,2594L2340,2542L2400,2542L2430,2594L2490,2594L2520,2542L2580,2542L2610,2594L2670,2594L2700,2542L2760,2542L2790,2594L2850,2594L2880,2542L2940,2542L2970,2594L3030,2594L3060,2542L3120,2542L3150,2594L3210,2594L3240,2542L3300,2542L3330,2594L3390,2594L3420,2542L3480,2542L3510,2594L3570,2594L3600,2542L3660,2542L3690,2594L3750,2594L3780,2542L3840,2542L3870,2594L3930,2594L3960,2542L4020,2542L4050,2594L4110,2594L4140,2542L4200,2542L4230,2594L4291,2593L4320,2542L4290,2490L4320,2438L4290,2386L4320,2334L4290,2282L4320,2230L4290,2178L4320,2126L4290,2075L4320,2023L4290,1971L4320,1919L4290,1867L4320,1815L4290,1763L4320,1711L4290,1659L4320,1607L4290,1555L4320,1503L4290,1451L4320,1399L4290,1347L4320,1295L4290,1243L4320,1191L4290,1139L4320,1087L4290,1035L4320,983L4290,931L4320,879L4290,827L4320,775L4290,724L4320,672L4290,620L4320,568L4290,516L4320,464L4290,412L4320,360L4290,308L4320,256L4290,204L4320,152L4290,100L4230,100L4200,48L4140,48L4110,100L4050,100L4020,48L3960,48L3930,100L3870,100L3840,48L3780,48L3750,100L3690,100L3660,48L3600,48L3570,100L3510,100L3480,48L3420,48L3390,100L3330,100L3300,48L3240,48L3210,100L3150,100L3120,48L3060,48L3030,100L2970,100L2940,48L2880,48L2850,100L2790,100L2760,48L2700,48L2670,100L2610,100L2580,48L2520,48L2490,100L2430,100L2400,48L2340,48L2310,100L2250,100L2220,48L2160,48L2130,100L2070,100L2040,48L1980,48L1950,100L1890,100L1860,48L1800,48L1770,100L1710,100L1680,48L1620,48L1590,100L1530,100L1500,48L1440,48L1410,100L1350,100L1320,48L1260,48L1230,100L1170,100L1140,48L1080,48L1050,100L990,100L960,48L900,48L870,100L810,100L780,48L720,48L690,100L630,100L600,48L540,48L510,100L450,100L420,48L360,48L330,100L270,100L240,48L180,48L150,100Z"/>
+    </clipPath>
+    <linearGradient id="parchment-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2efe6"/>
+      <stop offset="50%" stop-color="#ece8dc"/>
+      <stop offset="100%" stop-color="#e7e2d4"/>
+    </linearGradient>
+    <linearGradient id="water-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#456b86"/>
+      <stop offset="100%" stop-color="#2c4a60"/>
+    </linearGradient>
+    <linearGradient id="mountain-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9aa078"/>
+      <stop offset="100%" stop-color="#7f855f"/>
+    </linearGradient>
+    <filter id="dot-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.0" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+    <style>
+      .hex-id { font-family: 'Segoe UI', 'Noto Sans SC', Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #3b4046; text-anchor: middle; }
+      .hex-id-water { font-family: 'Segoe UI', 'Noto Sans SC', Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #b8d1e0; text-anchor: middle; opacity: 0.72; }
+      .label-town { font-family: 'Noto Serif SC', 'STSong', 'SimHei', serif; font-size: 30px; font-weight: 900; fill: #7a1e16; stroke: #f4f1e8; stroke-width: 6.5px; paint-order: stroke fill; stroke-linejoin: round; }
+      .label-xuzhou { font-family: 'Noto Serif SC', 'STSong', 'SimHei', serif; font-size: 40px; font-weight: 900; fill: #7d1810; stroke: #f4f1e8; stroke-width: 8px; paint-order: stroke fill; stroke-linejoin: round; }
+      .label-village { font-family: 'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif; font-size: 18px; font-weight: 700; fill: #1c2026; stroke: #f2efe6; stroke-width: 4.8px; paint-order: stroke fill; stroke-linejoin: round; }
+      .label-water { font-family: 'Noto Serif SC', 'STSong', serif; font-weight: 700; fill: #ddeaf2; opacity: 0.88; stroke: #1e3749; stroke-width: 3px; paint-order: stroke fill; text-anchor: middle; }
+    </style>
+  </defs>
+  <g id="layer-settlements-labels">
+    <g id="waterbody-labels">
+      <text x="4145.0" y="312.8" class="label-water" font-size="36" letter-spacing="18">黄海</text>
+      <text x="1750.0" y="227.9" class="label-water" font-size="22" letter-spacing="4">昭阳湖</text>
+      <text x="2125.0" y="686.6" class="label-water" font-size="24" letter-spacing="4">微山湖</text>
+      <text x="3055.0" y="1249.1" class="label-water" font-size="22" letter-spacing="4">骆马湖</text>
+      <text x="3365.0" y="1906.7" class="label-water" font-size="20">成</text>
+      <text x="3365.0" y="1931.7" class="label-water" font-size="20">子</text>
+      <text x="3365.0" y="1956.7" class="label-water" font-size="20">湖</text>
+      <text x="3435.0" y="2168.5" class="label-water" font-size="34" letter-spacing="10">洪泽湖</text>
+    </g>
+    <g id="village-markers" filter="url(#dot-shadow)">
+      <circle cx="120.0" cy="671.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="120.0" cy="671.6" r="9.8" fill="#1e2126"/>
+      <circle cx="210.0" cy="203.9" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="210.0" cy="203.9" r="9.8" fill="#1e2126"/>
+      <circle cx="210.0" cy="1243.2" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="210.0" cy="1243.2" r="9.8" fill="#1e2126"/>
+      <circle cx="210.0" cy="1970.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="210.0" cy="1970.6" r="9.8" fill="#1e2126"/>
+      <circle cx="300.0" cy="1710.8" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="300.0" cy="1710.8" r="9.8" fill="#1e2126"/>
+      <circle cx="390.0" cy="203.9" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="390.0" cy="203.9" r="9.8" fill="#1e2126"/>
+      <circle cx="390.0" cy="827.5" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="390.0" cy="827.5" r="9.8" fill="#1e2126"/>
+      <circle cx="390.0" cy="931.4" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="390.0" cy="931.4" r="9.8" fill="#1e2126"/>
+      <circle cx="480.0" cy="567.7" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="480.0" cy="567.7" r="9.8" fill="#1e2126"/>
+      <circle cx="570.0" cy="723.5" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="570.0" cy="723.5" r="9.8" fill="#1e2126"/>
+      <circle cx="570.0" cy="1451.0" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="570.0" cy="1451.0" r="9.8" fill="#1e2126"/>
+      <circle cx="660.0" cy="567.7" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="660.0" cy="567.7" r="9.8" fill="#1e2126"/>
+      <circle cx="660.0" cy="671.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="660.0" cy="671.6" r="9.8" fill="#1e2126"/>
+      <circle cx="750.0" cy="515.7" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="750.0" cy="515.7" r="9.8" fill="#1e2126"/>
+      <circle cx="750.0" cy="827.5" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="750.0" cy="827.5" r="9.8" fill="#1e2126"/>
+      <circle cx="840.0" cy="567.7" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="840.0" cy="567.7" r="9.8" fill="#1e2126"/>
+      <circle cx="840.0" cy="671.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="840.0" cy="671.6" r="9.8" fill="#1e2126"/>
+      <circle cx="840.0" cy="983.3" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="840.0" cy="983.3" r="9.8" fill="#1e2126"/>
+      <circle cx="930.0" cy="515.7" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="930.0" cy="515.7" r="9.8" fill="#1e2126"/>
+      <circle cx="930.0" cy="931.4" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="930.0" cy="931.4" r="9.8" fill="#1e2126"/>
+      <circle cx="930.0" cy="1139.2" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="930.0" cy="1139.2" r="9.8" fill="#1e2126"/>
+      <circle cx="1020.0" cy="567.7" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1020.0" cy="567.7" r="9.8" fill="#1e2126"/>
+      <circle cx="1020.0" cy="879.4" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1020.0" cy="879.4" r="9.8" fill="#1e2126"/>
+      <circle cx="1110.0" cy="619.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1110.0" cy="619.6" r="9.8" fill="#1e2126"/>
+      <circle cx="1110.0" cy="1243.2" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1110.0" cy="1243.2" r="9.8" fill="#1e2126"/>
+      <circle cx="1110.0" cy="1762.8" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1110.0" cy="1762.8" r="9.8" fill="#1e2126"/>
+      <circle cx="1200.0" cy="1087.3" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1200.0" cy="1087.3" r="9.8" fill="#1e2126"/>
+      <circle cx="1200.0" cy="1399.0" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1200.0" cy="1399.0" r="9.8" fill="#1e2126"/>
+      <circle cx="1290.0" cy="100.0" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1290.0" cy="100.0" r="9.8" fill="#1e2126"/>
+      <circle cx="1290.0" cy="1035.3" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1290.0" cy="1035.3" r="9.8" fill="#1e2126"/>
+      <circle cx="1290.0" cy="1866.7" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1290.0" cy="1866.7" r="9.8" fill="#1e2126"/>
+      <circle cx="1380.0" cy="1087.3" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1380.0" cy="1087.3" r="9.8" fill="#1e2126"/>
+      <circle cx="1380.0" cy="1606.9" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1380.0" cy="1606.9" r="9.8" fill="#1e2126"/>
+      <circle cx="1380.0" cy="2022.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1380.0" cy="2022.6" r="9.8" fill="#1e2126"/>
+      <circle cx="1470.0" cy="307.8" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1470.0" cy="307.8" r="9.8" fill="#1e2126"/>
+      <circle cx="1470.0" cy="1243.2" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1470.0" cy="1243.2" r="9.8" fill="#1e2126"/>
+      <circle cx="1560.0" cy="1295.1" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1560.0" cy="1295.1" r="9.8" fill="#1e2126"/>
+      <circle cx="1560.0" cy="1503.0" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1560.0" cy="1503.0" r="9.8" fill="#1e2126"/>
+      <circle cx="1560.0" cy="1710.8" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1560.0" cy="1710.8" r="9.8" fill="#1e2126"/>
+      <circle cx="1560.0" cy="2022.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1560.0" cy="2022.6" r="9.8" fill="#1e2126"/>
+      <circle cx="1560.0" cy="2126.5" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1560.0" cy="2126.5" r="9.8" fill="#1e2126"/>
+      <circle cx="1650.0" cy="1243.2" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1650.0" cy="1243.2" r="9.8" fill="#1e2126"/>
+      <circle cx="1650.0" cy="1347.1" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1650.0" cy="1347.1" r="9.8" fill="#1e2126"/>
+      <circle cx="1650.0" cy="1658.8" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1650.0" cy="1658.8" r="9.8" fill="#1e2126"/>
+      <circle cx="1830.0" cy="1243.2" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1830.0" cy="1243.2" r="9.8" fill="#1e2126"/>
+      <circle cx="1830.0" cy="1451.0" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1830.0" cy="1451.0" r="9.8" fill="#1e2126"/>
+      <circle cx="1830.0" cy="1866.7" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1830.0" cy="1866.7" r="9.8" fill="#1e2126"/>
+      <circle cx="1830.0" cy="2282.4" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1830.0" cy="2282.4" r="9.8" fill="#1e2126"/>
+      <circle cx="1920.0" cy="1191.2" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1920.0" cy="1191.2" r="9.8" fill="#1e2126"/>
+      <circle cx="1920.0" cy="1606.9" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1920.0" cy="1606.9" r="9.8" fill="#1e2126"/>
+      <circle cx="1920.0" cy="1918.7" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="1920.0" cy="1918.7" r="9.8" fill="#1e2126"/>
+      <circle cx="2010.0" cy="827.5" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2010.0" cy="827.5" r="9.8" fill="#1e2126"/>
+      <circle cx="2010.0" cy="1139.2" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2010.0" cy="1139.2" r="9.8" fill="#1e2126"/>
+      <circle cx="2010.0" cy="1451.0" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2010.0" cy="1451.0" r="9.8" fill="#1e2126"/>
+      <circle cx="2010.0" cy="1970.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2010.0" cy="1970.6" r="9.8" fill="#1e2126"/>
+      <circle cx="2010.0" cy="2282.4" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2010.0" cy="2282.4" r="9.8" fill="#1e2126"/>
+      <circle cx="2100.0" cy="463.7" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2100.0" cy="463.7" r="9.8" fill="#1e2126"/>
+      <circle cx="2100.0" cy="983.3" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2100.0" cy="983.3" r="9.8" fill="#1e2126"/>
+      <circle cx="2100.0" cy="1295.1" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2100.0" cy="1295.1" r="9.8" fill="#1e2126"/>
+      <circle cx="2100.0" cy="1918.7" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2100.0" cy="1918.7" r="9.8" fill="#1e2126"/>
+      <circle cx="2100.0" cy="2022.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2100.0" cy="2022.6" r="9.8" fill="#1e2126"/>
+      <circle cx="2100.0" cy="2438.3" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2100.0" cy="2438.3" r="9.8" fill="#1e2126"/>
+      <circle cx="2190.0" cy="411.8" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2190.0" cy="411.8" r="9.8" fill="#1e2126"/>
+      <circle cx="2190.0" cy="1970.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2190.0" cy="1970.6" r="9.8" fill="#1e2126"/>
+      <circle cx="2280.0" cy="671.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2280.0" cy="671.6" r="9.8" fill="#1e2126"/>
+      <circle cx="2280.0" cy="879.4" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2280.0" cy="879.4" r="9.8" fill="#1e2126"/>
+      <circle cx="2280.0" cy="983.3" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2280.0" cy="983.3" r="9.8" fill="#1e2126"/>
+      <circle cx="2280.0" cy="1295.1" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2280.0" cy="1295.1" r="9.8" fill="#1e2126"/>
+      <circle cx="2280.0" cy="1606.9" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2280.0" cy="1606.9" r="9.8" fill="#1e2126"/>
+      <circle cx="2370.0" cy="827.5" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2370.0" cy="827.5" r="9.8" fill="#1e2126"/>
+      <circle cx="2370.0" cy="1035.3" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2370.0" cy="1035.3" r="9.8" fill="#1e2126"/>
+      <circle cx="2460.0" cy="1087.3" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2460.0" cy="1087.3" r="9.8" fill="#1e2126"/>
+      <circle cx="2460.0" cy="1295.1" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2460.0" cy="1295.1" r="9.8" fill="#1e2126"/>
+      <circle cx="2460.0" cy="2542.2" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2460.0" cy="2542.2" r="9.8" fill="#1e2126"/>
+      <circle cx="2550.0" cy="1035.3" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2550.0" cy="1035.3" r="9.8" fill="#1e2126"/>
+      <circle cx="2550.0" cy="1139.2" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2550.0" cy="1139.2" r="9.8" fill="#1e2126"/>
+      <circle cx="2550.0" cy="2490.2" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2550.0" cy="2490.2" r="9.8" fill="#1e2126"/>
+      <circle cx="2640.0" cy="671.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2640.0" cy="671.6" r="9.8" fill="#1e2126"/>
+      <circle cx="2640.0" cy="1295.1" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2640.0" cy="1295.1" r="9.8" fill="#1e2126"/>
+      <circle cx="2640.0" cy="1399.0" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2640.0" cy="1399.0" r="9.8" fill="#1e2126"/>
+      <circle cx="2730.0" cy="1035.3" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2730.0" cy="1035.3" r="9.8" fill="#1e2126"/>
+      <circle cx="2730.0" cy="2282.4" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2730.0" cy="2282.4" r="9.8" fill="#1e2126"/>
+      <circle cx="2820.0" cy="983.3" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2820.0" cy="983.3" r="9.8" fill="#1e2126"/>
+      <circle cx="2820.0" cy="1295.1" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2820.0" cy="1295.1" r="9.8" fill="#1e2126"/>
+      <circle cx="2910.0" cy="931.4" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2910.0" cy="931.4" r="9.8" fill="#1e2126"/>
+      <circle cx="2910.0" cy="1139.2" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="2910.0" cy="1139.2" r="9.8" fill="#1e2126"/>
+      <circle cx="3000.0" cy="671.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3000.0" cy="671.6" r="9.8" fill="#1e2126"/>
+      <circle cx="3000.0" cy="1295.1" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3000.0" cy="1295.1" r="9.8" fill="#1e2126"/>
+      <circle cx="3090.0" cy="619.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3090.0" cy="619.6" r="9.8" fill="#1e2126"/>
+      <circle cx="3180.0" cy="671.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3180.0" cy="671.6" r="9.8" fill="#1e2126"/>
+      <circle cx="3270.0" cy="931.4" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3270.0" cy="931.4" r="9.8" fill="#1e2126"/>
+      <circle cx="3360.0" cy="775.5" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3360.0" cy="775.5" r="9.8" fill="#1e2126"/>
+      <circle cx="3360.0" cy="983.3" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3360.0" cy="983.3" r="9.8" fill="#1e2126"/>
+      <circle cx="3450.0" cy="931.4" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3450.0" cy="931.4" r="9.8" fill="#1e2126"/>
+      <circle cx="3630.0" cy="411.8" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3630.0" cy="411.8" r="9.8" fill="#1e2126"/>
+      <circle cx="3630.0" cy="827.5" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3630.0" cy="827.5" r="9.8" fill="#1e2126"/>
+      <circle cx="3630.0" cy="2282.4" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3630.0" cy="2282.4" r="9.8" fill="#1e2126"/>
+      <circle cx="3720.0" cy="1710.8" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3720.0" cy="1710.8" r="9.8" fill="#1e2126"/>
+      <circle cx="3900.0" cy="359.8" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3900.0" cy="359.8" r="9.8" fill="#1e2126"/>
+      <circle cx="3900.0" cy="463.7" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3900.0" cy="463.7" r="9.8" fill="#1e2126"/>
+      <circle cx="3990.0" cy="619.6" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3990.0" cy="619.6" r="9.8" fill="#1e2126"/>
+      <circle cx="3990.0" cy="723.5" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3990.0" cy="723.5" r="9.8" fill="#1e2126"/>
+      <circle cx="3990.0" cy="827.5" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3990.0" cy="827.5" r="9.8" fill="#1e2126"/>
+      <circle cx="3990.0" cy="931.4" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="3990.0" cy="931.4" r="9.8" fill="#1e2126"/>
+      <circle cx="4080.0" cy="1295.1" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="4080.0" cy="1295.1" r="9.8" fill="#1e2126"/>
+      <circle cx="4080.0" cy="1606.9" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="4080.0" cy="1606.9" r="9.8" fill="#1e2126"/>
+      <circle cx="4170.0" cy="515.7" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="4170.0" cy="515.7" r="9.8" fill="#1e2126"/>
+      <circle cx="4170.0" cy="2178.5" r="13.5" fill="#ffffff" stroke="#222428" stroke-width="1.2"/>
+      <circle cx="4170.0" cy="2178.5" r="9.8" fill="#1e2126"/>
+    </g>
+    <g id="town-markers" filter="url(#dot-shadow)">
+      <circle cx="120.0" cy="255.9" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="120.0" cy="255.9" r="11.2" fill="#d6631c"/>
+      <circle cx="210.0" cy="827.5" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="210.0" cy="827.5" r="11.2" fill="#d6631c"/>
+      <circle cx="300.0" cy="671.6" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="300.0" cy="671.6" r="11.2" fill="#d6631c"/>
+      <circle cx="390.0" cy="1243.2" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="390.0" cy="1243.2" r="11.2" fill="#d6631c"/>
+      <circle cx="480.0" cy="2126.5" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="480.0" cy="2126.5" r="11.2" fill="#d6631c"/>
+      <circle cx="660.0" cy="152.0" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="660.0" cy="152.0" r="11.2" fill="#d6631c"/>
+      <circle cx="660.0" cy="359.8" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="660.0" cy="359.8" r="11.2" fill="#d6631c"/>
+      <circle cx="660.0" cy="879.4" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="660.0" cy="879.4" r="11.2" fill="#d6631c"/>
+      <circle cx="660.0" cy="2230.4" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="660.0" cy="2230.4" r="11.2" fill="#d6631c"/>
+      <circle cx="840.0" cy="1503.0" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="840.0" cy="1503.0" r="11.2" fill="#d6631c"/>
+      <circle cx="840.0" cy="2542.2" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="840.0" cy="2542.2" r="11.2" fill="#d6631c"/>
+      <circle cx="930.0" cy="307.8" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="930.0" cy="307.8" r="11.2" fill="#d6631c"/>
+      <circle cx="1020.0" cy="775.5" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="1020.0" cy="775.5" r="11.2" fill="#d6631c"/>
+      <circle cx="1110.0" cy="411.8" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="1110.0" cy="411.8" r="11.2" fill="#d6631c"/>
+      <circle cx="1380.0" cy="879.4" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="1380.0" cy="879.4" r="11.2" fill="#d6631c"/>
+      <circle cx="1380.0" cy="1399.0" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="1380.0" cy="1399.0" r="11.2" fill="#d6631c"/>
+      <circle cx="1560.0" cy="567.7" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="1560.0" cy="567.7" r="11.2" fill="#d6631c"/>
+      <circle cx="1740.0" cy="879.4" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="1740.0" cy="879.4" r="11.2" fill="#d6631c"/>
+      <circle cx="1920.0" cy="567.7" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="1920.0" cy="567.7" r="11.2" fill="#d6631c"/>
+      <circle cx="1920.0" cy="1710.8" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="1920.0" cy="1710.8" r="11.2" fill="#d6631c"/>
+      <circle cx="2100.0" cy="152.0" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="2100.0" cy="152.0" r="11.2" fill="#d6631c"/>
+      <circle cx="2190.0" cy="1035.3" r="17.0" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="2190.0" cy="1035.3" r="12.6" fill="#d6631c"/>
+      <circle cx="2280.0" cy="2126.5" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="2280.0" cy="2126.5" r="11.2" fill="#d6631c"/>
+      <circle cx="2280.0" cy="2542.2" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="2280.0" cy="2542.2" r="11.2" fill="#d6631c"/>
+      <circle cx="2460.0" cy="359.8" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="2460.0" cy="359.8" r="11.2" fill="#d6631c"/>
+      <circle cx="2460.0" cy="1814.7" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="2460.0" cy="1814.7" r="11.2" fill="#d6631c"/>
+      <circle cx="2730.0" cy="515.7" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="2730.0" cy="515.7" r="11.2" fill="#d6631c"/>
+      <circle cx="2820.0" cy="775.5" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="2820.0" cy="775.5" r="11.2" fill="#d6631c"/>
+      <circle cx="2820.0" cy="1399.0" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="2820.0" cy="1399.0" r="11.2" fill="#d6631c"/>
+      <circle cx="2820.0" cy="1918.7" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="2820.0" cy="1918.7" r="11.2" fill="#d6631c"/>
+      <circle cx="3180.0" cy="152.0" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="3180.0" cy="152.0" r="11.2" fill="#d6631c"/>
+      <circle cx="3180.0" cy="983.3" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="3180.0" cy="983.3" r="11.2" fill="#d6631c"/>
+      <circle cx="3180.0" cy="1399.0" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="3180.0" cy="1399.0" r="11.2" fill="#d6631c"/>
+      <circle cx="3540.0" cy="1191.2" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="3540.0" cy="1191.2" r="11.2" fill="#d6631c"/>
+      <circle cx="3540.0" cy="1606.9" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="3540.0" cy="1606.9" r="11.2" fill="#d6631c"/>
+      <circle cx="3810.0" cy="1762.8" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="3810.0" cy="1762.8" r="11.2" fill="#d6631c"/>
+      <circle cx="3900.0" cy="671.6" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="3900.0" cy="671.6" r="11.2" fill="#d6631c"/>
+      <circle cx="3990.0" cy="1866.7" r="15.2" fill="#ffffff" stroke="#7d2f14" stroke-width="1.5"/>
+      <circle cx="3990.0" cy="1866.7" r="11.2" fill="#d6631c"/>
+    </g>
+    <g id="village-labels">
+      <text x="120.0" y="702.6" class="label-village" text-anchor="middle">龙塘固</text>
+      <text x="210.0" y="185.9" class="label-village" text-anchor="middle">码头集</text>
+      <text x="210.0" y="1274.2" class="label-village" text-anchor="middle">朱口</text>
+      <text x="210.0" y="2001.6" class="label-village" text-anchor="middle">沈丘</text>
+      <text x="300.0" y="1741.8" class="label-village" text-anchor="middle">郸城</text>
+      <text x="408.0" y="813.5" class="label-village" text-anchor="start">宁陵</text>
+      <text x="390.0" y="913.4" class="label-village" text-anchor="middle">观音堂</text>
+      <text x="498.0" y="553.7" class="label-village" text-anchor="start">梁堤头</text>
+      <text x="570.0" y="754.5" class="label-village" text-anchor="middle">柳河</text>
+      <text x="570.0" y="1482.0" class="label-village" text-anchor="middle">鹿邑</text>
+      <text x="642.0" y="583.7" class="label-village" text-anchor="end">梁堤圈</text>
+      <text x="660.0" y="653.6" class="label-village" text-anchor="middle">刘口</text>
+      <text x="768.0" y="503.7" class="label-village" text-anchor="start">苗堤圈</text>
+      <text x="768.0" y="819.5" class="label-village" text-anchor="start">朱集</text>
+      <text x="840.0" y="598.7" class="label-village" text-anchor="middle">青堌集</text>
+      <text x="822.0" y="657.6" class="label-village" text-anchor="end">汪鲁集</text>
+      <text x="840.0" y="1014.3" class="label-village" text-anchor="middle">袁关庙</text>
+      <text x="948.0" y="503.7" class="label-village" text-anchor="start">郭村集</text>
+      <text x="930.0" y="962.4" class="label-village" text-anchor="middle">马牧集</text>
+      <text x="930.0" y="1170.2" class="label-village" text-anchor="middle">杜集</text>
+      <text x="1038.0" y="555.7" class="label-village" text-anchor="start">浮冈集</text>
+      <text x="1020.0" y="910.4" class="label-village" text-anchor="middle">张公店</text>
+      <text x="1128.0" y="613.6" class="label-village" text-anchor="start">黄冈集</text>
+      <text x="1128.0" y="1231.2" class="label-village" text-anchor="start">会亭集</text>
+      <text x="1110.0" y="1793.8" class="label-village" text-anchor="middle">义门集</text>
+      <text x="1200.0" y="1118.3" class="label-village" text-anchor="middle">夏邑</text>
+      <text x="1218.0" y="1393.0" class="label-village" text-anchor="start">酂城</text>
+      <text x="1272.0" y="110.0" class="label-village" text-anchor="end">金乡</text>
+      <text x="1304.0" y="1017.3" class="label-village" text-anchor="start">太平集</text>
+      <text x="1290.0" y="1897.7" class="label-village" text-anchor="middle">涡阳</text>
+      <text x="1380.0" y="1118.3" class="label-village" text-anchor="middle">韩道口</text>
+      <text x="1380.0" y="1637.9" class="label-village" text-anchor="middle">丹城集</text>
+      <text x="1380.0" y="2053.6" class="label-village" text-anchor="middle">西洋集</text>
+      <text x="1488.0" y="297.8" class="label-village" text-anchor="start">鱼台</text>
+      <text x="1456.0" y="1227.2" class="label-village" text-anchor="end">薛家湖</text>
+      <text x="1576.0" y="1279.1" class="label-village" text-anchor="start">陈官庄</text>
+      <text x="1560.0" y="1534.0" class="label-village" text-anchor="middle">铁佛寺</text>
+      <text x="1560.0" y="1741.8" class="label-village" text-anchor="middle">临涣集</text>
+      <text x="1560.0" y="2053.6" class="label-village" text-anchor="middle">小涧镇</text>
+      <text x="1560.0" y="2157.5" class="label-village" text-anchor="middle">蒙城</text>
+      <text x="1668.0" y="1239.2" class="label-village" text-anchor="start">李石林</text>
+      <text x="1650.0" y="1378.1" class="label-village" text-anchor="middle">青龙集</text>
+      <text x="1650.0" y="1689.8" class="label-village" text-anchor="middle">小李庄</text>
+      <text x="1830.0" y="1274.2" class="label-village" text-anchor="middle">瓦子口</text>
+      <text x="1814.0" y="1473.0" class="label-village" text-anchor="end">濉溪口</text>
+      <text x="1814.0" y="1854.7" class="label-village" text-anchor="end">南坪集</text>
+      <text x="1814.0" y="2304.4" class="label-village" text-anchor="end">龙亢集</text>
+      <text x="1902.0" y="1181.2" class="label-village" text-anchor="end">萧县</text>
+      <text x="1902.0" y="1612.9" class="label-village" text-anchor="end">符离集</text>
+      <text x="1920.0" y="1949.7" class="label-village" text-anchor="middle">双堆集</text>
+      <text x="2028.0" y="821.5" class="label-village" text-anchor="start">郑集</text>
+      <text x="2010.0" y="1170.2" class="label-village" text-anchor="middle">姚楼</text>
+      <text x="2028.0" y="1457.0" class="label-village" text-anchor="start">夹沟</text>
+      <text x="2028.0" y="1990.6" class="label-village" text-anchor="start">蕲县集</text>
+      <text x="2028.0" y="2276.4" class="label-village" text-anchor="start">新集</text>
+      <text x="2100.0" y="494.7" class="label-village" text-anchor="middle">阎庄</text>
+      <text x="2116.0" y="967.3" class="label-village" text-anchor="start">丁楼</text>
+      <text x="2118.0" y="1299.1" class="label-village" text-anchor="start">曹村</text>
+      <text x="2118.0" y="1904.7" class="label-village" text-anchor="start">花庄集</text>
+      <text x="2100.0" y="2053.6" class="label-village" text-anchor="middle">西洋集</text>
+      <text x="2082.0" y="2438.3" class="label-village" text-anchor="end">怀远</text>
+      <text x="2172.0" y="403.8" class="label-village" text-anchor="end">临城</text>
+      <text x="2208.0" y="1964.6" class="label-village" text-anchor="start">任桥集</text>
+      <text x="2298.0" y="681.6" class="label-village" text-anchor="start">韩庄</text>
+      <text x="2266.0" y="861.4" class="label-village" text-anchor="end">柳泉</text>
+      <text x="2280.0" y="965.3" class="label-village" text-anchor="middle">荆山铺</text>
+      <text x="2298.0" y="1301.1" class="label-village" text-anchor="start">褚兰</text>
+      <text x="2298.0" y="1618.9" class="label-village" text-anchor="start">时村</text>
+      <text x="2370.0" y="858.5" class="label-village" text-anchor="middle">贾汪</text>
+      <text x="2370.0" y="1066.3" class="label-village" text-anchor="middle">大庙</text>
+      <text x="2460.0" y="1118.3" class="label-village" text-anchor="middle">大许家</text>
+      <text x="2460.0" y="1326.1" class="label-village" text-anchor="middle">双沟</text>
+      <text x="2460.0" y="2573.2" class="label-village" text-anchor="middle">凤阳</text>
+      <text x="2564.0" y="1017.3" class="label-village" text-anchor="start">八义集</text>
+      <text x="2550.0" y="1170.2" class="label-village" text-anchor="middle">单集</text>
+      <text x="2566.0" y="2476.2" class="label-village" text-anchor="start">临淮关</text>
+      <text x="2622.0" y="687.6" class="label-village" text-anchor="end">台儿庄</text>
+      <text x="2640.0" y="1277.1" class="label-village" text-anchor="middle">大王集</text>
+      <text x="2640.0" y="1430.0" class="label-village" text-anchor="middle">小王集</text>
+      <text x="2744.0" y="1059.3" class="label-village" text-anchor="start">碾庄集</text>
+      <text x="2712.0" y="2300.4" class="label-village" text-anchor="end">五河</text>
+      <text x="2838.0" y="1007.3" class="label-village" text-anchor="start">运河镇</text>
+      <text x="2802.0" y="1309.1" class="label-village" text-anchor="end">魏集</text>
+      <text x="2894.0" y="915.4" class="label-village" text-anchor="end">炮车</text>
+      <text x="2910.0" y="1170.2" class="label-village" text-anchor="middle">窑湾</text>
+      <text x="2982.0" y="661.6" class="label-village" text-anchor="end">重坊镇</text>
+      <text x="3000.0" y="1327.1" class="label-village" text-anchor="middle">皂河</text>
+      <text x="3072.0" y="615.6" class="label-village" text-anchor="end">码头</text>
+      <text x="3198.0" y="663.6" class="label-village" text-anchor="start">郯城</text>
+      <text x="3270.0" y="955.4" class="label-village" text-anchor="middle">高塘</text>
+      <text x="3360.0" y="757.5" class="label-village" text-anchor="middle">桃林镇</text>
+      <text x="3360.0" y="1014.3" class="label-village" text-anchor="middle">高流</text>
+      <text x="3450.0" y="962.4" class="label-village" text-anchor="middle">阿湖</text>
+      <text x="3630.0" y="393.8" class="label-village" text-anchor="middle">欢墩埠</text>
+      <text x="3630.0" y="858.5" class="label-village" text-anchor="middle">方山镇</text>
+      <text x="3650.0" y="2286.4" class="label-village" text-anchor="start">蒋坝</text>
+      <text x="3882.0" y="349.8" class="label-village" text-anchor="end">赣榆</text>
+      <text x="3900.0" y="445.7" class="label-village" text-anchor="middle">青口镇</text>
+      <text x="3974.0" y="605.6" class="label-village" text-anchor="end">新浦</text>
+      <text x="3990.0" y="754.5" class="label-village" text-anchor="middle">南城</text>
+      <text x="4006.0" y="813.5" class="label-village" text-anchor="start">灌云</text>
+      <text x="4008.0" y="923.4" class="label-village" text-anchor="start">大伊山</text>
+      <text x="4098.0" y="1289.1" class="label-village" text-anchor="start">新安</text>
+      <text x="4098.0" y="1594.9" class="label-village" text-anchor="start">涟水</text>
+      <text x="4188.0" y="501.7" class="label-village" text-anchor="start">连云港</text>
+      <text x="4188.0" y="2198.5" class="label-village" text-anchor="start">宝应</text>
+    </g>
+    <g id="town-labels">
+      <text x="144.0" y="289.9" class="label-town" text-anchor="start">考城</text>
+      <text x="234.0" y="821.5" class="label-town" text-anchor="start">睢县</text>
+      <text x="300.0" y="649.6" class="label-town" text-anchor="middle">民权</text>
+      <text x="414.0" y="1251.2" class="label-town" text-anchor="start">柘城</text>
+      <text x="506.0" y="2114.5" class="label-town" text-anchor="start">饶楼</text>
+      <text x="684.0" y="156.0" class="label-town" text-anchor="start">定陶</text>
+      <text x="636.0" y="383.8" class="label-town" text-anchor="end">曹县</text>
+      <text x="636.0" y="903.4" class="label-town" text-anchor="end">商丘</text>
+      <text x="638.0" y="2264.4" class="label-town" text-anchor="end">太和</text>
+      <text x="818.0" y="1527.0" class="label-town" text-anchor="end">亳县</text>
+      <text x="816.0" y="2532.2" class="label-town" text-anchor="end">阜阳</text>
+      <text x="954.0" y="299.8" class="label-town" text-anchor="start">城武</text>
+      <text x="1020.0" y="751.5" class="label-town" text-anchor="middle">虞城</text>
+      <text x="1110.0" y="387.8" class="label-town" text-anchor="middle">单县</text>
+      <text x="1380.0" y="917.4" class="label-town" text-anchor="middle">砀山</text>
+      <text x="1380.0" y="1377.0" class="label-town" text-anchor="middle">永城</text>
+      <text x="1542.0" y="603.7" class="label-town" text-anchor="end">丰县</text>
+      <text x="1740.0" y="917.4" class="label-town" text-anchor="middle">黄口</text>
+      <text x="1896.0" y="559.7" class="label-town" text-anchor="end">沛县</text>
+      <text x="1896.0" y="1722.8" class="label-town" text-anchor="end">宿县</text>
+      <text x="2076.0" y="162.0" class="label-town" text-anchor="end">滕县</text>
+      <text x="2218.0" y="1043.3" class="label-xuzhou" text-anchor="start">徐州</text>
+      <text x="2256.0" y="2122.5" class="label-town" text-anchor="end">固镇</text>
+      <text x="2280.0" y="2518.2" class="label-town" text-anchor="middle">蚌埠</text>
+      <text x="2480.0" y="341.8" class="label-town" text-anchor="start">枣庄</text>
+      <text x="2484.0" y="1806.7" class="label-town" text-anchor="start">灵璧</text>
+      <text x="2752.0" y="541.7" class="label-town" text-anchor="start">兰陵镇</text>
+      <text x="2844.0" y="769.5" class="label-town" text-anchor="start">邳县</text>
+      <text x="2844.0" y="1393.0" class="label-town" text-anchor="start">睢宁</text>
+      <text x="2844.0" y="1908.7" class="label-town" text-anchor="start">泗县</text>
+      <text x="3156.0" y="172.0" class="label-town" text-anchor="end">临沂</text>
+      <text x="3164.0" y="1021.3" class="label-town" text-anchor="end">新安镇</text>
+      <text x="3206.0" y="1411.0" class="label-town" text-anchor="start">宿迁</text>
+      <text x="3564.0" y="1201.2" class="label-town" text-anchor="start">沭阳</text>
+      <text x="3562.0" y="1592.9" class="label-town" text-anchor="start">泗阳</text>
+      <text x="3834.0" y="1768.8" class="label-town" text-anchor="start">淮阴</text>
+      <text x="3926.0" y="685.6" class="label-town" text-anchor="start">海州</text>
+      <text x="4012.0" y="1850.7" class="label-town" text-anchor="start">淮安</text>
+    </g>
+  </g>
+</svg>

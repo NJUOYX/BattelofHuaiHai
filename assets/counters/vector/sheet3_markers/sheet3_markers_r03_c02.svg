@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<g transform="translate(0,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#b4aa9a" stroke="#2c2a26" stroke-width="3"/>
+<path d="M32,72 L56,52 L84,70 L114,50 L144,70 L168,54" fill="none" stroke="#23201c" stroke-width="4.5" stroke-linejoin="round"/>
+<line x1="32" y1="80" x2="168" y2="80" stroke="#23201c" stroke-width="3" stroke-dasharray="10,6"/>
+<text x="100" y="128" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="900" fill="#1d1b18" text-anchor="middle">一级工事</text>
+<text x="100" y="166" font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif" font-size="30" font-weight="900" fill="#1d1b18" text-anchor="middle">03</text>
+</g>
+</svg>

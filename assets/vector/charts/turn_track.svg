@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1860 170" width="1860" height="170">
+  <defs>
+    <linearGradient id="card-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#272b32"/>
+      <stop offset="100%" stop-color="#1b1e24"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0,0)">
+    <rect x="0" y="0" width="1860" height="170" rx="8" fill="url(#card-bg)" stroke="#3e4552" stroke-width="2"/>
+    <text x="20" y="32" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="19" font-weight="800" fill="#f2efe8">回合记录条</text>
+    <rect x="20" y="48" width="134" height="102" rx="5" fill="#2c313a" stroke="#464f5e" stroke-width="1.5"/>
+    <text x="146" y="68" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15" font-weight="800" fill="#5da9e9" text-anchor="end">2D6</text>
+    <text x="87.0" y="98" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="17" font-weight="700" fill="#eceae4" text-anchor="middle">一九四八年</text>
+    <text x="87.0" y="128" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="19" font-weight="800" fill="#f4f2ec" text-anchor="middle">十一月</text>
+    <rect x="166" y="48" width="134" height="102" rx="5" fill="#2c313a" stroke="#464f5e" stroke-width="1.5"/>
+    <text x="292" y="68" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15" font-weight="800" fill="#5da9e9" text-anchor="end">1D6</text>
+    <text x="233.0" y="98" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="17" font-weight="700" fill="#eceae4" text-anchor="middle">一九四八年</text>
+    <text x="233.0" y="128" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="19" font-weight="800" fill="#f4f2ec" text-anchor="middle">十二月</text>
+    <rect x="312" y="48" width="134" height="102" rx="5" fill="#2c313a" stroke="#464f5e" stroke-width="1.5"/>
+    <text x="438" y="68" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="15" font-weight="800" fill="#5da9e9" text-anchor="end">2D6</text>
+    <text x="379.0" y="98" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="17" font-weight="700" fill="#eceae4" text-anchor="middle">一九四九年</text>
+    <text x="379.0" y="128" font-family="'Noto Serif SC', 'STSong', 'SimHei', serif" font-size="19" font-weight="800" fill="#f4f2ec" text-anchor="middle">一月</text>
+    <rect x="466" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="508.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">1</text>
+    <text x="508.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">1-2日</text>
+    <rect x="558" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="600.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">2</text>
+    <text x="600.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">3-4日</text>
+    <rect x="650" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="692.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">3</text>
+    <text x="692.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">5-6日</text>
+    <rect x="742" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="784.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">4</text>
+    <text x="784.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">7-8日</text>
+    <rect x="834" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="876.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">5</text>
+    <text x="876.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">9-10日</text>
+    <rect x="926" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="968.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">6</text>
+    <text x="968.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">11-12日</text>
+    <rect x="1018" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1060.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">7</text>
+    <text x="1060.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">13-14日</text>
+    <rect x="1110" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1152.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">8</text>
+    <text x="1152.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">15-16日</text>
+    <rect x="1202" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1244.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">9</text>
+    <text x="1244.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">17-18日</text>
+    <rect x="1294" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1336.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">10</text>
+    <text x="1336.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">19-20日</text>
+    <rect x="1386" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1428.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">11</text>
+    <text x="1428.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">21-22日</text>
+    <rect x="1478" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1520.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">12</text>
+    <text x="1520.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">23-24日</text>
+    <rect x="1570" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1612.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">13</text>
+    <text x="1612.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">25-26日</text>
+    <rect x="1662" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1704.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">14</text>
+    <text x="1704.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">27-28日</text>
+    <rect x="1754" y="48" width="84" height="102" rx="5" fill="#242830" stroke="#404856" stroke-width="1.5"/>
+    <text x="1796.0" y="96" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" font-weight="800" fill="#f2efe8" text-anchor="middle">15</text>
+    <text x="1796.0" y="130" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="13.5" fill="#adb5c2" text-anchor="middle">29-31日</text>
+  </g>
+</svg>

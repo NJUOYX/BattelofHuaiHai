@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<g transform="translate(0,0)">
+<rect x="8" y="8" width="184" height="184" rx="14" fill="#2b75b3" stroke="#183f61" stroke-width="3"/>
+<path d="M52,102 L148,54 L126,86 L138,100 L114,94 L66,114 Z" fill="#132b42"/>
+<text x="100" y="162" font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif" font-size="26" font-weight="900" fill="#f0f5fa" text-anchor="middle">空军点数</text>
+</g>
+</svg>
