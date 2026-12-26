@@ -184,3 +184,11 @@
 | T.scenarios.scen4 | hh.scenarios.scen4 | WP | I | 校验剧本 4 初设、徐蚌失利、僵持跳过行动、11/25-26 补员 +2 及胜负阈值。 | planned |
 | T.scenarios.scen56 | hh.scenarios.scen56 | WP | I | 校验剧本 5/6 树皮充饥、预备 35 军、战役/战略僵持选项及大胜判定。 | planned |
 | T.scenarios.switcher | hh.scenarios.switcher | WP | I | 校验离线包六剧本切换、独立存档槽位与跨剧本导入拦截。 | planned |
+| T.fullrules.phases | hh.fullrules.phases | WQ | I | 校验完整规则十阶段循环与解三/蒋三二选一行动。 | planned |
+| T.fullrules.fatigue | hh.fullrules.fatigue | WQ | I | 校验疲劳超素质转换、民兵免疫与永动机仅战斗加疲劳。 | planned |
+| T.fullrules.march | hh.fullrules.march | WQ | I | 校验取消蒋军素质格数限制、缓速行军、山地疲劳与行军混乱。 | planned |
+| T.fullrules.rest | hh.fullrules.rest | WQ | I | 校验完整休整优先级、敌前休整掷骰与荣升主力。 | planned |
+| T.fullrules.tactics | hh.fullrules.tactics | WQ | I | 校验夜袭、白刃肉搏与梯次攻势裁决与损失优先。 | planned |
+| T.fullrules.campaign_opts | hh.fullrules.campaign_opts | WQ | I | 校验协同、维护交通、徐剿物资转配与坦克大队补充。 | planned |
+| T.fullrules.reinforce_combat | hh.fullrules.reinforce_combat | WQ | I | 校验场外增援战斗清空入场与受阻留队。 | planned |
+| T.fullrules.ui | hh.fullrules.ui | WQ | I | 校验离线包十阶段时间线、疲劳/永动机显示、缓速与存档恢复。 | planned |

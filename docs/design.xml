@@ -544,4 +544,38 @@
       <acceptance>离线单文件可切换六套剧本，存档按剧本独立隔离并拒绝跨剧本导入，剧本 3 仍保留原槽位 huaihai.scen3.v2。</acceptance>
     </requirement>
   </capability>
+  <capability id="hh.fullrules" title="完整规则与可选条款">
+    <requirement id="hh.fullrules.phases" source="完3.0、3.42" work="WQ" test="T.fullrules.phases">
+      <statement>完整规则十阶段循环与第三行动。</statement>
+      <acceptance>开启完整规则后顺序为准备、后勤、增援、解一、蒋一、解二、蒋二、解三、蒋三、结束；解三与蒋三均支持按编制二选一（移动或转战斗）。关闭时维持八阶段。</acceptance>
+    </requirement>
+    <requirement id="hh.fullrules.fatigue" source="完4.1–4.23、8.3、10.1" work="WQ" test="T.fullrules.fatigue">
+      <statement>疲劳值累计、超素质转疲惫与永动机豁免。</statement>
+      <acceptance>普通单位疲劳超素质转疲惫、再加转失能、失能再加损一级；民兵免疫疲劳；永动机仅战斗加疲劳，移动与战术行动豁免。</acceptance>
+    </requirement>
+    <requirement id="hh.fullrules.march" source="完7.0–7.4" work="WQ" test="T.fullrules.march">
+      <statement>取消蒋军素质格数限制、缓速行军、山地疲劳与行军混乱。</statement>
+      <acceptance>完整规则下蒋军不限素质格数；缓速行军移动力 2 且不加疲劳（孤立单位强制缓速）；非沿路入山地掷 ≥4 加疲劳；开启行军混乱后蒋军道路超堆叠双方各加疲劳。</acceptance>
+    </requirement>
+    <requirement id="hh.fullrules.rest" source="完10.2–10.21、9.1" work="WQ" test="T.fullrules.rest">
+      <statement>完整休整优先级、敌前休整与荣升主力。</statement>
+      <acceptance>休整按失能→疲惫、疲惫→素质疲劳、疲3→疲1、疲2/1→0 依次恢复；敌控区内休整须掷 ≥4；增援阶段可耗 1 补员移除民兵为同格受损步兵补 1 级。</acceptance>
+    </requirement>
+    <requirement id="hh.fullrules.tactics" source="完8.21–8.23" work="WQ" test="T.fullrules.tactics">
+      <statement>夜袭、白刃肉搏与梯次攻势。</statement>
+      <acceptance>夜袭成功可指定单单位防御忽略修正、失败骰点 -1；白刃肉搏需素质 3 且掷 ≥4 双方各至少损 1（否则攻方至少损 1）；梯次攻势映射 2/3→1、4/5→6 并由主攻单位优先承损。</acceptance>
+    </requirement>
+    <requirement id="hh.fullrules.campaign_opts" source="淮1.14、1.25、1.6、1.7" work="WQ" test="T.fullrules.campaign_opts">
+      <statement>协同、维护交通、徐剿物资转配与坦克大队补充。</statement>
+      <acceptance>协同未过骰点减 X；维护交通抵消补给源敌控区；徐剿可将搭载补给转配连通兵团；蒋军装甲被歼入进度 3 逐回合左移到 0 可恢复解放军坦克大队。</acceptance>
+    </requirement>
+    <requirement id="hh.fullrules.reinforce_combat" source="完8.1" work="WQ" test="T.fullrules.reinforce_combat">
+      <statement>场外增援战斗。</statement>
+      <acceptance>增援阶段开启后允许待援单位对被敌占增援格发起临时进攻（不超单格堆叠），清空则入场否则留待援。</acceptance>
+    </requirement>
+    <requirement id="hh.fullrules.ui" source="P4、完1.0" work="WQ" test="T.fullrules.ui">
+      <statement>完整规则界面入口与持久化。</statement>
+      <acceptance>离线包支持开启完整规则及可选条款，正确显示十阶段时间线、疲劳/永动机徽标、缓速行军开关及战术选项，存档恢复保留全部设置。</acceptance>
+    </requirement>
+  </capability>
 </design>

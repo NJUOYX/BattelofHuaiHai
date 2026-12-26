@@ -1,6 +1,6 @@
 # 测试计划 · HH 0.1
 
-索引保留设计基线。WA（11 项，[M0](m0_report.md)）、WB（9 项，[M1](m1_report.md)）、WC–WF（34 项，[M2](m2_report.md)）、WG–WK（34 项，[M3](m3_report.md) / [WG](m3_wg_report.md)）、WL（7 项，[M4](m4_handoff.md)）、WM（7 项，[M5](m5_report.md)）、WN（8 项，[M6](m6_report.md)）、WO（9 项，[M7](m7_report.md)）和 WP（9 项，[M8](m8_report.md)）共 **128/128 项**已全部通过自动化测试与追溯核验。原图复核见 [M5 验收记录](m5_report.md)，最新走查见 [M8 验收记录](m8_report.md)。[用例索引](test_cases.md) 的每一行与 [XML](design.xml) 中 test 属性一一对应。
+索引保留设计基线。WA（11 项，[M0](m0_report.md)）、WB（9 项，[M1](m1_report.md)）、WC–WF（34 项，[M2](m2_report.md)）、WG–WK（34 项，[M3](m3_report.md) / [WG](m3_wg_report.md)）、WL（7 项，[M4](m4_handoff.md)）、WM（7 项，[M5](m5_report.md)）、WN（8 项，[M6](m6_report.md)）、WO（9 项，[M7](m7_report.md)）、WP（9 项，[M8](m8_report.md)）和 WQ（8 项，[M9](m9_report.md)）共 **136/136 项**已全部通过自动化测试与追溯核验。原图复核见 [M5 验收记录](m5_report.md)，最新走查见 [M9 验收记录](m9_report.md)。[用例索引](test_cases.md) 的每一行与 [XML](design.xml) 中 test 属性一一对应。
 
 ## 执行条件
 

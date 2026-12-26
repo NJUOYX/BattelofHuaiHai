@@ -2,6 +2,7 @@ import { createOpening } from './opening.mts'
 import { createField } from './field.mts'
 import { createGame } from './tactics.mts'
 import { createEvents } from './events.mts'
+import { createFullRules } from './fullrules.mts'
 import { SCENARIO_SPECS, getScenarioCalendar, evaluateScenarioVictory } from '../scenarios/catalog.mts'
 export function createCampaign(data: any, script: number[] = [], scenarioId = 'scen_3') {
   // lobster-trace: hh.release.game
@@ -24,10 +25,10 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
   } : null)
   if (!pack) throw Error('未找到剧本数据: ' + scenarioId)
   const calendar = scenarioId === 'scen_3' ? data.calendar : getScenarioCalendar(spec)
-  const phases = ['准备', '后勤', '增援', '解放军第一行动', '蒋军第一行动', '解放军第二行动', '蒋军第二行动', '结束']
+  const phases = ['准备', '后勤', '增援', '解放军第一行动', '蒋军第一行动', '解放军第二行动', '蒋军第二行动', '结束', '解放军第三行动', '蒋军第三行动']
   const army: Record<string, string> = { PLA: '解放军', KMT: '蒋军' }
   const enemy = (f: string) => (f === 'PLA' ? 'KMT' : 'PLA')
-  const side = (s: any) => ([3, 5].includes(s.phase) ? 'PLA' : [4, 6].includes(s.phase) ? 'KMT' : null)
+  const side = (s: any) => ([3, 5, 8].includes(s.phase) ? 'PLA' : [4, 6, 9].includes(s.phase) ? 'KMT' : null)
   const list = (s: any): any[] => Object.values(s.units)
   const at = (s: any, h: string) => list(s).filter(u => u.hex === h && h)
   const dir = (a: string, b: string) => Object.keys(map[a].n).find(k => map[a].n[k] === b)
@@ -115,6 +116,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
       earlyFlankUsed: false,
       reserve35Done: false,
       kmtReorgReady: [] as any[],
+      tankTrack: [] as any[],
       transportUsed: false,
       tempSupplied: [] as string[],
       skipActions: false,
@@ -168,6 +170,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
 
   function zoc(s: any, faction: string) {
     // lobster-trace: hh.release.game
+    // lobster-trace: hh.fullrules.campaign_opts
     const set = new Set<string>()
     const weight: Record<string, number> = {}
     for (const u of list(s)) if (u.hex && !u.small && u.side === faction) weight[u.hex] = (weight[u.hex] ?? 0) + u.steps
@@ -176,6 +179,11 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
         for (const [d, t] of Object.entries(map[h].n) as Array<[string, string]>) {
           if (!map[t].water && !s.forts[t] && (!map[h].river.includes(d) || hasRoadEdge(h, d))) set.add(t)
         }
+      }
+    }
+    if (s.options?.maintainTraffic && faction === 'PLA') {
+      for (const src of ['2424', '2016', '4117']) {
+        if (at(s, src).some(u => u.side === 'KMT' && !u.small)) set.delete(src)
       }
     }
     return set
@@ -324,6 +332,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
     // lobster-trace: hh.release.game
     // lobster-trace: hh.events.campaign
     // lobster-trace: hh.scenarios.scen4
+    // lobster-trace: hh.fullrules.phases
     const ct = s.date?.campaignTurn ?? s.turn
     if (s.phase === 0) {
       const baseDice = s.date?.airDice ?? (s.date?.month === '12月' ? 1 : 2)
@@ -381,6 +390,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
         }
       }
       events.onEndTurn(s)
+      full.tickTankTrack(s)
       s.tempSupplied = []; s.transportUsed = false; s.skipActions = false; s.breakoutHexes = []
       checkImmediate(s)
       if (s.outcome) return
@@ -388,19 +398,24 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
       s.turn++
       s.date = structuredClone(calendar[s.turn - 1])
     }
-    s.phase = (s.phase === 2 && s.skipActions) ? 7 : (s.phase + 1) % 8
+    if (s.phase === 2 && s.skipActions) s.phase = 7
+    else if (s.options?.fullRules && s.phase === 6) s.phase = 8
+    else if (s.phase === 8) s.phase = 9
+    else if (s.phase === 9) s.phase = 7
+    else s.phase = (s.phase + 1) % 8
     if (s.phase === 2 && spec.bonusReplacementsTurn && s.turn === spec.bonusReplacementsTurn) {
       s.replacements = Math.min(19, s.replacements + 2)
       add(s, '增援 · 11月25-26日解放军补员点数 +2')
     }
     s.rail = 2; s.combat = false; s.formations = []; s.moving = null
     for (const u of list(s)) { u.done = false; u.mp = stat(u, 'move'); u.walked = 0 }
-    if ([3, 4, 5, 6].includes(s.phase)) events.onActionStart(s, s.phase)
+    if ([3, 4, 5, 6, 8, 9].includes(s.phase)) events.onActionStart(s, s.phase)
     add(s, '进入' + phases[s.phase] + '阶段')
   }
 
   // Share the M2 action state machine while keeping scenario scoring and D4 roads.
-  const field=createField({data,list,at,side,adjacent,zoc,capacity,hasSupplyLine,check,add,roll,damage:applyStepLoss})
+  const full=createFullRules({data,map,list,at,dist,zoc,hasSupplyLine,capacity,roll,damage:applyStepLoss,check,add,cell:(f:string,c:string,r:number)=>tactics.cell(f,c,r),column:(a:number,d:number,sh=0,ft=0)=>tactics.column(a,d,sh,ft)})
+  const field=createField({data,list,at,side,adjacent,zoc,capacity,hasSupplyLine,check,add,roll,damage:applyStepLoss,addFatigue:full.addFatigue})
   const setup=createOpening({data,start,list,at,capacity,dist,zoc,roll,damage:applyStepLoss,check,add})
   const events=createEvents({data,map,list,at,adjacent,dist,zoc,hasSupplyLine,capacity,roll,damage:applyStepLoss,check,add,spec,breakdown})
   const tactics = createGame({map, units:data.units, ...data.tables},script,{
@@ -409,6 +424,10 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
     onBattleRoll:events.onBattleRoll,
     siegeBonus:events.siegeBonus,
     breakout:(s:any,attackers:any[])=>attackers.some(u=>(s.breakoutHexes??[]).includes(u.hex)),
+    addFatigue:full.addFatigue,
+    restFull:full.restFull,
+    coordination:full.checkCoordination,
+    tacticalOptions:full.applyTacticalOptions,
     add,participants,damage:applyStepLoss, roadBlocked:corridorBlocked,stackCheck:true,delay:field.delay,evade:field.evade
   })
   const {eligible, supporters, odds, routes} = tactics
@@ -436,6 +455,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
     if (u.steps <= 0) {
       u.hex = null
       events.captureAssetsCheck(s, u)
+      full.recordTankKill(s, u)
       if (u.side==='KMT' && (u.small||u.type==='hq'||u.setup.formation==='徐州剿总'||u.setup.formation==='整编')){
         s.vp.PLA++
         s.ledger.push({id:'elim:'+u.id,turn:s.turn,side:'PLA',delta:1,clause:'淮1.22'})
@@ -481,7 +501,14 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
     // lobster-trace: hh.release.game
     check(!state.outcome, 'FINISHED · 对局已结束')
     check(cmd.version === state.rev, 'STALE · 局面已更新')
-    if(state.opening)return setup.apply(state,cmd)
+    if(state.opening){
+      if(cmd.type==='toggleOption' && state.opening.stage==='KMT' && ['fullRules','coordination','maintainTraffic','xuzhouTransfer','tankReplenish','marchingChaos','reinforceCombat','tacticalOptions'].includes(cmd.key)){
+        const s=structuredClone(state);s.rev++;s.options[cmd.key]=!s.options[cmd.key]
+        add(s,'规则选项 · '+cmd.key+(s.options[cmd.key]?' 开启':' 关闭'))
+        return s
+      }
+      return setup.apply(state,cmd)
+    }
     if (state.pending) check(cmd.type === 'choose' || (state.pending.kind === 'defend' && ['defend', 'cancel'].includes(cmd.type)), 'PENDING · 请先完成裁决')
     const legacyLoss = cmd.type==='choose' && state.pending?.kind==='loss' && !state.battle?.origins
     if(!legacyLoss && ['move','rail','attack','cancel','defend','choose','combat','rest','undo'].includes(cmd.type)){
@@ -499,7 +526,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
         add(s,'空投手谕 · '+(s.options.airdroppedOrder?'开启':'关闭'))
         break
       case 'toggleOption':
-        check(s.turn===1 && ['partyAssets','campaignStalemate','strategicStalemate','assembly'].includes(cmd.key),'开局选项已锁定')
+        check(s.turn===1 && ['partyAssets','campaignStalemate','strategicStalemate','assembly','fullRules','coordination','maintainTraffic','xuzhouTransfer','tankReplenish','marchingChaos','reinforceCombat','tacticalOptions'].includes(cmd.key),'开局选项已锁定')
         s.options[cmd.key]=!s.options[cmd.key]
         if(cmd.key==='partyAssets' && pack.partyAssetsId){
           const pa=s.units[pack.partyAssetsId]
@@ -507,6 +534,10 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
           else{pa.hex=null;add(s,'已移除党产物资')}
         }
         break
+      case 'promote': full.promoteMilitia(s, cmd.militiaId, cmd.targetId); break
+      case 'transferSupply': full.transferXuzhouSupply(s, cmd.formation, cmd.amount ?? 1); break
+      case 'restoreTank': full.restorePlaTank(s, cmd.hex); break
+      case 'reinforceCombat': full.reinforceCombat(s, cmd); break
       case 'transport': events.transportDetach(s, cmd.hex); break
       case 'reorg': events.deployReorg(s, cmd); break
       case 'exitBoard': events.exitBoard(s, cmd.id); break
@@ -616,7 +647,9 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
       const u = s.units[id], base=data.units[id]
       check(u?.id===id && Number.isInteger(u.steps) && u.steps>=0 && u.steps<=base.maxSteps, '单位状态无效：'+id)
       const keepDynamic=base.setup?.formation==='整编' || (base.setup?.armyGroup==='中野'&&base.setup?.formation==='十一纵') || Object.hasOwn(pack.formationOverrides??{},id)
-      for(const key of ['name','type','side','attack','defense','maxSteps','move','quality','range','support','sprite','small','independent','setup','parentCode']) u[key]=base[key]
+      for(const key of ['name','type','side','attack','defense','maxSteps','move','quality','range','support','sprite','small','independent','setup','parentCode','perpetual']) u[key]=base[key]
+      u.fatigue = u.fatigue ?? 0
+      check(Number.isInteger(u.fatigue) && u.fatigue >= 0 && u.fatigue <= 4, '疲劳值无效：' + id)
       if(!keepDynamic)u.formation=base.formation
       if (u.hex !== null && (!Object.hasOwn(map,u.hex)||map[u.hex].water)) throw Error('格号无效：' + id + '@' + u.hex)
     }
@@ -627,6 +660,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
     check(Array.isArray(s.log)&&Array.isArray(s.ledger)&&Array.isArray(s.formations)&&Array.isArray(s.broken),'存档记录不完整')
     field.migrate(s)
     s.kmtReorgReady=Array.isArray(s.kmtReorgReady)?s.kmtReorgReady:[]
+    s.tankTrack=Array.isArray(s.tankTrack)?s.tankTrack:[]
     s.wavesDone=Array.isArray(s.wavesDone)?s.wavesDone:[]
     s.tempSupplied=Array.isArray(s.tempSupplied)?s.tempSupplied:[]
     s.breakoutHexes=Array.isArray(s.breakoutHexes)?s.breakoutHexes:[]
@@ -638,7 +672,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
     check(s.forts && s.control && s.supply && s.supplyMax && s.events && s.options,'存档缺少战役数据')
     check(typeof s.options.airdroppedOrder==='boolean','空投手谕选项无效')
     if(s.opening)setup.validate(s)
-    else if(s.options.assembly!==undefined)check(s.cursor>=5,'缺少开局记录')
+    else if(spec.hasOpening && s.options.assembly!==undefined)check(s.cursor>=5,'缺少开局记录')
     if(s.options.assembly!==undefined)check(typeof s.options.assembly==='boolean','组建完毕选项无效')
     if(s.assemblyRemoved)check(s.options.assembly&&Array.isArray(s.assemblyRemoved)&&!s.queue.bengbu.length,'蚌埠移除记录冲突')
     const p=s.pending
@@ -665,7 +699,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
     return s
   }
 
-  return { scenarioId, spec, pack, opening:setup.opening,setup,field,events, cell:tactics.cell, start, apply, restore, routes, odds, eligible, supporters, selectHex, phases, army, side, enemy, stat, list, at, dist, zoc, breakdown }
+  return { scenarioId, spec, pack, opening:setup.opening,setup,field,events,full, cell:tactics.cell, start, apply, restore, routes, odds, eligible, supporters, selectHex, phases, army, side, enemy, stat, list, at, dist, zoc, breakdown }
 }
 
 export function exportSave(state: any) {

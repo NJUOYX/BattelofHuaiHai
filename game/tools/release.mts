@@ -175,6 +175,7 @@ export function buildScenario3Data() {
       independent, parentCode: u.parentCode, type: u.unitType, small: u.smallScale,
       ...(u.unitType==='militia'?{mode:'G'}:{}),
       steps: u.steps, maxSteps: u.steps,
+      perpetual: !!u.perpetual, fatigue: 0,
       attack: gun ? 0 : (u.attack ?? u.defense ?? 0), defense: gun ? 0 : (u.defense ?? 0),
       support: gun ? u.attack : u.special === 'gold_support' ? 1 : 0,
       range: u.cmdRange ?? 3, quality: u.quality ?? 2, move: u.move ?? 0, mp: u.move ?? 0,
@@ -243,7 +244,7 @@ export function buildRelease() {
   const webpUri = (p: string) => 'data:image/webp;base64,' + readFileSync(new URL('../' + p, import.meta.url)).toString('base64')
 
   const data = buildScenario3Data()
-  const campaignSrc = stripTypeScriptTypes(['../scenarios/scen_3','../scenarios/catalog','actions','field','opening','events','campaign']
+  const campaignSrc = stripTypeScriptTypes(['../scenarios/scen_3','../scenarios/catalog','actions','field','opening','events','fullrules','campaign']
     .map(name=>read('core/'+name+'.mts').replace(/^import .*$/gm,'')).join('\n'))
     .replace(/^export (function|const) /gm, '$1 ')
     .replace(/[ \t]+$/gm, '')

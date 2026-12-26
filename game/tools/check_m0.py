@@ -32,12 +32,14 @@ scopes = {
     'WO': ['WO'],
     'M8': ['WP'],
     'WP': ['WP'],
+    'M9': ['WQ'],
+    'WQ': ['WQ'],
     'M6': ['WN'],
     'WN': ['WN'],
     'M5': ['WM'],
     'WM': ['WM'],
     'M4': ['WL'],
-    'ALL': ['WA', 'WB', 'WC', 'WD', 'WE', 'WF', 'WG', 'WH', 'WJ', 'WK', 'WL', 'WM', 'WN', 'WO', 'WP'],
+    'ALL': ['WA', 'WB', 'WC', 'WD', 'WE', 'WF', 'WG', 'WH', 'WJ', 'WK', 'WL', 'WM', 'WN', 'WO', 'WP', 'WQ'],
 }
 
 # (strict_sources, optional_sources, test_globs)
@@ -54,6 +56,7 @@ package_files = {
     'WK': (['game/core/outcome.mts'], [], ['game/tests/unit/outcome.test.mts']),
     'WO': (['game/core/opening.mts'], ['game/core/campaign.mts','game/tools/release.mts','game/ui/release.js'], ['game/tests/integration/opening.test.mts']),
     'WP': (['game/core/events.mts', 'game/scenarios/catalog.mts'], ['game/core/campaign.mts', 'game/core/tactics.mts', 'game/tools/release.mts', 'game/ui/release.js'], ['game/tests/integration/scenarios.test.mts']),
+    'WQ': (['game/core/fullrules.mts'], ['game/core/campaign.mts', 'game/core/tactics.mts', 'game/core/field.mts', 'game/tools/release.mts', 'game/ui/release.js'], ['game/tests/integration/fullrules.test.mts']),
     'WN': ([], ['game/core/campaign.mts','game/ui/release.js'], ['game/tests/integration/play.test.mts']),
     'WM': (['game/core/field.mts'], ['game/core/campaign.mts','game/ui/release.js'], ['game/tests/integration/field.test.mts']),
     'WL': (['game/core/campaign.mts', 'game/tools/release.mts'], ['game/ui/release.js'], ['game/tests/integration/release.test.mts']),
@@ -124,7 +127,7 @@ for pkg in target_works:
 # Keep strict single-package behavior for WA/WB, allow sibling M2 IDs in shared files.
 for pkg in target_works:
     s_globs, o_globs, t_globs = package_files[pkg]
-    allowed_works = {'WC', 'WD', 'WE', 'WF', 'WP'} if pkg in {'WC', 'WD', 'WE', 'WF'} else {'WC', 'WD', 'WE', 'WF', 'WL', 'WM', 'WN', 'WO', 'WP'} if pkg == 'WP' else {'WL', 'WM', 'WN', 'WO', 'WP'} if pkg in {'WL', 'WM', 'WN', 'WO'} else {pkg}
+    allowed_works = {'WC', 'WD', 'WE', 'WF', 'WP', 'WQ'} if pkg in {'WC', 'WD', 'WE', 'WF'} else {'WC', 'WD', 'WE', 'WF', 'WL', 'WM', 'WN', 'WO', 'WP', 'WQ'} if pkg in {'WP', 'WQ'} else {'WL', 'WM', 'WN', 'WO', 'WP', 'WQ'} if pkg in {'WL', 'WM', 'WN', 'WO'} else {pkg}
     allowed_ids = {rid: meta for rid, meta in all_reqs.items() if meta[0] in allowed_works}
     for src_globs, strict in [(s_globs, True), (o_globs, False)]:
         if not src_globs:

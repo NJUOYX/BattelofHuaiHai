@@ -229,6 +229,11 @@ test('T.scenarios.scen56', () => {
 
 test('T.scenarios.switcher', () => {
   // lobster-trace: hh.scenarios.switcher
+  for (const sid of ['scen_1', 'scen_2', 'scen_3', 'scen_4', 'scen_5', 'scen_6']) {
+    const gx = createCampaign(d, [], sid)
+    const sx = gx.start(1)
+    assert.equal(gx.restore(exportSave(sx)).scenarioId, sid, sid + ' roundtrip save/restore')
+  }
   const g1 = createCampaign(d, [], 'scen_1')
   const g3 = createCampaign(d, [], 'scen_3')
   const raw1 = exportSave(g1.start(1))

@@ -160,10 +160,10 @@ const data={"units":{"A":{"id":"A","code":"SHEET1_PLA_R02C07","name":"二纵 4 �
 // Plain TypeScript module, also embedded without imports in the offline build.
 function createGame(data,script=[],hooks={}){
   // lobster-trace: hh.turn.order
-  const map=data.map, phases=['准备','后勤','增援','解放军第一行动','蒋军第一行动','解放军第二行动','蒋军第二行动','结束']
+  const map=data.map, phases=['准备','后勤','增援','解放军第一行动','蒋军第一行动','解放军第二行动','蒋军第二行动','结束','解放军第三行动','蒋军第三行动']
   const army={PLA:'解放军',KMT:'蒋军'}
   const enemy=f=>f==='PLA'?'KMT':'PLA'
-  const side=s=>[3,5].includes(s.phase)?'PLA':[4,6].includes(s.phase)?'KMT':null
+  const side=s=>[3,5,8].includes(s.phase)?'PLA':[4,6,9].includes(s.phase)?'KMT':null
   const list=s=>Object.values(s.units)
   const at=(s,h)=>list(s).filter(u=>u.hex===h && h)
   const dir=(a,b)=>Object.keys(map[a].n).find(k=>map[a].n[k]===b)
@@ -274,28 +274,31 @@ function createGame(data,script=[],hooks={}){
     if(u.side==='PLA'&&!heavy)return {cost:base+2,dice:0}
     return {cost:extra,dice:heavy?2:1,retry:engineer}
   }
-  const limit=u=>u.side==='KMT'&&!armor(u)&&u.type!=='cavalry'?u.quality:Infinity
+  const limit=(u,s)=>s?.options?.fullRules?Infinity:(u.side==='KMT'&&!armor(u)&&u.type!=='cavalry'?u.quality:Infinity)
 
-  function routes(s,id,rail=false){
+  function routes(s,id,rail=false,slow=false){
     // lobster-trace: hh.move.quality
     // lobster-trace: hh.move.stop
     // lobster-trace: hh.move.chain
     // lobster-trace: hh.move.water
     // lobster-trace: hh.move.rail
+    // lobster-trace: hh.fullrules.march
     const u=s.units[id],result={}
     try{eligible(s,u,'move')}catch{return result}
     if(s.pending)return result
+    const forceSlow=!!(s.options?.fullRules&&u.isolated)
+    const maxMp=(slow||forceSlow)?Math.min(u.mp,2):u.mp
     const z=zoc(s,enemy(u.side)),queue=[{h:u.hex,path:[],cost:0}],best=new Map()
     // Keep both spent points and number of cells. They are different constraints.
     while(queue.length){
       const item=queue.shift()
-      if(!rail && item.path.length+u.walked>=limit(u))continue
+      if(!rail && item.path.length+u.walked>=limit(u,s))continue
       for(const h of adjacent(item.h)){
         if(h===u.hex||item.path.includes(h))continue
         const e=step(s,u,item.h,h,z,rail)
         if(!e)continue
         const cost=item.cost+e.cost,path=[...item.path,h]
-        if(cost>u.mp || (!rail && item.cost>=u.mp))continue
+        if(cost>maxMp || (!rail && item.cost>=maxMp))continue
         const record={h,path,cost,dice:e.dice,stop:z.has(h)}
         const old=result[h]
         if(!old || (old.dice&&!e.dice) || old.dice===e.dice && old.cost>cost)result[h]=record
@@ -318,7 +321,7 @@ function createGame(data,script=[],hooks={}){
       u.mp=0;u.done=true;add(s,'渡河失败，留在 '+u.hex)
     }else{
       u.hex=to;u.mp-=total;u.walked++
-      u.done=u.mp===0||u.walked>=limit(u)||zoc(s,enemy(u.side)).has(to)
+      u.done=u.mp===0||u.walked>=limit(u,s)||zoc(s,enemy(u.side)).has(to)
       add(s,'渡河成功，进入 '+to)
     }
     occupy(s,u)
@@ -330,9 +333,12 @@ function createGame(data,script=[],hooks={}){
     // lobster-trace: hh.move.bridge
     // lobster-trace: hh.move.rail
     // lobster-trace: hh.move.town
+    // lobster-trace: hh.fullrules.march
     const u=s.units[c.id],rail=c.type==='rail'
+    const isSlow=!!(c.slow||(s.options?.fullRules&&u.isolated))
     eligible(s,u,'move')
     check(Array.isArray(c.path)&&c.path.length&&new Set(c.path).size===c.path.length,'路线无效')
+    if(isSlow)u.mp=Math.min(u.mp,2)
     const z=zoc(s,enemy(u.side)),origin=u.hex
     if(hooks.stackCheck&&s.forts[origin]&&adjacent(origin).some(h=>at(s,h).some(v=>v.side==='PLA'&&!v.small))){
       delete s.forts[origin];add(s,origin+' 临敌移动，移除工事')
@@ -342,22 +348,38 @@ function createGame(data,script=[],hooks={}){
     const key=u.independent?u.id:u.formation
     if(!s.formations.includes(key))s.formations.push(key)
     for(const [i,h] of c.path.entries()){
-      const e=step(s,u,u.hex,h,z,rail)
-      check(e && !u.done && (rail || u.mp>0&&u.walked<limit(u)&&e.cost<=u.mp),'路线、堆叠或行动额度不合法')
+      const fromHex=u.hex, d=dir(fromHex,h)
+      const e=step(s,u,fromHex,h,z,rail)
+      check(e && !u.done && (rail || u.mp>0&&u.walked<limit(u,s)&&e.cost<=u.mp),'路线、堆叠或行动额度不合法')
       if(e.dice){
         check(i===c.path.length-1,'渡河判定须单独确认')
         finishCross(s,u,h,e.cost,e.retry,e.dice)
+        if(!rail&&!isSlow)hooks.addFatigue?.(s,u,1,'move')
         return
+      }
+      if(s.options?.marchingChaos && u.side==='KMT' && d && road(fromHex,d)){
+        const occ=at(s,h).filter(v=>v.side==='KMT'&&v.id!==u.id)
+        const normalAfter=occ.reduce((n,v)=>n+(v.small?0:v.steps),0)+(u.small?0:u.steps)
+        const smallAfter=occ.filter(v=>v.small).length+(u.small?1:0)
+        if(occ.length&&(normalAfter>6||smallAfter>3)){
+          hooks.addFatigue?.(s,u,1,'move')
+          for(const v of occ)hooks.addFatigue?.(s,v,1,'move')
+        }
       }
       u.hex=h
       hooks.onEnter?.(s,u,h)
       if(!rail){
+        if(!isSlow && s.options?.fullRules && map[h].terrain==='mountain' && d && !road(fromHex,d)){
+          const mr=roll(s)
+          if(mr>=4){add(s,u.name+' 非沿路入山地骰 '+mr+'，疲劳 +1');hooks.addFatigue?.(s,u,1,'mountain')}
+        }
         u.mp-=e.cost;u.walked++
-        u.done=z.has(h)||u.mp===0||u.walked>=limit(u)
+        u.done=z.has(h)||u.mp===0||u.walked>=limit(u,s)
       }
     }
     if(rail){s.rail-=u.steps;u.done=true;u.mp=0}
-    add(s,u.name+(rail?' 铁运 ':' 移动 ')+[origin,...c.path].join(' → ')+'，余力 '+u.mp)
+    else if(!isSlow)hooks.addFatigue?.(s,u,1,'move')
+    add(s,u.name+(rail?' 铁运 ':isSlow?' 缓速 ':' 移动 ')+[origin,...c.path].join(' → ')+'，余力 '+u.mp)
     occupy(s,u)
   }
 
@@ -468,6 +490,7 @@ function createGame(data,script=[],hooks={}){
     if(hooks.delay?.(s,u,e))return
     if(e.disorganize)u.status=2
     else if(e.fatigue){
+      if(s.options?.fullRules&&hooks.addFatigue){hooks.addFatigue(s,u,1,'combat');return}
       if(u.status===2)damage(s,u)
       else u.status++
     }
@@ -497,6 +520,9 @@ function createGame(data,script=[],hooks={}){
       const job=b.queue[0], us=alive(job.ids)
       if(!us.length){b.queue.shift();continue}
       if(job.remaining){
+        if(job.leadId&&s.units[job.leadId]?.hex){
+          damage(s,s.units[job.leadId]);job.remaining--;continue
+        }
         const rank=u=>u.steps*100+b.power[u.id]
         const max=Math.max(...us.map(rank)), choices=us.filter(u=>rank(u)===max)
         if(choices.length>1){
@@ -560,15 +586,20 @@ function createGame(data,script=[],hooks={}){
     if(p.air)s.air-=2
     for(const id of p.supports)s.units[id].spent=true
     for(const id of ids)s.units[id].done=true
-    const raw=roll(s),die=Math.max(1,Math.min(7,raw+p.modifier)),r=cell(f,p.column,die)
+    const coordMod=hooks.coordination?.(s,ids.map(k=>s.units[k]))??0
+    const raw=roll(s)
+    const tac=hooks.tacticalOptions?.(s,{...p,attackers:ids},off,raw)??{die:raw,mod:0,minAtkLoss:0,minDefLoss:0,isolatedDefenders:null,leadId:null,clearShifts:false}
+    const die=Math.max(1,Math.min(7,tac.die+(tac.clearShifts?0:p.modifier)+coordMod+tac.mod)),r=cell(f,p.column,die)
+    const defList=tac.isolatedDefenders??p.defenders
     hooks.onBattleRoll?.(s,f,raw,!!p.fort)
     s.last={...p,raw,roll:die,result:r.raw,to,side:f}
-    const participants=hooks.participants?.(s,ids,p.defenders)??''
+    const participants=hooks.participants?.(s,ids,defList)??''
     add(s,army[f]+'攻 '+to+' · '+p.attack+' 对 '+p.defense+' · '+p.column+' · 骰 '+raw+' → '+die+' · '+r.raw+' '+p.reasons.join('，')+participants)
-    s.battle={...p,to,side:f,attackers:ids,origins:ids.map(k=>s.units[k].hex),retreat:r.defender.retreat,
-      before:p.defenders.reduce((n,id)=>n+s.units[id].steps,0),queue:[
-        {ids,remaining:r.attacker.loss,effect:r.attacker},
-        {ids:p.defenders,remaining:r.defender.loss,effect:r.defender}]}
+    s.battle={...p,defenders:defList,to,side:f,attackers:ids,origins:ids.map(k=>s.units[k].hex),retreat:r.defender.retreat,
+      before:defList.reduce((n,id)=>n+s.units[id].steps,0),queue:[
+        {ids,leadId:tac.leadId,remaining:Math.max(r.attacker.loss,tac.minAtkLoss),effect:r.attacker},
+        {ids:defList,remaining:Math.max(r.defender.loss,tac.minDefLoss),effect:r.defender}]}
+    if(s.options?.fullRules&&hooks.addFatigue)for(const id of ids)if(s.units[id].hex)hooks.addFatigue(s,s.units[id],1,'combat')
     settle(s)
   }
   function choose(s,value){
@@ -619,15 +650,19 @@ function createGame(data,script=[],hooks={}){
       case 'move':case 'rail':march(s,c);break
       case 'rest':{
         const u=s.units[c.id]
+        if(s.options?.fullRules&&hooks.restFull){
+          check(u?.hex && !u.isolated && u.side===side(s)&& !u.done && !u.walked && !s.broken.includes(u.formation),'不能休整')
+          hooks.restFull(s,u);break
+        }
         check(u?.hex && !u.isolated && u.side===side(s)&& !u.done && !u.walked && u.status>0&&!s.broken.includes(u.formation)&&!zoc(s,enemy(u.side)).has(u.hex),'不能休整')
         u.status--;u.done=true;add(s,u.name+' 休整一级');break
       }
       case 'combat':
-        check(side(s)==='PLA'&&!s.combat)
+        check([3,5,8,9].includes(s.phase)&&!s.combat)
         s.combat=true;add(s,'进入战斗，不能再移动');break
       case 'attack':{
-        const {ids,to,armor=[],support=[],air=false}=c
-        const off=structuredClone({armor,support,air})
+        const {ids,to,armor=[],support=[],air=false,nightRaid=false,nightTarget=null,melee=false,echelon=false,leadId=null}=c
+        const off=structuredClone({armor,support,air,nightRaid,nightTarget,melee,echelon,leadId})
         odds(s,ids,to,off)
         s.combat=true
         s.pending={kind:'defend',ids:[...ids],to,off,side:enemy(side(s))}

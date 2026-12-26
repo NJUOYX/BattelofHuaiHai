@@ -3,7 +3,7 @@ import { resolvePoliticalOffensive, toggleMilitiaMode, resolveSweepMilitia } fro
 // Campaign functions mutate only an already cloned transaction.
 export function createField(ctx:any) {
   // lobster-trace: hh.field.panel
-  const {data,list,at,side,adjacent,zoc,capacity,hasSupplyLine,check,add,roll,damage}=ctx
+  const {data,list,at,side,adjacent,zoc,capacity,hasSupplyLine,check,add,roll,damage,addFatigue}=ctx
   const map=data.map
   const on=(s:any)=>list(s).filter((u:any)=>u.hex)
   const model=(u:any)=>({...u,faction:u.side,unitType:u.type})
@@ -111,7 +111,11 @@ export function createField(ctx:any) {
       s.replacements=r.state.replacements
       v.status=next.status
       while(v.steps>next.steps)damage(s,v)
-      add(s,u.formation+' 政攻 '+v.name+' · 骰 '+raw+' → '+r.die+' · '+(r.surrendered?'投诚 '+r.surrendered:r.cell.fatigue?'疲惫':'无效果'))
+      if(r.surrendered)add(s,u.formation+' 政攻 '+v.name+' · 骰 '+raw+' → '+r.die+' · 投诚 '+r.surrendered)
+      else if(r.cell.fatigue){
+        if(s.options?.fullRules&&addFatigue)addFatigue(s,v,1,'combat')
+        add(s,u.formation+' 政攻 '+v.name+' · 骰 '+raw+' → '+r.die+' · 疲惫')
+      }else add(s,u.formation+' 政攻 '+v.name+' · 骰 '+raw+' → '+r.die+' · 无效果')
       return
     }
     if(s.moving&&s.moving!==u.id)s.units[s.moving].done=true
@@ -131,7 +135,8 @@ export function createField(ctx:any) {
       if(c.type==='build')s.forts[c.to]=(s.forts[c.to]??0)+1
       else delete s.forts[u.hex]
       if(u.type!=='militia'){
-        if(u.status===2)damage(s,u)
+        if(s.options?.fullRules&&addFatigue)addFatigue(s,u,1,'fort')
+        else if(u.status===2)damage(s,u)
         else u.status++
       }
     }
