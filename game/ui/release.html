@@ -17,8 +17,8 @@
   <option value="human" selected>同机双人</option>
   <option value="cpu_kmt">执红打电脑（蒋军）</option>
   <option value="cpu_pla">执蓝打电脑（解放军）</option>
- </select><span class="version">M17</span>
- <nav><button id="sound" aria-label="音效设置">音效</button><button id="report">战报</button><button id="help">规则说明</button><button id="undo">撤销</button><button id="slots">存档槽</button><button id="load">导入存档</button><button id="save">导出存档</button><button id="reset">新局</button></nav>
+ </select><span class="version">M28</span>
+ <nav><button id="tutorial">新手教程</button><button id="hallBtn">指挥部</button><button id="careerBtn">档案</button><button id="archiveBtn">百科</button><button id="filmBtn">纪实</button><button id="sound" aria-label="音效设置">音效</button><button id="review">复盘</button><button id="report">战报</button><button id="help">规则说明</button><button id="undo">撤销</button><button id="slots">存档槽</button><button id="load">导入存档</button><button id="save">导出存档</button><button id="reset">新局</button></nav>
  <input type="file" accept=".json" hidden id="file">
 </header>
 <div id="timeline"><b id="round"></b><ol id="steps"></ol></div>
@@ -26,8 +26,8 @@
   <section class="map" aria-label="六角地图">
    <svg id="board" role="group" aria-label="淮海战役地图">
     <defs id="spriteDefs"></defs>
-    <image href="BOARD_URI" width="4380" height="2642"/>
-    <g id="intel" pointer-events="none"></g><g id="cueHalos" pointer-events="none" aria-hidden="true"></g><g id="overlay"></g><g id="badges" pointer-events="none"></g><g id="tracePath" pointer-events="none"></g><g id="trails" pointer-events="none" aria-hidden="true"></g>
+    <image href="BOARD_URI" id="reviewMap" width="4380" height="2642"/>
+    <g id="intel" pointer-events="none"></g><g id="cueHalos" pointer-events="none" aria-hidden="true"></g><g id="overlay"></g><g id="badges" pointer-events="none"></g><g id="tracePath" pointer-events="none"></g><g id="trails" pointer-events="none" aria-hidden="true"></g><g id="entDecor" pointer-events="none" aria-hidden="true"></g>
    </svg>
    <div class="bar"><button id="layers" aria-expanded="false">图层</button><button id="miniToggle" aria-expanded="false">鹰眼</button><select id="showLevel" aria-label="演出详略"><option value="brief">简洁</option><option value="normal" selected>标准</option><option value="detail">详细</option></select><button id="zones" aria-pressed="false">控制区</button><button id="focusXuzhou">徐州</button><button id="focusNz">碾庄集</button><button id="full">全图</button>
     <form id="finder" role="search"><input id="query" type="search" placeholder="格号或地名" aria-label="格号或地名" maxlength="32" autocomplete="off"><button>定位</button></form>
@@ -42,6 +42,7 @@
     <div aria-live="polite"><strong id="cueTitle"></strong><div id="stages"></div><div id="cueText"></div></div>
     <div class="cueTools"><button id="skipScene" hidden>跳过</button><button id="cuePrev" aria-label="上一条行动">‹</button><button id="cueReplay">重播</button><button id="cueNext" aria-label="下一条行动">›</button><button id="cueFollow">跟随开</button><button id="cueClose" aria-label="隐藏行动标记">×</button></div>
    </section>
+   <div id="momentCue" hidden aria-live="polite"></div>
    <div class="legend"><i></i>解放军<i></i>蒋军<span id="loc">徐州　2310</span></div>
    <div class="zoom"><button id="cueOpen" hidden>回看</button><button id="minus" aria-label="缩小">−</button><button id="fit">归位</button><button id="plus" aria-label="放大">＋</button></div>
   </section>
@@ -59,6 +60,36 @@
     <button id="saveState"></button>
   </aside>
 </main>
+<dialog id="lesson" aria-label="新手教程 · 五关演练">
+ <div class="teachHead"><strong id="lessonName">邳县初战</strong><span>剧本 3 · 独立演练　固定教学骰　不影响原局</span><button id="lessonReset">重新练习</button><button id="lessonExit">退出教程</button></div>
+ <div class="courseBar" role="group" aria-label="选择课程"><button id="course0">01 邳县初战</button><button id="course1">02 部署</button><button id="course2">03 补给</button><button id="course3">04 包围</button><button id="course4">05 增援</button></div>
+ <div id="lessonBody"></div>
+ <div class="teachFoot"><span id="lessonTip" role="status"></span><span>右键或 Esc 取消预选，无预选时退出</span></div>
+</dialog>
+<dialog id="revDialog" aria-label="战役复盘">
+ <div class="revHead"><div><strong>战役复盘</strong>　<span id="revTitle"></span><small id="revScope"></small></div><button id="revExport">导出战果</button><button id="revClose">关闭</button></div>
+ <div class="revGrid">
+  <div class="revField">
+   <div class="revBar"><select id="revFormation" aria-label="兵团路线"></select><button id="revZoom">跟随行动</button><span>数字为同格兵力步数 · 色块为控制区 · 旗为重镇</span></div>
+   <svg id="revBoard" viewBox="0 0 4380 2642" aria-label="历史局面"><use href="#reviewMap"/><g id="revInk"></g></svg>
+   <div id="revStamp"></div>
+  </div>
+  <div class="revData">
+   <strong>累计损失</strong>　<small>补员不冲抵</small>
+   <div id="revStats"></div>
+   <svg id="revCurve" viewBox="0 0 300 98" aria-label="累计损失曲线"></svg>
+   <small>起点至当前记录末尾 · 竖线为播放位置</small>
+   <hr><strong>战役事件</strong>
+   <select id="revBattle" aria-label="定位战斗"></select>
+   <select id="revCity" aria-label="重镇易手"></select>
+   <small>最近战斗汇总 · 解放军 / 蒋军</small>
+   <div id="revDetail"></div>
+  </div>
+ </div>
+ <div class="revBar revFoot"><select id="revTurn" aria-label="回合"></select><button id="revFirst">起点</button><button id="revPrev">上一步</button><button id="revPlay" class="primary">播放</button><button id="revNext">下一步</button><button id="revLast">末尾</button><input id="revSlider" aria-label="复盘进度" type="range" min="0"><select id="revSpeed" aria-label="播放速度"><option value="2400">慢速</option><option value="1200" selected>正常</option><option value="400">快速</option></select></div>
+</dialog>
+<dialog id="hallDialog" aria-label="指挥部大厅"></dialog>
+<dialog id="entDialog" aria-label="战役档案与娱乐增强"></dialog>
 <dialog id="modal"><button class="close" id="close" aria-label="关闭">×</button><div id="body"></div></dialog>
 <script>/*GAME*/</script>
 </html>

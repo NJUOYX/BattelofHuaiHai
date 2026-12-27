@@ -4,6 +4,7 @@ import { runInNewContext } from 'node:vm'
 import { buildScenario3Data, buildRelease } from '../../tools/release.mts'
 import { createCampaign, exportSave } from '../../core/campaign.mts'
 
+import { reviewIndex, reviewFrame } from '../../core/history.mts'
 const d=buildScenario3Data(),g=createCampaign(d,[4])
 const script=buildRelease().match(/<script>([\s\S]*?)<\/script>/)![1]
 const apply=(s:any,type:string,args:any={})=>g.apply(s,{...args,type,version:s.rev})
@@ -473,4 +474,252 @@ test('T.pointer.pending',()=>{
   r.right();r.right()
   assert.doesNotMatch(r.el('action').innerHTML,/confirmHex/)
   assert.equal(r.raw(),exportSave(retreat))
+})
+
+test('T.review.record',()=>{
+  // lobster-trace: hh.review.record
+  const s=moving();s.units[guard].hex='2310'
+  const t=boot(s);t.tap('2809');t.click('group:'+ids[1]);t.tap('2808');t.click('move')
+  const after=g.restore(t.raw())
+  assert.equal(after.review.frames.length,3)
+  const saved=exportSave(after)
+  assert.throws(()=>apply(after,'move',{id:ids[0],path:['2424']}))
+  assert.equal(exportSave(after),saved)
+  const undone=apply(after,'undo')
+  assert.equal(undone.review.frames.length,2)
+  assert.equal(undone.units[ids[1]].hex,'2809')
+  assert.equal(undone.units[ids[0]].hex,'2808')
+  assert.equal(after.review.frames.length,3)
+})
+test('T.review.persist',()=>{
+  // lobster-trace: hh.review.persist
+  const old=moving();old.rev=39
+  const s=apply(old,'move',{id:ids[0],path:['2808']})
+  assert.equal(s.review.start,39)
+  assert.deepEqual(g.restore(exportSave(s)).review,s.review)
+  const bad=structuredClone(s);bad.review.frames[1].units[0][1]='9999'
+  assert.throws(()=>g.restore(exportSave(bad)),/复盘/)
+  const t=boot(s);t.el('review').onclick()
+  assert.match(t.el('revScope').textContent,/接续/)
+  t.el('revClose').onclick()
+  t.el('slots').onclick();t.el('write1').onclick()
+  assert.deepEqual(JSON.parse([...t.storage.values()].find(v=>v.includes('schemaVersion'))!).state.review,s.review)
+  const mode=t.el('opponentMode');mode.value='cpu_kmt';mode.onchange()
+  assert.deepEqual(JSON.parse(t.storage.get('huaihai.cpu.scen3.v1')!).state.review,s.review)
+})
+test('T.review.timeline',()=>{
+  // lobster-trace: hh.review.timeline
+  const s=g.start(12);s.phase=7
+  const after=apply(s,'next'),t=boot(after),raw=t.raw()
+  t.el('review').onclick();assert.equal(t.el('revDialog').open,true)
+  t.el('revTurn').value='1';t.el('revTurn').onchange()
+  assert.equal(Number(t.el('revSlider').value),0)
+  t.el('revPlay').onclick();assert.equal(t.el('revPlay').textContent,'暂停')
+  t.el('revNext').onclick();assert.equal(t.el('revPlay').textContent,'播放')
+  assert.match(t.el('revStamp').textContent,/第 2 回合/)
+  t.el('revPlay').onclick();t.esc()
+  assert.equal(t.el('revDialog').open,false)
+  assert.equal(t.raw(),raw)
+})
+test('T.review.map',()=>{
+  // lobster-trace: hh.review.map
+  const s=moving();s.units[guard].hex='2310'
+  const route=g.routes(s,ids[0])['2807']
+  const after=apply(s,'move',{id:ids[0],path:route.path})
+  const ix=reviewIndex(after,d.map)
+  assert.equal(reviewFrame(ix,0).units[ids[0]].hex,'2809')
+  assert.equal(reviewFrame(ix,1).units[ids[0]].hex,'2807')
+  assert.deepEqual(ix.paths[0].path,['2809',...route.path])
+  const t=boot(after);t.el('review').onclick()
+  assert.match(t.el('revInk').innerHTML,/polyline/)
+  assert.doesNotMatch(t.el('revInk').innerHTML,/polygon/)
+  t.el('revFormation').value='KMT:'+s.units[guard].formation;t.el('revFormation').onchange()
+  assert.doesNotMatch(t.el('revInk').innerHTML,/polyline/)
+  t.el('revFirst').onclick()
+  assert.match(t.el('revInk').innerHTML,/data-hex="2809"/)
+  assert.match(t.el('revInk').innerHTML,/polygon/)
+})
+test('T.review.loss',()=>{
+  // lobster-trace: hh.review.loss
+  const s=apply(apply(apply(battle(),'attack',{ids,to:'2810'}),'defend'),'choose',{value:ids[0]})
+  const ix=reviewIndex(s,d.map)
+  assert.deepEqual(ix.turns[0].loss,[1,1])
+  const next=structuredClone(s);next.phase=2;next.pending=null;next.battle=null;next.replacements=2
+  const healed=apply(next,'repair',{id:ids[0]})
+  assert.deepEqual(reviewIndex(healed,d.map).turns[0].loss,[1,1])
+  const reserve=g.start(13);reserve.phase=2;reserve.options.fullRules=true;reserve.replacements=1
+  const m=g.list(reserve).find(u=>u.type==='militia'&&u.hex)
+  const p=g.list(reserve).find(u=>u.hex&&u.side==='PLA'&&u.type==='infantry'&&u.maxSteps===2)
+  p.steps=1;m.hex=p.hex
+  const promoted=apply(reserve,'promote',{militiaId:m.id,targetId:p.id})
+  assert.deepEqual(reviewIndex(promoted,d.map).totals.at(-1),[0,0])
+  const border=g.start(14);border.phase=6;border.events.huaiheRetreat=true
+  border.units[guard].hex='4610'
+  const exited=apply(border,'exitBoard',{id:guard})
+  assert.deepEqual(reviewIndex(exited,d.map).totals.at(-1),[0,0])
+  const t=boot(s);t.el('review').onclick()
+  assert.equal((t.el('revCurve').innerHTML.match(/polyline/g)||[]).length,2)
+})
+test('T.review.battle',()=>{
+  // lobster-trace: hh.review.battle
+  const attack=apply(battle(),'attack',{ids,to:'2810'})
+  assert.equal(reviewIndex(apply(attack,'cancel'),d.map).battles.length,0)
+  const loss=apply(attack,'defend')
+  const settled=apply(apply(loss,'choose',{value:ids[0]}),'choose',{value:'2811'})
+  const ix=reviewIndex(settled,d.map)
+  assert.equal(ix.battles.length,1)
+  assert.deepEqual(ix.battles[0].loss,[1,1])
+  assert.equal(ix.battles[0].roll,4)
+  assert.match(ix.battles[0].follow.join(' '),/2811/)
+  const t=boot(settled);t.el('review').onclick()
+  t.el('revBattle').value='2';t.el('revBattle').onchange()
+  assert.match(t.el('revStamp').textContent,/2810/)
+})
+test('T.review.report',async()=>{
+  // lobster-trace: hh.review.report
+  const s=moving();s.units[guard].hex='2310';s.units[ids[0]].hex='2324'
+  const after=apply(s,'move',{id:ids[0],path:['2424']})
+  const ix=reviewIndex(after,d.map)
+  assert.equal(ix.cities.at(-1).hex,'2424')
+  const t=boot(after),raw=t.raw()
+  t.el('review').onclick();t.el('revExport').onclick()
+  const txt=await t.download()!.text()
+  t.el('revCity').value='1';t.el('revCity').onchange()
+  assert.match(t.el('revStamp').textContent,/2424/)
+  assert.match(txt,/解放军占领蚌埠/);assert.match(txt,/第 1 回合.*胜利点/)
+  assert.match(txt,/解放军获胜/);assert.match(txt,/蚌埠/);assert.match(txt,/累计损失/)
+  assert.equal(t.raw(),raw)
+})
+const lesson=()=>{
+  const t=boot(apply(battle(),'attack',{ids,to:'2810'}))
+  const original=t.raw(),store=[...t.storage]
+  const action=(...keys:string[])=>{
+    for(const key of keys){
+      const panel=t.el('lessonBody')
+      assert.ok(panel.innerHTML.includes('data-lesson="'+key+'"'),key)
+      panel.onclick({target:{closest:()=>({dataset:{lesson:key}})}})
+    }
+  }
+  t.el('tutorial').onclick()
+  return {...t,action,original,store,body:()=>t.el('lessonBody').innerHTML}
+}
+test('T.lesson.sandbox',()=>{
+  // lobster-trace: hh.lesson.sandbox
+  const t=lesson()
+  assert.equal(t.el('lesson').open,true)
+  t.action('3009','3007','move')
+  t.el('lessonReset').onclick()
+  assert.match(t.body(),/选择七纵/)
+  t.esc()
+  assert.equal(t.el('lesson').open,false)
+  assert.equal(t.raw(),t.original)
+  assert.deepEqual([...t.storage],t.store)
+})
+test('T.lesson.march',()=>{
+  // lobster-trace: hh.lesson.march
+  const t=lesson()
+  t.action('2810')
+  assert.match(t.el('lessonTip').textContent,/七纵/)
+  t.action('3009','3007');t.right()
+  assert.doesNotMatch(t.body(),/data-lesson="move"/)
+  t.esc();t.action('3009','3007','move')
+  assert.match(t.body(),/邳县已占领/)
+  assert.match(t.body(),/剩余 2/)
+})
+test('T.lesson.battle',()=>{
+  // lobster-trace: hh.lesson.battle
+  const t=lesson()
+  t.action('3009','3007','move','combat','2810','a')
+  t.esc()
+  t.action('2810','b','a')
+  assert.match(t.body(),/6 对 3/)
+  t.action('attack','defend')
+  assert.match(t.body(),/1\/1_/)
+  assert.match(t.body(),/各损失 1 步/)
+})
+test('T.lesson.finish',()=>{
+  // lobster-trace: hh.lesson.finish
+  for(const [loss,advance] of [['a','b'],['b','a']]){
+    const t=lesson()
+    t.action('3009','3007','move','combat','2810','a','b','attack','defend',loss,'2811','retreat',advance,'skip','next','wrong')
+    assert.match(t.el('lessonTip').textContent,/移动/)
+    t.action('right')
+    assert.match(t.body(),/演练完成/)
+    assert.match(t.body(),/2810/)
+    t.el('lessonExit').onclick()
+    assert.equal(t.raw(),t.original)
+    assert.deepEqual([...t.storage],t.store)
+  }
+})
+test('T.training.courses',()=>{
+  // lobster-trace: hh.training.courses
+  const t=lesson()
+  t.action('3009')
+  for(const i of [1,2,3,4,0])t.el('course'+i).onclick()
+  assert.match(t.body(),/选择七纵/)
+  t.el('course1').onclick()
+  t.action('2809')
+  t.el('lessonReset').onclick()
+  t.action('2809');t.right();t.action('2809')
+  t.el('lessonExit').onclick()
+  assert.equal(t.raw(),t.original)
+  assert.deepEqual([...t.storage],t.store)
+})
+test('T.training.deploy',()=>{
+  // lobster-trace: hh.training.deploy
+  for(const k of ['loss0','loss1']){
+    const t=lesson();t.el('course1').onclick()
+    t.action('2809','pick','2910');t.esc()
+    t.action('2910','place','seal')
+    assert.match(t.body(),/4 · 3 · 3 · 3/)
+    t.action(k,'2905')
+    assert.match(t.body(),/14 \/ 15/)
+    t.action('3007','finishDeploy','correct')
+    assert.match(t.body(),/准备阶段/)
+    assert.match(t.body(),/15 \/ 15/)
+    assert.match(t.body(),/邳县已标记/)
+    t.action('continue')
+    assert.match(t.body(),/空投/)
+  }
+})
+test('T.training.supply',()=>{
+  // lobster-trace: hh.training.supply
+  const t=lesson();t.el('course2').onclick()
+  t.action('2809','pass')
+  assert.match(t.body(),/部队孤立/)
+  t.action('retry','drop')
+  assert.match(t.body(),/库存 1/)
+  t.action('next','wrong')
+  assert.ok(t.el('lessonTip').textContent)
+  t.action('correct')
+  assert.match(t.body(),/库存 0/)
+  assert.match(t.body(),/空军 1/)
+  assert.match(t.body(),/部队有补给/)
+})
+test('T.training.ring',()=>{
+  // lobster-trace: hh.training.ring
+  const t=lesson();t.el('course3').onclick()
+  t.action('2809','check')
+  assert.match(t.body(),/未被围/)
+  t.action('retry','2807','2808','move','settle','correct')
+  assert.match(t.body(),/第 2 回合被围/)
+  assert.match(t.body(),/指挥部有补给/)
+  assert.equal(t.raw(),t.original)
+})
+test('T.training.reserve',()=>{
+  // lobster-trace: hh.training.reserve
+  for(const key of ['unit0','unit1']){
+    const t=lesson();t.el('course4').onclick()
+    t.action('pool',key,'2424','wave')
+    assert.match(t.body(),/补员 6/)
+    assert.match(t.body(),/蚌埠待援 15 枚.*已入场 2424/)
+    assert.match(t.body(),key==='unit0'?/103\/39/:/147\/39/)
+    t.action('2305','repair')
+    assert.match(t.body(),/补员 4/)
+    assert.match(t.body(),/兵力 2 \/ 2/)
+    t.action('next','correct')
+    assert.match(t.body(),/第一行动/)
+    assert.equal(t.raw(),t.original)
+    assert.deepEqual([...t.storage],t.store)
+  }
 })

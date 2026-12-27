@@ -263,7 +263,7 @@ export function buildRelease() {
   const { catalog } = loadCatalog()
   if (!catalog) throw new Error('共享数据未通过 M0 校验')
   const data = buildScenario3Data()
-  const campaignSrc = stripTypeScriptTypes(['../scenarios/scen_3','../scenarios/catalog','actions','field','opening','events','fullrules','campaign','../ai/owner','../ai/legal','../ai/evaluate','../ai/strategy','../ai/planner']
+  const campaignSrc = stripTypeScriptTypes(['../scenarios/scen_3','../scenarios/catalog','actions','field','opening','events','fullrules','history','campaign','../ai/owner','../ai/legal','../ai/evaluate','../ai/strategy','../ai/planner','../ent/moments','../ent/medals','../ent/career','../ent/honours','../ent/archive','../ent/contrast','../ent/film','../ent/ambience','../ent/hall','../ent/collection']
     .map(name=>read('core/'+name+'.mts').replace(/^import .*$/gm,'')).join('\n'))
     .replace(/^export (function|const) /gm, '$1 ')
     .replace(/[ \t]+$/gm, '')
@@ -280,6 +280,7 @@ export function buildRelease() {
     read('core/tactics.mts').replace(/^export function /gm,'function '),
     campaignSrc,
     'window.campaignApi={createCampaign,exportSave,importSave,safeImportSave,createCampaignStorage,SCENARIO_SPECS,STRATEGY_VERSION,resolveOwner,createSessionState,makeToken,checkToken,canSubmit,publicView,stateFingerprint,createCpuEnvelope,parseCpuEnvelope,createCpuStorage,planDecision,planBaselineB0,runAiLoop};',
+    'window.entApi={entSafeCall,entDefaultSettings,entLoadSettings,entSaveSettings,entNextMatchId,entFreezeSnapshot,entCreateBus,entObserveCommit,entExtractStepFacts,entDetectSupplyMoments,entDetectBattleMoments,entMergePrimaryCard,entCreateBranchTracker,entMedalCatalog,entEvaluateMedals,entCommitMedals,entBuildMedalGallery,entRatingConfigs,entEvaluateGrade,entEmptyProfile,entLoadProfile,entRegisterEndgame,entSummarizeCareer,entExportProfile,entImportProfile,entBuildUnitService,entAggregateBattleCredits,entComputeHonourBoards,entArchiveCatalog,entValidateArchive,entLookupArchive,entTurnDateToIsoRange,entDateBriefing,entCompareDateIntervals,entCompareTimeline,entBuildContrastLayers,entBuildContrastSummary,entPickFilmHighlights,entCreateFilmPlan,entRenderKeepsake,entExportShareReplay,entImportShareReplay,entDefaultAmbience,entLoadAmbience,entSaveAmbience,entCreateAmbienceMixer,entMeasurePerfStats,entResolveLaunch,entHallEntries,entChallengeCatalog,entEvaluateChallenges,entTrackUndoChallenge,entCreateCollectionStore,entCompareRecords,entPrepareRematch};',
     'window.campaignData=campaignData;',
     'const soundBank=' + JSON.stringify(sounds) + ';',
     read('ui/sound.js'),
@@ -287,7 +288,14 @@ export function buildRelease() {
     read('ui/atlas.js'),
     read('ui/cinema.js'),
     read('ui/command.js'),
+    read('ui/review.js'),
+    read('ui/training.js'),
+    read('ui/lesson.js'),
     read('ui/opponent.js'),
+    read('ui/moments.js'),
+    read('ui/ambience.js'),
+    read('ui/hall.js'),
+    read('ui/collection.js'),
     uiSrc,
   ].join('\n')
 

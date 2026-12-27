@@ -36,7 +36,7 @@ function bootRelease(){
         if(s.pending&&playback.following())focusDecision()
         if(type==='move')hex=s.units[args.id]?.hex??hex
         id=null;opt={};rail=false;slow=false;to=null;ids=[];ranges={}
-        sync();present(before,type,args,opponent.speed());return true
+        sync();present(before,type,args,opponent.speed());entObserve(before,s,{...args,type},true);return true
       }catch(e){note(e.message);return false}
     },
     onSync:sync,onRender:render,onNote:t=>note(t),
@@ -197,8 +197,21 @@ function bootRelease(){
     render()
   }
   $('cancelAction').onclick=cancelAction
-  document.oncontextmenu=e=>{e.preventDefault();cancelAction()}
+  document.oncontextmenu=e=>{
+    e.preventDefault()
+    if($('lesson').open)return lesson.cancel()
+    if(entPanels?.isOpen())entPanels.close()
+    else if(hallUI?.isOpen())hallUI.close()
+    else if(momentsUI?.isVisible())momentsUI.close()
+    else if($('revDialog').open)review.close()
+    else cancelAction()
+  }
   document.onkeydown=e=>{
+    if($('lesson').open){if(e.key==='Escape'){e.preventDefault();lesson.cancel()}return}
+    if(entPanels?.isOpen()){if(e.key==='Escape'){e.preventDefault();entPanels.close()}return}
+    if(hallUI?.isOpen()){if(e.key==='Escape'){e.preventDefault();hallUI.close()}return}
+    if(momentsUI?.isVisible()&&e.key==='Escape'&&!$('revDialog').open&&!$('modal').open){e.preventDefault();momentsUI.close();return}
+    if($('revDialog').open){if(e.key==='Escape'){e.preventDefault();review.close()}return}
     if(e.key===' '&&!e.isComposing&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
       if(e.target?.closest?.('input,select,textarea,button,[contenteditable]')||['INPUT','SELECT','TEXTAREA','BUTTON'].includes(e.target?.tagName)||$('modal').open||opponent.isCpuTurn()||s.opening||s.pending||s.outcome||!g.side(s)||to||opt.members?.length||drag)return
       e.preventDefault()
@@ -266,7 +279,7 @@ function bootRelease(){
       if(type!=='move'||s.units[id]?.done||args.members?.length||s.outcome)id=null
       opt={};rail=false;slow=false
       to=null;ids=[];ranges={}
-      sync();present(before,type,args);render()
+      sync();present(before,type,args);entObserve(before,s,{...args,type},false);render()
       if(opponent)opponent.onAfterHumanAction()
       $('panel').scrollTop=0
     }catch(e){playSound("error");note(e.message)}
@@ -297,14 +310,15 @@ function bootRelease(){
     const tags=[u.type==='militia'?(u.mode==='M'?'地方武装':'民团'):'',u.perpetual&&s.options?.fullRules?'永':'',s.options?.fullRules&&u.fatigue?'疲'+u.fatigue:'',u.done?'已动':'',u.isolated?'孤立':'',u.status===2?'失能':u.status?'疲惫':'',u.backPending?'背面待核':''].filter(Boolean)
     return btn(key+':'+u.id,thumb(u)+'<span>'+esc(u.name)+' · '+u.hex+'<small>兵 '+u.steps+' 攻 '+g.stat(u,'attack')+' 防 '+g.stat(u,'defense')+' 移 '+u.mp+(tags.length?' · '+tags.join('/'):'')+'</small></span>','unit'+(on?' on':''),dis)
   }
+  const outcomeReasons={vp:'比较双方胜利点',liquidation_20:'清算达到 20 点',bengbu_captured:'解放军占领蚌埠',empty_board:'对方已无在场部队',all_isolated:'对方部队全部孤立',liquidation_reroll:'终局清算判定',main_force_phobia:'主力恐惧症'}
   function renderOutcome(){
     const bd=s.outcome.breakdown
-    const reasons={vp:'比较双方胜利点',liquidation_20:'清算达到 20 点',bengbu_captured:'解放军占领蚌埠',empty_board:'对方已无在场部队',all_isolated:'对方部队全部孤立',liquidation_reroll:'终局清算判定',main_force_phobia:'主力恐惧症'}
+    const reasons=outcomeReasons
     const title=s.outcome.label||(s.outcome.winner==='DRAW'?'平局':g.army[s.outcome.winner]+'获胜')
     return '<div class="outcome-box"><h3>终局结算：'+esc(title)+'</h3><p>胜因：'+esc(reasons[s.outcome.reason]||s.outcome.reason)+'（'+esc(s.outcome.clause)+'）</p>'+
       '<p>解放军 VP：<b>'+s.vp.PLA+'</b>　蒋军 VP：<b>'+s.vp.KMT+'</b>　清算点数：<b>'+s.liquidation+'</b></p>'+
       '<p>重镇奖励：'+bd.townBonus+'（徐州 '+bd.xuzhou+' + 其他有效重镇 '+bd.validTowns+' 座，每 4 座计 1 分）</p>'+
-      '<p>记录笔数：'+bd.ledgerCount+'。本局已冻结，可导出战报存档或开启新局。</p></div>'
+      '<p>记录笔数：'+bd.ledgerCount+'。本局已冻结，可导出战报存档或开启新局。</p>'+btn('review','战役复盘与战果','primary')+' '+btn('openCareer','战绩与评价')+' '+btn('openFilm','战役纪实')+'</div>'
   }
   function candidates(h){
     // lobster-trace: hh.release.engage
@@ -674,6 +688,7 @@ function bootRelease(){
     if(pin)layer+='<circle class="pin-ring" cx="'+map[pin].x+'" cy="'+map[pin].y+'" r="46"/>'
     if(to&&ranges[to])layer+='<polyline fill="none" stroke="#215547" stroke-width="5" stroke-dasharray="9 6" points="'+[hex,...ranges[to].path].map(h=>map[h].x+','+map[h].y).join(' ')+'"/>'
     $('overlay').innerHTML=layer
+    try{sceneDecor?.draw(s,entSettings)}catch{}
   }
   function selectMapHex(h){
     // lobster-trace: hh.session.retreat
@@ -711,6 +726,9 @@ function bootRelease(){
     if(!permitted(key)||e.target.closest('[data-action]').disabled)return
     const [cmd,k,dest]=key.split(':')
     if(['unit','focus','join','target','reservePick','pickFort'].includes(cmd))playSound('pick')
+    if(cmd==='review')return review.open()
+    if(cmd==='openCareer')return entPanels?.openView('career')
+    if(cmd==='openFilm')return entPanels?.openView('film')
     if(cmd==='strikeList'){opt.strikes=!opt.strikes;render();return}
     if(cmd==='group'){
       const members=opt.members||[]
@@ -908,9 +926,95 @@ function bootRelease(){
     '<h3>增援与补员</h3><p>展开已到达的波次，点地图选择增援格。开启增援战斗后，敌占增援格会列出可参战单位。勾选后确认进攻，受阻的参战单位下回合可再尝试。完整规则下，民兵与受损步兵同格可消耗 1 点补员荣升主力。</p>'+
     '<h3>结束与续局</h3><p>'+esc(g.spec.victoryText)+'。换设备或开新局前可导出存档。</p>'+
     (g.spec.hasOpening?'<p>蒋军先调整预设，再交给解放军。点击驻军卡部署，选择第六、八兵团部队可与同兵团等兵力待援单位交换。红框为占领标记。第 63 军背面数值待核。</p>':''))
+  const lesson=createLesson({$,map,esc,thumb,opponent,playSound})
+  const review=createReview({$,game:()=>g,state:()=>s,map,esc,color,poly,opponent,label,outcomeReasons})
+  $('review').onclick=review.open
+  // --- E19-E28 optional read-only entertainment layer (isolated via entSafeCall) ---
+  // Guard entStore so single-slot mock storages can never have rule saves overwritten by ent keys.
+  const entStore={
+    getItem:k=>{
+      try{
+        const v=rawStore.getItem(k)
+        if(typeof v==='string'&&k.startsWith('huaihai.ent.')&&(v.includes('"schemaVersion":2')||v.includes('"scenarioId":')))return null
+        return v
+      }catch{return null}
+    },
+    setItem:(k,v)=>{
+      try{
+        const cur=rawStore.getItem(k)
+        if(typeof cur==='string'&&k.startsWith('huaihai.ent.')&&(cur.includes('"schemaVersion":2')||cur.includes('"scenarioId":')))return
+        rawStore.setItem(k,v)
+      }catch{}
+    }
+  }
+  const entApi=window.entApi
+  let entSettings=entApi?entApi.entLoadSettings(entStore):{enabled:false}
+  let entProfile=entApi?entApi.entLoadProfile(entStore):null
+  const entBus=entApi?entApi.entCreateBus({enabled:entSettings.enabled,cues:entSettings.cues,onWarn:m=>note(m)}):null
+  const entBranch=entApi?entApi.entCreateBranchTracker(entStore):null
+  const entAmbience=entApi?entApi.entCreateAmbienceMixer(entStore,{onWarn:m=>note(m)}):null
+  const entCollection=entApi?entApi.entCreateCollectionStore(entStore):null
+  const sceneDecor=typeof createSceneDecor==='function'?createSceneDecor({$,map,esc}):null
+  const momentsUI=typeof createMomentsUI==='function'?createMomentsUI({$,esc,onLocate:h=>locate(h),onOpenDetails:()=>entPanels?.openView('honours')}):null
+  const entPanels=typeof createEntPanelsUI==='function'?createEntPanelsUI({
+    $,esc,getGame:()=>g,getState:()=>s,getBranch:()=>entBranch?.getCurrent()||{facts:[],moments:[],hadUndo:false},
+    getProfile:()=>entProfile,getSettings:()=>entSettings,
+    saveSettings:patch=>{
+      const r=entApi.entSaveSettings(entStore,patch)
+      entSettings=r.settings
+      entBus?.setEnabled(entSettings.enabled)
+      momentsUI?.setEnabled(entSettings.enabled&&entSettings.cues)
+      try{sceneDecor?.draw(s,entSettings)}catch{}
+      return entSettings
+    },
+    getAmbience:()=>entAmbience,getCollection:()=>entCollection,
+    onOpenReview:()=>review.open(),onLocateHex:h=>locate(h),onNote:t=>note(t),
+    onSettingsChanged:next=>{entSettings=next;render()}
+  }):null
+  const hallUI=typeof createHallUI==='function'?createHallUI({
+    $,esc,getSettings:()=>entSettings,opponent,
+    onOpenView:v=>entPanels?.openView(v),
+    onContinue:sl=>{loadScenario(sl.scenarioId)},
+    onNewGame:()=>$('reset')?.click(),
+    onNote:t=>note(t)
+  }):null
+  if(entBus&&entBranch){
+    entBus.subscribe((before,after,cmd,meta)=>{
+      if(!entSettings.enabled)return
+      const res=entBranch.recordStep(map,before,after,cmd,meta)
+      if(res?.undone){momentsUI?.clear();return}
+      if(res?.merged&&entSettings.cues)momentsUI?.show(res.merged,!!after?.pending)
+      else momentsUI?.flushIfIdle(!!after?.pending)
+      if(after?.outcome&&entSettings.career&&meta.source==='live'){
+        const br=entBranch.getCurrent()
+        const seat=opponent?.isActive()?(opponent.owner()==='finished'?null:'PLA'):'PLA'
+        if(seat){
+          const grade=entApi.entEvaluateGrade(after.scenarioId,seat,br,after,map)
+          const mc=entApi.entCommitMedals(entProfile,br,{seat,scenarioId:after.scenarioId,outcome:after.outcome,turn:after.turn,maxTurns:after.maxTurns,vp:after.vp,finalControl:after.control})
+          const reg=entApi.entRegisterEndgame(entStore,{matchId:br.matchId,seat,scenarioId:after.scenarioId,outcome:after.outcome,vp:after.vp,grade:grade.grade,gradeScore:grade.total,ratingVersion:grade.ratingVersion,activeMs:br.activeMs,newlyUnlockedMedals:mc.newlyUnlocked,counters:mc.profile.counters,source:'live'})
+          if(reg?.ok&&reg.profile)entProfile=reg.profile
+        }
+      }
+    })
+  }
+  function entObserve(before,after,cmd,isAi){
+    if(!entApi||!entBus||!entSettings.enabled)return
+    entApi.entSafeCall('observe',()=>entApi.entObserveCommit(entBus,before,after,cmd,{source:'live',isAi}),null,m=>note(m))
+  }
+  if($('hallBtn'))$('hallBtn').onclick=()=>{
+    const info=entApi?entApi.entResolveLaunch(entSettings,rawStore):{validSlots:[],brokenSlots:[],warning:''}
+    hallUI?.open(info)
+  }
+  if($('careerBtn'))$('careerBtn').onclick=()=>entPanels?.openView('career')
+  if($('archiveBtn'))$('archiveBtn').onclick=()=>entPanels?.openView('archive')
+  if($('filmBtn'))$('filmBtn').onclick=()=>entPanels?.openView('film')
   window.onresize=view
   focusDecision()
   opponent?.renderPanel()
   render()
+  if(entApi&&entSettings.enabled&&entSettings.hall&&entSettings.showHallOnLaunch){
+    const info=entApi.entResolveLaunch(entSettings,rawStore)
+    hallUI?.open(info)
+  }
 }
 bootRelease()

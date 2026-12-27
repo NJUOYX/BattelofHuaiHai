@@ -300,7 +300,7 @@ export function createFullRules(ctx: any) {
     if(cleared)delete s.forts[to]
     attackers.forEach((u,i)=>finishReserve(s,waves[i],u,cleared?to:undefined))
     add(s,cleared?'增援战斗清空 '+to+'，幸存待援部队进场':'增援战斗未清空 '+to+'，幸存部队留待援池')
-    return { cleared, column: col, roll: raw, result: outcome.raw }
+    return { cleared, attack:atkPow, defense:defPow, column: col, roll: raw, result: outcome.raw }
   }
 
   return {

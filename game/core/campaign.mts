@@ -1,3 +1,4 @@
+import { recordReview, validateReview } from './history.mts'
 import { createOpening } from './opening.mts'
 import { createField } from './field.mts'
 import { createGame } from './tactics.mts'
@@ -498,7 +499,16 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
     checkImmediate(s)
   }
 
-  function apply(state: any, cmd: any) {
+  function apply(state:any,cmd:any){
+    // lobster-trace: hh.review.record
+    // Keep the journal outside the engine's deep clones and single-step undo snapshot.
+    const {review,...position}=state
+    const extra:any={}
+    const next=resolveCommand(position,cmd,extra)
+    return recordReview(state,next,cmd,extra)
+  }
+
+  function resolveCommand(state: any, cmd: any, extra:any) {
     // lobster-trace: hh.session.order
     // lobster-trace: hh.release.game
     check(!state.outcome, 'FINISHED · 对局已结束')
@@ -540,7 +550,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
       case 'transferSupply': full.transferXuzhouSupply(s, cmd.formation, cmd.amount ?? 1); break
       case 'restoreTank': full.restorePlaTank(s, cmd.hex); break
       case 'reserveRest': full.reserveRest(s,cmd.id); break
-      case 'reinforceCombat': full.reinforceCombat(s, cmd); break
+      case 'reinforceCombat': extra.reserve=full.reinforceCombat(s, cmd); break
       case 'transport': events.transportDetach(s, cmd.hex); break
       case 'reorg': events.deployReorg(s, cmd); break
       case 'exitBoard': events.exitBoard(s, cmd.id); break
@@ -680,6 +690,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
         }
       }
     }
+    validateReview(s,map)
     if(s.undo){
       check(!p&&!s.undo.undo&&s.cursor===s.undo.cursor&&s.phase===s.undo.phase&&s.turn===s.undo.turn,'撤销状态无效')
       s.undo=restore(JSON.stringify(s.undo))

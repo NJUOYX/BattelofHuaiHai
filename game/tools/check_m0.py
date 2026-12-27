@@ -40,6 +40,21 @@ scopes = {
     'WX': ['WX'],
     'M16': ['WY'],
     'WY': ['WY'],
+    'M18': ['WZ'],
+    'WZ': ['WZ'],
+    'E19': ['E19'], 'M19': ['E19'],
+    'E20': ['E20'], 'M20': ['E20'],
+    'E21': ['E21'], 'M21': ['E21'],
+    'E22': ['E22'], 'M22': ['E22'],
+    'E23': ['E23'], 'M23': ['E23'],
+    'E24': ['E24'], 'M24': ['E24'],
+    'E25': ['E25'], 'M25': ['E25'],
+    'E26': ['E26'], 'M26': ['E26'],
+    'E27': ['E27'], 'M27': ['E27'],
+    'E28': ['E28'], 'M28': ['E28'],
+    'P0': ['E19', 'E20', 'E21', 'E22'],
+    'P1': ['E23', 'E24', 'E25', 'E26', 'E27'],
+    'P2': ['E28'],
     'M13': ['WU'],
     'WU': ['WU'],
     'M12': ['WT'],
@@ -60,7 +75,8 @@ scopes = {
     'M5': ['WM'],
     'WM': ['WM'],
     'M4': ['WL'],
-    'ALL': ['WA', 'WB', 'WC', 'WD', 'WE', 'WF', 'WG', 'WH', 'WJ', 'WK', 'WL', 'WM', 'WN', 'WO', 'WP', 'WQ', 'WR', 'WS', 'WT', 'A1', 'A2', 'A3', 'A4', 'WU', 'WV', 'WW', 'WX', 'WY'],
+    'TR': ['TR'],
+    'ALL': ['WA', 'WB', 'WC', 'WD', 'WE', 'WF', 'WG', 'WH', 'WJ', 'WK', 'WL', 'WM', 'WN', 'WO', 'WP', 'WQ', 'WR', 'WS', 'WT', 'A1', 'A2', 'A3', 'A4', 'WU', 'WV', 'WW', 'WX', 'WY', 'WZ', 'E19', 'E20', 'E21', 'E22', 'E23', 'E24', 'E25', 'E26', 'E27', 'E28', 'TR'],
 }
 
 # (strict_sources, optional_sources, test_globs)
@@ -85,6 +101,18 @@ package_files = {
     'WW': (['game/ui/cinema.js'], ['game/ui/release.js'], ['game/tests/integration/play.test.mts']),
     'WX': (['game/ui/command.js'], ['game/ui/release.js'], ['game/tests/integration/play.test.mts']),
     'WY': (['game/ai/strategy.mts'], ['game/ui/opponent.js','game/ai/planner.mts'], ['game/tests/integration/ai.test.mts']),
+    'WZ': (['game/ui/review.js','game/core/history.mts'], ['game/ui/release.js','game/core/campaign.mts'], ['game/tests/integration/play.test.mts']),
+    'E19': (['game/ent/moments.mts', 'game/ui/moments.js'], ['game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/moments.test.mts']),
+    'E20': (['game/ent/medals.mts'], ['game/ui/collection.js', 'game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/medals_career.test.mts']),
+    'E21': (['game/ent/career.mts'], ['game/ui/collection.js', 'game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/medals_career.test.mts']),
+    'E22': (['game/ent/honours.mts'], ['game/ui/collection.js', 'game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/medals_career.test.mts']),
+    'E23': (['game/ent/archive.mts'], ['game/ui/collection.js', 'game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/history_film.test.mts']),
+    'E24': (['game/ent/contrast.mts'], ['game/ui/collection.js', 'game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/history_film.test.mts']),
+    'E25': (['game/ent/film.mts'], ['game/ui/collection.js', 'game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/history_film.test.mts']),
+    'E26': (['game/ent/ambience.mts', 'game/ui/ambience.js'], ['game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/ambience_hall_collection.test.mts']),
+    'E27': (['game/ent/hall.mts', 'game/ui/hall.js'], ['game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/ambience_hall_collection.test.mts']),
+    'E28': (['game/ent/collection.mts', 'game/ui/collection.js'], ['game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/ambience_hall_collection.test.mts']),
+    'TR': (['game/ui/lesson.js','game/ui/training.js'], [], ['game/tests/integration/play.test.mts']),
     'WU': (['game/ui/playback.js'], ['game/ui/release.js', 'game/ui/opponent.js'], ['game/tests/integration/playback.test.mts']),
     'A4': ([], ['game/ai/planner.mts', 'game/ai/evaluate.mts'], ['game/tests/integration/ai.test.mts']),
     'WS': (['game/ui/sound.js'], ['game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/sound.test.mts']),
@@ -160,7 +188,12 @@ for pkg in target_works:
 # Keep strict single-package behavior for WA/WB, allow sibling M2 IDs in shared files.
 for pkg in target_works:
     s_globs, o_globs, t_globs = package_files[pkg]
-    allowed_works = {'WC', 'WD', 'WE', 'WF', 'WP', 'WQ', 'WR', 'WS', 'WT'} if pkg in {'WC', 'WD', 'WE', 'WF'} else {'WC', 'WD', 'WE', 'WF', 'WL', 'WM', 'WN', 'WO', 'WP', 'WQ', 'WR', 'WS', 'WT', 'A1', 'A2', 'A3', 'A4', 'WU', 'WV', 'WW', 'WX', 'WY'} if pkg in {'WP', 'WQ', 'WR', 'WS', 'WT', 'A1', 'A2', 'A3', 'A4', 'WU', 'WV', 'WW', 'WX', 'WY'} else {'WL', 'WM', 'WN', 'WO', 'WP', 'WQ', 'WR', 'WS', 'WT', 'A1', 'A2', 'A3', 'A4', 'WU', 'WV', 'WW', 'WX', 'WY'} if pkg in {'WL', 'WM', 'WN', 'WO'} else {pkg}
+    all_ent = {'E19', 'E20', 'E21', 'E22', 'E23', 'E24', 'E25', 'E26', 'E27', 'E28'}
+    allowed_works = {'WC', 'WD', 'WE', 'WF', 'WP', 'WQ', 'WR', 'WS', 'WT'} if pkg in {'WC', 'WD', 'WE', 'WF'} else ({'WC', 'WD', 'WE', 'WF', 'WL', 'WM', 'WN', 'WO', 'WP', 'WQ', 'WR', 'WS', 'WT', 'A1', 'A2', 'A3', 'A4', 'WU', 'WV', 'WW', 'WX', 'WY', 'WZ'} | all_ent) if pkg in ({'WP', 'WQ', 'WR', 'WS', 'WT', 'A1', 'A2', 'A3', 'A4', 'WU', 'WV', 'WW', 'WX', 'WY', 'WZ'} | all_ent) else {'WL', 'WM', 'WN', 'WO', 'WP', 'WQ', 'WR', 'WS', 'WT', 'A1', 'A2', 'A3', 'A4', 'WU', 'WV', 'WW', 'WX', 'WY', 'WZ'} if pkg in {'WL', 'WM', 'WN', 'WO'} else {pkg}
+    if 'game/core/campaign.mts' in s_globs + o_globs:
+        allowed_works.add('WZ')
+    if 'game/tests/integration/play.test.mts' in t_globs:
+        allowed_works.update({'TR','WN','WT','WV','WW','WX','WZ'})
     allowed_ids = {rid: meta for rid, meta in all_reqs.items() if meta[0] in allowed_works}
     for src_globs, strict in [(s_globs, True), (o_globs, False)]:
         if not src_globs:

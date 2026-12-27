@@ -237,3 +237,116 @@
 | T.strategy.maneuver | hh.strategy.maneuver | WY | I | 前一单位行军后其他编制仍能机动，远端决定性目标不会被廉价短路线挤掉。 | planned |
 | T.strategy.response | hh.strategy.response | WY | I | 困难档考虑敌方有效支援与反击威胁，选择合法应对且不读取未来骰点。 | planned |
 | T.strategy.levels | hh.strategy.levels | WY | I | 切换难度不改变局面，读档保留难度，旧档默认普通，换边对局验证推进。 | planned |
+| T.review.record | hh.review.record | WZ | I | 两方及编组共用记录，拒绝命令不入史，撤销只回退对应动作。 | planned |
+| T.review.persist | hh.review.persist | WZ | I | 重载保持时间线，旧档从接续点开始，损坏历史拒绝导入。 | planned |
+| T.review.timeline | hh.review.timeline | WZ | I | 可定位首末帧与指定回合，关闭停止播放，不改变棋盘和骰序。 | planned |
+| T.review.map | hh.review.map | WZ | I | 对照移动前后位置、可见战线、筛选路线与重镇易手，保留中间格。 | planned |
+| T.review.loss | hh.review.loss | WZ | I | 分损以实际扣减计，补员不抵销，排除非伤亡撤离和荣升。 | planned |
+| T.review.battle | hh.review.battle | WZ | I | 合并连续裁决，不将取消进攻计为战斗，可定位战斗及城市变化。 | planned |
+| T.review.report | hh.review.report | WZ | I | 核对胜负原因、累计损失、逐回合战果、城市变化和得分，旧档提示统计范围。 | planned |
+
+## M19 重大战果与战场事件
+
+| 用例 | 需求 | 包 | 层 | 输入与步骤 | 状态 |
+|---|---|---|---|---|---|
+| T.moments.rules | hh.moments.rules | E19 | I | 六剧本各放一段固定命令，含无效输入、待决选择和终局。 | planned |
+| T.moments.ai | hh.moments.ai | E19 | I | 剧本 3 分别操控红蓝，动画中跳过、暂停、切换详略。 | planned |
+| T.moments.facts | hh.moments.facts | E19 | C | 投递未决攻击、取消、完整分损链及缺少参战方的旧帧。 | planned |
+| T.moments.supply | hh.moments.supply | E19 | U | 固定有出口、封闭、局部失联、内出、外援及原因未知六组快照。 | planned |
+| T.moments.battle | hh.moments.battle | E19 | U | 对照重镇两次换手、同帧重创与歼灭、等攻防、低攻防及撤离。 | planned |
+| T.moments.cue | hh.moments.cue | E19 | H | 在预选行军、待决分损、电脑连续行动时分别触发多条事件。 | planned |
+| T.moments.branch | hh.moments.branch | E19 | I | 占镇后撤销，改道，读旧槽并回放两次。 | planned |
+| T.moments.failure | hh.moments.failure | E19 | I | 分别注入监听器异常、坏资源和档案配额耗尽，检查原存档槽。 | planned |
+
+## M20 成就与勋章
+
+| 用例 | 需求 | 包 | 层 | 输入与步骤 | 状态 |
+|---|---|---|---|---|---|
+| T.medals.catalog | hh.medals.catalog | E20 | C | 逐枚执行边界样例，检查隐藏条件与跨局计数。 | planned |
+| T.medals.award | hh.medals.award | E20 | I | 在门槛前后撤销、重做、完成对局并重复导入终局。 | planned |
+| T.medals.gallery | hh.medals.gallery | E20 | I | 打开普通、隐藏及已解锁项目，分别保留与移除关联复盘。 | planned |
+
+## M21 战役评价与战绩档案
+
+| 用例 | 需求 | 包 | 层 | 输入与步骤 | 状态 |
+|---|---|---|---|---|---|
+| T.career.grade | hh.career.grade | E21 | U | 使用六剧本双方评分样例，核算边界分、平局、败局高分及接续档。 | planned |
+| T.career.stats | hh.career.stats | E21 | I | 登记胜平负各一局，加入双人局、换边局、中断局和导入复盘。 | planned |
+| T.career.once | hh.career.once | E21 | I | 同局多槽结算，模拟写中断和重启，使用相同种子开新局。 | planned |
+| T.career.port | hh.career.port | E21 | I | 合并两次相同档案后尝试截断文件与未知主版本。 | planned |
+
+## M22 部队战史与功勋
+
+| 用例 | 需求 | 包 | 层 | 输入与步骤 | 状态 |
+|---|---|---|---|---|---|
+| T.honours.service | hh.honours.service | E22 | U | 构造改隶前后移动、铁路、退却、占镇、补员及缺少守军的旧档。 | planned |
+| T.honours.credit | hh.honours.credit | E22 | U | 两攻一守含多步分损，重复播放后汇总。 | planned |
+| T.honours.rank | hh.honours.rank | E22 | I | 构造并列、零参战与撤编单位，打开履历点击原战斗。 | planned |
+
+## M23 历史百科与战役档案馆
+
+| 用例 | 需求 | 包 | 层 | 输入与步骤 | 状态 |
+|---|---|---|---|---|---|
+| T.archive.source | hh.archive.source | E23 | C | 核对缺日期、缺出处、图像无使用依据和已核验条目。 | planned |
+| T.archive.entry | hh.archive.entry | E23 | H | 断网从同名人物、改隶部队、城镇和铁路进入并返回。 | planned |
+| T.archive.date | hh.archive.date | E23 | I | 检查不同起始日期的相同回合号、跨日、空日期与提醒关闭。 | planned |
+
+## M24 历史对照与改写历史
+
+| 用例 | 需求 | 包 | 层 | 输入与步骤 | 状态 |
+|---|---|---|---|---|---|
+| T.contrast.time | hh.contrast.time | E24 | U | 核对相邻、交叠、接续档和范围外四种日期区间。 | planned |
+| T.contrast.map | hh.contrast.map | E24 | H | 选择同一格切换三视图，再载入缺坐标的历史片段。 | planned |
+| T.contrast.summary | hh.contrast.summary | E24 | I | 比较完整记录、同日异地事件和仅有一侧证据的记录。 | planned |
+
+## M25 战役纪实与精彩回放
+
+| 用例 | 需求 | 包 | 层 | 输入与步骤 | 状态 |
+|---|---|---|---|---|---|
+| T.film.pick | hh.film.pick | E25 | U | 输入乱序、同帧、撤销、重复及零事件样本。 | planned |
+| T.film.play | hh.film.play | E25 | I | 固定时钟分别播放长短局，中途跳转并退出，比较档案前后内容。 | planned |
+| T.film.keepsake | hh.film.keepsake | E25 | H | 用长中文标题、特殊符号和缺图档逐项导出，在离线环境重新打开。 | planned |
+| T.film.share | hh.film.share | E25 | I | 在空档案环境打开导出文件，再导入伪造格号、脚本字段和错误版本。 | planned |
+
+## M26 视听与战场氛围
+
+| 用例 | 需求 | 包 | 层 | 输入与步骤 | 状态 |
+|---|---|---|---|---|---|
+| T.ambience.sound | hh.ambience.sound | E26 | H | 离线切换地图、指挥部、行军、铁路、战斗和终局，刷新后试听。 | planned |
+| T.ambience.scene | hh.ambience.scene | E26 | H | 在堆叠单位上触发多项演出，切换减弱动态并测试拖拽和取消。 | planned |
+| T.ambience.offline | hh.ambience.offline | E26 | H | 同机断网对比全关、全开及资源解码失败，记录样本与环境。 | planned |
+
+## M27 指挥部与战役大厅
+
+| 用例 | 需求 | 包 | 层 | 输入与步骤 | 状态 |
+|---|---|---|---|---|---|
+| T.hall.launch | hh.hall.launch | E27 | I | 分别从空环境、旧自动档、损坏最近档和暂停人机档启动。 | planned |
+| T.hall.browse | hh.hall.browse | E27 | H | 在分损待决和电脑行动间隙切入大厅，逐项访问后返回。 | planned |
+
+## M28 自选挑战与战役收藏
+
+| 用例 | 需求 | 包 | 层 | 输入与步骤 | 状态 |
+|---|---|---|---|---|---|
+| T.collection.goals | hh.collection.goals | E28 | I | 七类逐项跨越阈值，尝试挑战失败后照常获胜；缺少历史对照时禁用对应项。 | planned |
+| T.collection.undo | hh.collection.undo | E28 | I | 依次执行非法撤销、复盘后退、合法撤销和读取撤销前槽。 | planned |
+| T.collection.notes | hh.collection.notes | E28 | I | 收藏同一战斗两次、写含标签的备注、移除来源并取消收藏。 | planned |
+| T.collection.retry | hh.collection.retry | E28 | I | 比较两局、取消再战、确认再战，再打开旧档和外部分享文件。 | planned |
+
+## 邳县初战
+
+| 用例 | 需求 | 包 | 层 | 输入与步骤 | 状态 |
+|---|---|---|---|---|---|
+| T.lesson.sandbox | hh.lesson.sandbox | TR | I | 在待决战斗时进入，操作后重开、退出并核对局面。 | planned |
+| T.lesson.march | hh.lesson.march | TR | I | 误点、预选、右键取消后再确认移动。 | planned |
+| T.lesson.battle | hh.lesson.battle | TR | I | 选择目标和两支部队，重选、移交守方并裁决。 | planned |
+| T.lesson.finish | hh.lesson.finish | TR | I | 完成一轮，试答、重练，对比正式局存储。 | planned |
+
+## 进阶教学
+
+| 用例 | 需求 | 包 | 层 | 输入与步骤 | 状态 |
+|---|---|---|---|---|---|
+| T.training.courses | hh.training.courses | TR | I | 入门中途切换四课，重练、取消后退出。 | planned |
+| T.training.deploy | hh.training.deploy | TR | I | 预选与取消，选择初损承担者，兰陵镇换邳县并确认。 | planned |
+| T.training.supply | hh.training.supply | TR | I | 先跳过再空投，核对结算前后库存、空军与孤立。 | planned |
+| T.training.ring | hh.training.ring | TR | I | 运行缺口对照，选择七纵进入 2808，推进后勤并辨析被围与孤立。 | planned |
+| T.training.reserve | hh.training.reserve | TR | I | 分别选择两名待援单位，核对蚌埠入场、补员与阶段。 | planned |

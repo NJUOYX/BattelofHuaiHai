@@ -776,4 +776,242 @@
       <acceptance>切换难度不改变局面，读档保留难度，旧档默认普通，换边对局验证推进。</acceptance>
     </requirement>
   </capability>
+  <capability id="hh.review" title="战役复盘与数据统计">
+    <requirement id="hh.review.record" work="WZ" test="T.review.record" source="M18 体验需求">
+      <statement>逐条记录成功命令的战场变化。</statement>
+      <acceptance>两方及编组共用记录，拒绝命令不入史，撤销只回退对应动作。</acceptance>
+    </requirement>
+    <requirement id="hh.review.persist" work="WZ" test="T.review.persist" source="M18 体验需求">
+      <statement>兼容人机、双人、手动槽及导入导出。</statement>
+      <acceptance>重载保持时间线，旧档从接续点开始，损坏历史拒绝导入。</acceptance>
+    </requirement>
+    <requirement id="hh.review.timeline" work="WZ" test="T.review.timeline" source="M18 体验需求">
+      <statement>按回合及行动跳转、自动播放、暂停和变速。</statement>
+      <acceptance>可定位首末帧与指定回合，关闭停止播放，不改变棋盘和骰序。</acceptance>
+    </requirement>
+    <requirement id="hh.review.map" work="WZ" test="T.review.map" source="M18 体验需求">
+      <statement>重建历史兵力、控制区与编制行军轨迹。</statement>
+      <acceptance>对照移动前后位置、可见战线、筛选路线与重镇易手，保留中间格。</acceptance>
+    </requirement>
+    <requirement id="hh.review.loss" work="WZ" test="T.review.loss" source="M18 体验需求">
+      <statement>按回合累计实际兵力损失并绘制曲线。</statement>
+      <acceptance>分损以实际扣减计，补员不抵销，排除非伤亡撤离和荣升。</acceptance>
+    </requirement>
+    <requirement id="hh.review.battle" work="WZ" test="T.review.battle" source="M18 体验需求">
+      <statement>逐战列示攻守、战比、骰点、实际损失与退进。</statement>
+      <acceptance>合并连续裁决，不将取消进攻计为战斗，可定位战斗及城市变化。</acceptance>
+    </requirement>
+    <requirement id="hh.review.report" work="WZ" test="T.review.report" source="M18 体验需求">
+      <statement>生成局中摘要与终局可下载战果报告。</statement>
+      <acceptance>核对胜负原因、累计损失、逐回合战果、城市变化和得分，旧档提示统计范围。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.moments" title="重大战果与战场事件">
+    <requirement id="hh.moments.rules" work="E19" test="T.moments.rules" source="M19 娱乐增强设计">
+      <statement>娱乐层只读订阅已提交结果。</statement>
+      <acceptance>同种子同指令逐步比较 M18、全开及全关三组，合法动作、裁决、骰序、存档中的规则字段、胜利点与胜负完全相同。</acceptance>
+    </requirement>
+    <requirement id="hh.moments.ai" work="E19" test="T.moments.ai" source="M19 娱乐增强设计">
+      <statement>隔离电脑规划与表现。</statement>
+      <acceptance>固定搜索预算和调度时钟，三档双方的候选、选定指令、随机游标及执行次数与 M18 一致，无额外推进。</acceptance>
+    </requirement>
+    <requirement id="hh.moments.facts" work="E19" test="T.moments.facts" source="M19 娱乐增强设计">
+      <statement>仅采集当前可见且已裁决的战场事实。</statement>
+      <acceptance>取消、拒绝、部署和未完成分损不产生已结算战果。缺少证据的旧记录不产生推断战果。</acceptance>
+    </requirement>
+    <requirement id="hh.moments.supply" work="E19" test="T.moments.supply" source="M19 娱乐增强设计">
+      <statement>区分断补、恢复、合围、突围与解围。</statement>
+      <acceptance>单支断补只报断补。有封闭边界且同一编制全部在场战斗单位被困才报合围。部队脱出与外部打开通路分别标记，原因不明只报恢复。</acceptance>
+    </requirement>
+    <requirement id="hh.moments.battle" work="E19" test="T.moments.battle" source="M19 娱乐增强设计">
+      <statement>识别重镇易手、重创、歼灭和低战比战果。</statement>
+      <acceptance>每次易手各一条，重创与歼灭以规则账本为准。攻低于防且守方实际损失更多才报以少胜多。撤离不报歼灭。</acceptance>
+    </requirement>
+    <requirement id="hh.moments.cue" work="E19" test="T.moments.cue" source="M19 娱乐增强设计">
+      <statement>分级呈现战果，允许跳过和关闭。</statement>
+      <acceptance>普通事件轻提示，重大事件可定位、跳过。同一裁决只展开最高级卡片，其他事件可查。关闭后不抢焦点、镜头或操作。</acceptance>
+    </requirement>
+    <requirement id="hh.moments.branch" work="E19" test="T.moments.branch" source="M19 娱乐增强设计">
+      <statement>撤销和读档重建当前分支。</statement>
+      <acceptance>撤销后对应战果、临时荣誉和待播提示消失。同一步改走他处只保留新分支。重载与复盘不再弹出已播事件。</acceptance>
+    </requirement>
+    <requirement id="hh.moments.failure" work="E19" test="T.moments.failure" source="M19 娱乐增强设计">
+      <statement>娱乐模块故障不得阻断对局。</statement>
+      <acceptance>订阅异常、素材缺失或存储拒写时可继续出令、撤销与保存规则局面，保留已有有效档案并提示受影响功能。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.medals" title="成就与勋章">
+    <requirement id="hh.medals.catalog" work="E20" test="T.medals.catalog" source="M20 娱乐增强设计">
+      <statement>首批提供 40 枚纯展示勋章。</statement>
+      <acceptance>目录恰有 40 个唯一标识，逐项声明范围、判据、所需事实和可见性。所有勋章均有命中及未命中样例，无规则奖励。</acceptance>
+    </requirement>
+    <requirement id="hh.medals.award" work="E20" test="T.medals.award" source="M20 娱乐增强设计">
+      <statement>局内预览，结算后登记荣誉。</statement>
+      <acceptance>达到门槛只预览，撤销后预览消失。有效终局首次确认后才入档，同一档案同一勋章只解锁一次。</acceptance>
+    </requirement>
+    <requirement id="hh.medals.gallery" work="E20" test="T.medals.gallery" source="M20 娱乐增强设计">
+      <statement>陈列室展示进度和首次解锁依据。</statement>
+      <acceptance>已获数与目录一致，隐藏项未获得前不泄露条件。点击已获项定位对应复盘帧，记录缺失时保留荣誉并说明原因。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.career" title="战役评价与战绩档案">
+    <requirement id="hh.career.grade" work="E21" test="T.career.grade" source="M21 娱乐增强设计">
+      <statement>按剧本和阵营评估表现。</statement>
+      <acceptance>原始胜负及胜因先显示。使用公开版本的评分表逐项显示分值、计算依据和总评。必要数据不全时不授等级。</acceptance>
+    </requirement>
+    <requirement id="hh.career.stats" work="E21" test="T.career.stats" source="M21 娱乐增强设计">
+      <statement>按本地玩家和阵营汇总有效终局。</statement>
+      <acceptance>胜平负之和等于登记局数，按剧本、阵营和难度可核对。双人双方独立、电脑与观战记录不计玩家胜场，缺失时长不填零。</acceptance>
+    </requirement>
+    <requirement id="hh.career.once" work="E21" test="T.career.once" source="M21 娱乐增强设计">
+      <statement>终局登记可恢复且幂等。</statement>
+      <acceptance>同一对局同一席位只计一次，分支另存不会刷战绩，新局复用种子独立计数。写入中断重试无重复或半份荣誉。</acceptance>
+    </requirement>
+    <requirement id="hh.career.port" work="E21" test="T.career.port" source="M21 娱乐增强设计">
+      <statement>独立导入导出个人档案。</statement>
+      <acceptance>合法档案离线往返保留战绩、勋章和来源，重复合并不累加。损坏或未知版本拒绝写入，不改变活动对局。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.honours" title="部队战史与功勋">
+    <requirement id="hh.honours.service" work="E22" test="T.honours.service" source="M22 娱乐增强设计">
+      <statement>以单位标识和当时编制记录履历。</statement>
+      <acceptance>行军按实际经过边数统计，攻击、防守、实际损失和参与占镇均可定位。缺失参战信息明确标记，不按当前编制回填。</acceptance>
+    </requirement>
+    <requirement id="hh.honours.credit" work="E22" test="T.honours.credit" source="M22 娱乐增强设计">
+      <statement>协同战斗只计一次全局战果。</statement>
+      <acceptance>两部合攻造成三步损失时各记一次参战，全局仅计三步，不将三步分别算作个人歼敌。</acceptance>
+    </requirement>
+    <requirement id="hh.honours.rank" work="E22" test="T.honours.rank" source="M22 娱乐增强设计">
+      <statement>评选进攻、防御、机动、阻击、兵团功勋及重大损失。</statement>
+      <acceptance>逐榜可追查依据，同值并列，无有效样本空缺。部队面板可跳转路线及战斗，称号不修改属性。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.archive" title="历史百科与战役档案馆">
+    <requirement id="hh.archive.source" work="E23" test="T.archive.source" source="M23 娱乐增强设计">
+      <statement>史料和图像须有可核验来源。</statement>
+      <acceptance>发布条目含来源、定位、适用日期及素材使用依据，未核验项不作史实展示，缺图可读文字。</acceptance>
+    </requirement>
+    <requirement id="hh.archive.entry" work="E23" test="T.archive.entry" source="M23 娱乐增强设计">
+      <statement>离线查阅人物、部队、地点及编制关系。</statement>
+      <acceptance>从指挥部、算子和重要地点进入相应条目，重名按标识区分。关闭返回原选中对象、缩放和待决状态。</acceptance>
+    </requirement>
+    <requirement id="hh.archive.date" work="E23" test="T.archive.date" source="M23 娱乐增强设计">
+      <statement>按剧本实际日期提供可选历史简报。</statement>
+      <acceptance>跨日回合按日期区间展示，重载不重复提醒。史实与推演分栏，关闭或无条目时直接继续游戏。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.contrast" title="历史对照与改写历史">
+    <requirement id="hh.contrast.time" work="E24" test="T.contrast.time" source="M24 娱乐增强设计">
+      <statement>按事件定义和日期区间比较战役进程。</statement>
+      <acceptance>区间不重叠才判提前或延后，重叠标同期。区分尚未发生、资料不足与剧本范围外，任一缺证不推断。</acceptance>
+    </requirement>
+    <requirement id="hh.contrast.map" work="E24" test="T.contrast.map" source="M24 娱乐增强设计">
+      <statement>切换同期史图、推演图及叠加视图。</statement>
+      <acceptance>两类图例可区分，保留同一地图位置及日期。缺少可信坐标或日期时只显示有依据的区域或时间线。</acceptance>
+    </requirement>
+    <requirement id="hh.contrast.summary" work="E24" test="T.contrast.summary" source="M24 娱乐增强设计">
+      <statement>生成有依据的终局历史差异摘要。</statement>
+      <acceptance>每项差异能回查历史来源及推演帧。缺任一依据不生成因果结论，不影响胜负、等级和挑战。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.film" title="战役纪实与精彩回放">
+    <requirement id="hh.film.pick" work="E25" test="T.film.pick" source="M25 娱乐增强设计">
+      <statement>从当前分支选择最多五个代表事件。</statement>
+      <acceptance>按重大程度取前五再按时间播放，同一战斗合并。少于五件不凑数，空记录提供摘要入口。</acceptance>
+    </requirement>
+    <requirement id="hh.film.play" work="E25" test="T.film.play" source="M25 娱乐增强设计">
+      <statement>提供集锦、纪实和 M18 完整复盘。</statement>
+      <acceptance>事件充足时默认集锦 30～60 秒、纪实 2～5 分钟，完整回放保留所有帧。可暂停、变速、跳过、退出，不写回战绩。</acceptance>
+    </requirement>
+    <requirement id="hh.film.keepsake" work="E25" test="T.film.keepsake" source="M25 娱乐增强设计">
+      <statement>离线导出战果图、纪念海报、报纸和纪念册。</statement>
+      <acceptance>四类输出均注明推演、剧本、阵营、结果和记录范围。转义自定义文本，断网可读，取消导出不遗留局面变更。</acceptance>
+    </requirement>
+    <requirement id="hh.film.share" work="E25" test="T.film.share" source="M25 娱乐增强设计">
+      <statement>以只读数据文件分享独立复盘。</statement>
+      <acceptance>干净环境可导入并定位首末帧；不含未来骰点、个人档案、备注或可执行内容。坏版本与越界引用被拒绝且不覆盖存档。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.ambience" title="视听与战场氛围">
+    <requirement id="hh.ambience.sound" work="E26" test="T.ambience.sound" source="M26 娱乐增强设计">
+      <statement>分开控制环境、战斗及原创音乐。</statement>
+      <acceptance>首次交互前静音，分别调节三路互不串音，总静音优先。关闭或切换场景无残留叠播，偏好可恢复。</acceptance>
+    </requirement>
+    <requirement id="hh.ambience.scene" work="E26" test="T.ambience.scene" source="M26 娱乐增强设计">
+      <statement>烟尘、旗帜、列车、印章和日期演出仅作装饰。</statement>
+      <acceptance>图层不吞点击、不遮算子数字，日期天气仅取已知信息。减弱动态时禁震动、闪动和自动运镜，静态文字仍可读。</acceptance>
+    </requirement>
+    <requirement id="hh.ambience.offline" work="E26" test="T.ambience.offline" source="M26 娱乐增强设计">
+      <statement>离线资源按需启用并可降级。</statement>
+      <acceptance>单 HTML 断网可玩，失效媒体不阻塞出令。记录与 M18 对照的包大小、启动和操作延迟，未定预算不宣称性能达标。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.hall" title="指挥部与战役大厅">
+    <requirement id="hh.hall.launch" work="E27" test="T.hall.launch" source="M27 娱乐增强设计">
+      <statement>保留直接进入棋盘并提供可选大厅。</statement>
+      <acceptance>首次升级沿用直接进入方式。启用大厅后可继续、新建、选剧本；无档或坏档不覆盖其他槽，也不自动开局。</acceptance>
+    </requirement>
+    <requirement id="hh.hall.browse" work="E27" test="T.hall.browse" source="M27 娱乐增强设计">
+      <statement>集中访问档案、勋章、百科、设置及复盘。</statement>
+      <acceptance>从对局进入大厅再返回，原席位、待决选择和视口保持。电脑暂停后须手动继续，未安装或缺数据的入口有说明。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.collection" title="自选挑战与战役收藏">
+    <requirement id="hh.collection.goals" work="E28" test="T.collection.goals" source="M28 娱乐增强设计">
+      <statement>支持保全、速胜、守城、歼敌、历史对照、逆境取胜和无撤销挑战。</statement>
+      <acceptance>可零选或多选。七类分别有公开判据，达成或失败只改个人徽章，失败不阻止操作或改变原判。记录不全标不可核验。</acceptance>
+    </requirement>
+    <requirement id="hh.collection.undo" work="E28" test="T.collection.undo" source="M28 娱乐增强设计">
+      <statement>如实记录无撤销挑战。</statement>
+      <acceptance>成功撤销即失去该项资格，拒绝撤销及复盘后退不影响。重载同局旧槽不恢复资格，操作按钮始终按原规则可用。</acceptance>
+    </requirement>
+    <requirement id="hh.collection.notes" work="E28" test="T.collection.notes" source="M28 娱乐增强设计">
+      <statement>收藏对局、单场战斗和回合笔记。</statement>
+      <acceptance>改名与笔记只保存在本地，特殊字符按纯文本显示。取消收藏不删存档，丢失帧显示不可定位，外部复盘不能登记战绩。</acceptance>
+    </requirement>
+    <requirement id="hh.collection.retry" work="E28" test="T.collection.retry" source="M28 娱乐增强设计">
+      <statement>对比同剧本记录并从可还原的初始局面再战。</statement>
+      <acceptance>相同配置按同口径对比，不同配置提示差异。再战经原新局确认创建独立局号，不修改原收藏；缺少初始资料时不伪造再战。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.lesson" title="邳县入门教学">
+    <requirement id="hh.lesson.sandbox" work="TR" test="T.lesson.sandbox" source="手把手教程需求">
+      <statement>从棋盘或大厅进入独立教学局。</statement>
+      <acceptance>正式局不被替换，电脑暂停，退出保留原待决和视口，演练不写入存档、战绩或复盘。</acceptance>
+    </requirement>
+    <requirement id="hh.lesson.march" work="TR" test="T.lesson.march" source="手把手教程需求">
+      <statement>选择七纵并沿合法路线占领邳县。</statement>
+      <acceptance>点错有解释，预选可逐层取消。确认后兵力移至 3007、消耗两点移动力并变更控制权。</acceptance>
+    </requirement>
+    <requirement id="hh.lesson.battle" work="TR" test="T.lesson.battle" source="手把手教程需求">
+      <statement>切换阶段并组织联合进攻。</statement>
+      <acceptance>未移动的一纵两部参加攻击，显示真实 6 对 3 的战比。固定教学骰 4，实际裁决双方各损一步。</acceptance>
+    </requirement>
+    <requirement id="hh.lesson.finish" work="TR" test="T.lesson.finish" source="手把手教程需求">
+      <statement>亲手处理分损、撤退、挺进并结束行动。</statement>
+      <acceptance>合法选择生效，守方退至 2811、攻方进入 2810。答错可重试，答对展示战果及正式局操作提示。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.training" title="进阶教学">
+    <requirement id="hh.training.courses" work="TR" test="T.training.courses" source="进阶教程需求">
+      <statement>在入门及四个进阶关之间切换、重练和退出。</statement>
+      <acceptance>仅重置当前演练，正式对局、待决选择、存储及战绩不变。</acceptance>
+    </requirement>
+    <requirement id="hh.training.deploy" work="TR" test="T.training.deploy" source="进阶教程需求">
+      <statement>在剧本 3 实际开局调整位置、分配初损、重置占领标记。</statement>
+      <acceptance>合法调动 40 师，25 军承担一步初损，换标后保持 15 枚并进入准备阶段。</acceptance>
+    </requirement>
+    <requirement id="hh.training.supply" work="TR" test="T.training.supply" source="进阶教程需求">
+      <statement>在同局面对照不空投和空投后勤结算。</statement>
+      <acceptance>库存为零时指挥部及部队孤立，空投成功消耗一点空军，结算后库存归零且部队有补给。</acceptance>
+    </requirement>
+    <requirement id="hh.training.ring" work="TR" test="T.training.ring" source="进阶教程需求">
+      <statement>实走最后一格并比较下回合后勤判定。</statement>
+      <acceptance>留口时第七兵团未被围，封口后第 2 回合被围但指挥部尚有补给。</acceptance>
+    </requirement>
+    <requirement id="hh.training.reserve" work="TR" test="T.training.reserve" source="进阶教程需求">
+      <statement>从波次派遣援军，给另一方的受损步兵补员。</statement>
+      <acceptance>蚌埠待援队列减少一枚，增援不扣补员，补员用两点恢复一步，随后进入第一行动。</acceptance>
+    </requirement>
+  </capability>
 </design>
