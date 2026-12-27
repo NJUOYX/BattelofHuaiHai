@@ -17,25 +17,80 @@ function marchGroup(g,state,cmd){
   return {next,moved}
 }
 
-function createCommands({$,map,esc,view,game,state,opponent,store,modal,note,restore}){
+function filterGroupRanges(g,state,id,members,leaderRanges,rail,slow){
+  // lobster-trace: hh.command.group
+  if(!members?.length)return leaderRanges
+  const team=[id,...members]
+  const totalSteps=team.reduce((n,k)=>n+(state.units[k]?.steps||0),0)
+  const memberRoutes=new Map()
+  for(const m of members)memberRoutes.set(m,g.routes(state,m,rail,slow))
+  const out={}
+  for(const [h,r] of Object.entries(leaderRanges)){
+    if(r.dice){
+      out[h]={...r,groupOk:false,groupError:'编组路线含渡河判定，请逐枚移动'}
+      continue
+    }
+    if(rail&&state.rail<totalSteps){
+      out[h]={...r,groupOk:false,groupError:'铁路额度余 '+state.rail+'，全队需要 '+totalSteps}
+      continue
+    }
+    let err=''
+    const pathKey=r.path.join(',')
+    for(const m of members){
+      const mr=memberRoutes.get(m)?.[h]
+      if(!mr||mr.path.join(',')!==pathKey){
+        const u=state.units[m]
+        err=(u?.name||m)+' 无法沿同一路线到达 '+h
+        break
+      }
+    }
+    if(!err){
+      try{
+        const res=marchGroup(g,state,{type:rail?'rail':'move',id,path:r.path,slow,members})
+        if(!res.next.outcome&&(res.moved.length!==team.length||res.next.pending||res.next.cursor!==state.cursor)){
+          err='编组移动途中会受阻或触发待决，请逐枚移动'
+        }
+      }catch(e){
+        err=String(e?.message||e)
+      }
+    }
+    out[h]=err?{...r,groupOk:false,groupError:err}:{...r,groupOk:true,groupError:''}
+  }
+  return out
+}
+
+function createCommands({$,map,esc,view,game,state,getRanges,opponent,store,modal,note,restore}){
   // lobster-trace: hh.command.navigate
   // lobster-trace: hh.command.filter
   // lobster-trace: hh.command.drag
   // lobster-trace: hh.command.panel
   // lobster-trace: hh.command.slots
+  let lastCardHex=null,lastCardRev=-1,lastCardErr='',cardW=220,cardH=60,boardRect=null
   const hover=(h,e)=>{
     const card=$('hoverCard')
-    card.hidden=!h
-    if(!h)return
-    const m=map[h],s=state(),g=game()
-    const features=[m.town?'城镇':m.village?'村庄':'',m.terrain==='mountain'?'山地':m.water?'水域':'',m.river.length?'河流':'',m.road.length?'道路':'',m.rail.length?'铁路':'',s.forts[h]?'工事 '+s.forts[h]:''].filter(Boolean)
-    const units=g.at(s,h).map(u=>u.name+' · '+u.formation+'　兵 '+u.steps+' 攻 '+g.stat(u,'attack')+' 防 '+g.stat(u,'defense')+' 移 '+u.mp+(u.done?' 已动':'')+(u.isolated?' 孤立':''))
-    card.textContent=[h+' '+(m.name||'')+' · '+(features.join(' / ')||'平地'),...units].join('\n')
-    const b=$('board').getBoundingClientRect?.()
-    if(!b||!card.style)return
-    const x=e.clientX-b.left,y=e.clientY-b.top
-    card.style.left=Math.max(4,x+card.offsetWidth+18>b.width?x-card.offsetWidth-14:x+14)+'px'
-    card.style.top=Math.max(4,Math.min(b.height-card.offsetHeight-5,y+17))+'px'
+    if(!h){
+      if(!card.hidden){card.hidden=true;lastCardHex=null;boardRect=null}
+      return
+    }
+    const s=state(),ri=getRanges?.()?.[h]
+    const err=ri?.groupOk===false?(ri.groupError||'部分棋子无法到达'):''
+    if(card.hidden||h!==lastCardHex||s.rev!==lastCardRev||err!==lastCardErr){
+      const m=map[h],g=game()
+      const features=[m.town?'城镇':m.village?'村庄':'',m.terrain==='mountain'?'山地':m.water?'水域':'',m.river.length?'河流':'',m.road.length?'道路':'',m.rail.length?'铁路':'',s.forts[h]?'工事 '+s.forts[h]:''].filter(Boolean)
+      const units=g.at(s,h).map(u=>u.name+' · '+u.formation+'　兵 '+u.steps+' 攻 '+g.stat(u,'attack')+' 防 '+g.stat(u,'defense')+' 移 '+u.mp+(u.done?' 已动':'')+(u.isolated?' 孤立':''))
+      const lines=[h+' '+(m.name||'')+' · '+(features.join(' / ')||'平地'),...units]
+      if(err)lines.push('⚠ 全队不可达：'+err)
+      card.textContent=lines.join('\n')
+      card.hidden=false
+      lastCardHex=h;lastCardRev=s.rev;lastCardErr=err
+      boardRect=$('board').getBoundingClientRect?.()||null
+      if(card.offsetWidth)cardW=card.offsetWidth
+      if(card.offsetHeight)cardH=card.offsetHeight
+    }
+    if(!boardRect||!card.style)return
+    const x=e.clientX-boardRect.left,y=e.clientY-boardRect.top
+    card.style.left=Math.max(4,x+cardW+18>boardRect.width?x-cardW-14:x+14)+'px'
+    card.style.top=Math.max(4,Math.min(boardRect.height-cardH-5,y+17))+'px'
   }
   const free=()=>game().list(state()).filter(u=>u.hex&&u.side===game().side(state())&&!u.done&&!u.walked)
   const strikes=()=>{
@@ -46,7 +101,9 @@ function createCommands({$,map,esc,view,game,state,opponent,store,modal,note,res
     })
   }
   const pathPreview=(h,route)=>{
-    $('tracePath').innerHTML=route?'<polyline points="'+[h,...route.path].map(k=>map[k].x+','+map[k].y).join(' ')+'" fill="none" stroke="#114f45" stroke-width="7" stroke-dasharray="10 6"/>':''
+    const html=route?'<polyline points="'+[h,...route.path].map(k=>map[k].x+','+map[k].y).join(' ')+'" fill="none" stroke="#114f45" stroke-width="7" stroke-dasharray="10 6"/>':''
+    const el=$('tracePath')
+    if(el.innerHTML!==html)el.innerHTML=html
   }
   const resize=()=>{
     const hidden=$('panel').hidden

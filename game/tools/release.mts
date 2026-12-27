@@ -114,21 +114,84 @@ function buildValidDeployments(catalog: any, setup: any, roster: any, forts: Rec
   plaZones.east.sort((a, b) => hexDistance(a, '2910') - hexDistance(b, '2910'))
   plaZones.north.sort((a, b) => hexDistance(a, '2310') - hexDistance(b, '2310'))
 
+  const plaZoneFor = (id: string, u: any): keyof typeof plaZones => {
+    const { formation: f, armyGroup: g } = u
+    if (f === '苏北') return 'subei'
+    if (id === 'SHEET1_PLA_R11C06') return 'zhongye'
+    if (f === '豫西' || f === '陕南') return 'flank'
+    if (f === '豫皖苏') return 'zhongye'
+    if (g === '中野') {
+      if (f === '十一纵') return 'east'
+      if (f === '二纵' || f === '六纵') return 'flank'
+      return 'zhongye'
+    }
+    if (['三纵', '两广', '冀鲁豫', '渤海'].includes(f)) return 'west'
+    if (['七纵', '十纵', '十三纵'].includes(f)) return 'north'
+    if (['十一纵', '江淮'].includes(f)) return 'south'
+    return 'east'
+  }
+  const bestFit = (u: any, candidates: string[], anchors: string[]) => {
+    if (!anchors.length) return firstFree(u, candidates)
+    let bestHex: string | null = null
+    let bestScore: [number, number, number] = [Infinity, Infinity, Infinity]
+    for (let i = 0; i < candidates.length; i++) {
+      const h = candidates[i]
+      if (!canFit(u, h)) continue
+      let maxD = 0, sumD = 0
+      for (const a of anchors) {
+        const d = hexDistance(h, a)
+        if (d > maxD) maxD = d
+        sumD += d
+      }
+      if (
+        maxD < bestScore[0] ||
+        (maxD === bestScore[0] && sumD < bestScore[1]) ||
+        (maxD === bestScore[0] && sumD === bestScore[1] && i < bestScore[2])
+      ) {
+        bestScore = [maxD, sumD, i]
+        bestHex = h
+      }
+    }
+    if (!bestHex) throw new Error(`无合法部署格: ${u.id} (${u.displayName})`)
+    place(u.id, bestHex)
+  }
+
+  // Group PLA units by zone + armyGroup + formation so divisions cluster and HQs stay adjacent (<= 1 hex).
+  const plaGroups = new Map<string, { zone: keyof typeof plaZones; ids: string[] }>()
   for (const id of plaIds) {
     const u = setup.units[id]
-    const { formation: f, armyGroup: g } = u
-    if (f === '苏北') firstFree(u, plaZones.subei)
-    else if (id==='SHEET1_PLA_R11C06') firstFree(u,plaZones.zhongye)
-    else if (f === '豫西' || f === '陕南') firstFree(u, plaZones.flank)
-    else if (f === '豫皖苏') firstFree(u, plaZones.zhongye)
-    else if (g === '中野') {
-      if (f === '十一纵') firstFree(u, plaZones.east)
-      else if (f === '二纵' || f === '六纵') firstFree(u, plaZones.flank)
-      else firstFree(u, plaZones.zhongye)
-    } else if (['三纵', '两广', '冀鲁豫', '渤海'].includes(f)) firstFree(u, plaZones.west)
-    else if (['七纵', '十纵', '十三纵'].includes(f)) firstFree(u, plaZones.north)
-    else if (['十一纵', '江淮'].includes(f)) firstFree(u, plaZones.south)
-    else firstFree(u, plaZones.east)
+    const zone = plaZoneFor(id, u)
+    const key = `${zone}|${u.armyGroup}|${u.formation}`
+    const group = plaGroups.get(key) ?? { zone, ids: [] }
+    group.ids.push(id)
+    plaGroups.set(key, group)
+  }
+  for (const group of plaGroups.values()) {
+    const candidates = plaZones[group.zone]
+    const divs = group.ids.filter((id: string) => !setup.units[id].smallScale)
+    const smallCombat = group.ids.filter((id: string) => {
+      const u = setup.units[id]
+      return u.smallScale && u.unitType !== 'hq' && u.unitType !== 'militia'
+    })
+    const hqs = group.ids.filter((id: string) => setup.units[id].unitType === 'hq')
+    const militia = group.ids.filter((id: string) => setup.units[id].unitType === 'militia')
+
+    const divHexes: string[] = []
+    for (const id of divs) {
+      bestFit(setup.units[id], candidates, divHexes)
+      divHexes.push(placed[placed.length - 1].hex)
+    }
+    const combatHexes = [...divHexes]
+    for (const id of smallCombat) {
+      bestFit(setup.units[id], candidates, divHexes)
+      combatHexes.push(placed[placed.length - 1].hex)
+    }
+    for (const id of hqs) {
+      bestFit(setup.units[id], candidates, combatHexes)
+    }
+    for (const id of militia) {
+      bestFit(setup.units[id], candidates, combatHexes.length ? combatHexes : divHexes)
+    }
   }
 
   return placed
@@ -288,6 +351,7 @@ export function buildRelease() {
     read('ui/atlas.js'),
     read('ui/cinema.js'),
     read('ui/command.js'),
+    read('ui/quick.js'),
     read('ui/review.js'),
     read('ui/training.js'),
     read('ui/lesson.js'),

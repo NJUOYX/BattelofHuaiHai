@@ -32,7 +32,7 @@ function createAtlas({$,map,poly,color,esc,peripheral,jump,refresh}){
   const line=(path,ink,w=4,dash='')=>'<polyline points="'+path.map(h=>map[h].x+','+map[h].y).join(' ')+'" fill="none" stroke="'+ink+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'
   const dot=(h,r,ink)=>'<circle cx="'+map[h].x+'" cy="'+map[h].y+'" r="'+r+'" fill="'+ink+'"/>'
   const text=(h,t,ink,dy=0,size=17)=>'<text x="'+map[h].x+'" y="'+(map[h].y+dy)+'" font-size="'+size+'" text-anchor="middle" font-weight="bold" stroke="#fff8df" stroke-width="4" paint-order="stroke" fill="'+ink+'">'+esc(t)+'</text>'
-  let geography='',terrain='',stacks=[],prevScale=null,cache=null
+  let geography='',terrain='',stacks=[],prevScale=null,prevBadgeKey='',cache=null,lastMini='',lastMiniView='',lastState=null
   for(const h of keys){
     const m=map[h]
     for(const [dir,n] of Object.entries(m.n)){
@@ -59,7 +59,17 @@ function createAtlas({$,map,poly,color,esc,peripheral,jump,refresh}){
   $('layerTray').hidden=true
   $('layers').onclick=()=>{$('layerTray').hidden=!$('layerTray').hidden;$('layers').setAttribute('aria-expanded',String(!$('layerTray').hidden))}
   $('mini').hidden=true
-  $('miniToggle').onclick=()=>{$('mini').hidden=!$('mini').hidden;$('miniToggle').setAttribute('aria-expanded',String(!$('mini').hidden))}
+  $('miniToggle').onclick=()=>{
+    $('mini').hidden=!$('mini').hidden
+    $('miniToggle').setAttribute('aria-expanded',String(!$('mini').hidden))
+    if(!$('mini').hidden){
+      if(lastMini)$('miniInk').innerHTML=lastMini
+      if(lastMiniView){
+        const [vx,vy,vw,vh]=lastMiniView.split(',')
+        for(const [key,v] of [['x',vx],['y',vy],['width',vw],['height',vh]])$('miniView').setAttribute(key,v)
+      }
+    }
+  }
   $('mini').onclick=e=>{
     const r=$('mini').getBoundingClientRect()
     jump((e.clientX-r.left)*4380/r.width,(e.clientY-r.top)*2642/r.height)
@@ -67,8 +77,9 @@ function createAtlas({$,map,poly,color,esc,peripheral,jump,refresh}){
   function badges(scale){
     // lobster-trace: hh.atlas.status
     const level=scale<.45?0:scale<.94?1:2
-    if(prevScale===level)return
-    prevScale=level
+    const key=(active.has('strength')?1:0)+':'+level
+    if(prevScale===level&&prevBadgeKey===key&&lastState===sRef)return
+    prevScale=level;prevBadgeKey=key;lastState=sRef
     let html=''
     for(const [h,us] of stacks){
       const n=us.reduce((sum,u)=>sum+u.steps,0),ink=color(us[0].side)
@@ -81,19 +92,23 @@ function createAtlas({$,map,poly,color,esc,peripheral,jump,refresh}){
   }
   function view(x,y,w,h,scale){
     // lobster-trace: hh.atlas.mini
-    for(const [key,v] of Object.entries({x,y,width:w,height:h}))$('miniView').setAttribute(key,v)
+    lastMiniView=x+','+y+','+w+','+h
+    if(!$('mini').hidden){
+      for(const [key,v] of Object.entries({x,y,width:w,height:h}))$('miniView').setAttribute(key,v)
+    }
     badges(scale)
   }
+  let sRef=null
   function draw(g,s,id,hex,ranges){
     // lobster-trace: hh.atlas.layers
     // lobster-trace: hh.atlas.mini
     const all=g.list(s).filter(u=>u.hex),groups=new Map()
     for(const u of all){if(!groups.has(u.hex))groups.set(u.hex,[]);groups.get(u.hex).push(u)}
-    stacks=[...groups];prevScale=null
+    stacks=[...groups];sRef=s
     const selected=s.units[id]||groups.get(hex)?.[0],on=k=>active.has(k)
     const hqs=all.filter(u=>u.type==='hq')
     let buf=on('terrain')?terrain:'',mini=''
-    if(on('terrain'))for(const [h,r] of Object.entries(ranges))buf+=text(h,r.dice?r.dice+'D6':'耗'+r.cost,'#194a44')
+    if(on('terrain'))for(const [h,r] of Object.entries(ranges))if(r.groupOk!==false)buf+=text(h,r.dice?r.dice+'D6':'耗'+r.cost,'#194a44')
     if(on('control')){
       const red=g.zoc(s,'PLA'),blue=g.zoc(s,'KMT')
       for(const h of keys){
@@ -159,8 +174,9 @@ function createAtlas({$,map,poly,color,esc,peripheral,jump,refresh}){
       }
     }
     if(map[s.last?.to])mini+='<circle data-battle="'+s.last.to+'" cx="'+map[s.last.to].x+'" cy="'+map[s.last.to].y+'" r="115" fill="none" stroke="#ffce53" stroke-width="34"/>'
-    $('miniInk').innerHTML=mini
-    $('intel').innerHTML=buf
+    lastMini=mini
+    if(!$('mini').hidden&&$('miniInk').innerHTML!==mini)$('miniInk').innerHTML=mini
+    if($('intel').innerHTML!==buf)$('intel').innerHTML=buf
   }
   return {draw,view}
 }

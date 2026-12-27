@@ -51,8 +51,9 @@ function actionScene(before,after,c,cell){
       const key=u.hex+'-'+v.hex
       if(seen.has(key))continue
       seen.add(key)
-      const end=moving&&id===c.id?c.path.indexOf(v.hex):-1
-      const route=[u.hex,...(end<0?[v.hex]:c.path.slice(0,end+1))]
+      const path=c.paths?.[id]||(moving&&id===c.id?c.path:null)
+      const end=path?path.indexOf(v.hex):-1
+      const route=[u.hex,...(end<0?[v.hex]:path.slice(0,end+1))]
       paths.push({route,side:u.side,unit:{id:u.id||id,type:u.type,mode:u.mode,setup:{formation:u.setup?.formation}}})
       mark(u.hex,u.side).role='起'
       mark(v.hex,u.side).role=kind==='retreat'?'退':kind==='advance'?'进':'至'

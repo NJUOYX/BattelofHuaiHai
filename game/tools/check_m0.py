@@ -76,7 +76,8 @@ scopes = {
     'WM': ['WM'],
     'M4': ['WL'],
     'TR': ['TR'],
-    'ALL': ['WA', 'WB', 'WC', 'WD', 'WE', 'WF', 'WG', 'WH', 'WJ', 'WK', 'WL', 'WM', 'WN', 'WO', 'WP', 'WQ', 'WR', 'WS', 'WT', 'A1', 'A2', 'A3', 'A4', 'WU', 'WV', 'WW', 'WX', 'WY', 'WZ', 'E19', 'E20', 'E21', 'E22', 'E23', 'E24', 'E25', 'E26', 'E27', 'E28', 'TR'],
+    'MQ': ['MQ'],
+    'ALL': ['WA', 'WB', 'WC', 'WD', 'WE', 'WF', 'WG', 'WH', 'WJ', 'WK', 'WL', 'WM', 'WN', 'WO', 'WP', 'WQ', 'WR', 'WS', 'WT', 'A1', 'A2', 'A3', 'A4', 'WU', 'WV', 'WW', 'WX', 'WY', 'WZ', 'E19', 'E20', 'E21', 'E22', 'E23', 'E24', 'E25', 'E26', 'E27', 'E28', 'TR', 'MQ'],
 }
 
 # (strict_sources, optional_sources, test_globs)
@@ -113,6 +114,7 @@ package_files = {
     'E27': (['game/ent/hall.mts', 'game/ui/hall.js'], ['game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/ambience_hall_collection.test.mts']),
     'E28': (['game/ent/collection.mts', 'game/ui/collection.js'], ['game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/ambience_hall_collection.test.mts']),
     'TR': (['game/ui/lesson.js','game/ui/training.js'], [], ['game/tests/integration/play.test.mts']),
+    'MQ': (['game/ui/quick.js'], [], ['game/tests/integration/play.test.mts']),
     'WU': (['game/ui/playback.js'], ['game/ui/release.js', 'game/ui/opponent.js'], ['game/tests/integration/playback.test.mts']),
     'A4': ([], ['game/ai/planner.mts', 'game/ai/evaluate.mts'], ['game/tests/integration/ai.test.mts']),
     'WS': (['game/ui/sound.js'], ['game/ui/release.js', 'game/tools/release.mts'], ['game/tests/integration/sound.test.mts']),
@@ -193,7 +195,7 @@ for pkg in target_works:
     if 'game/core/campaign.mts' in s_globs + o_globs:
         allowed_works.add('WZ')
     if 'game/tests/integration/play.test.mts' in t_globs:
-        allowed_works.update({'TR','WN','WT','WV','WW','WX','WZ'})
+        allowed_works.update({'MQ','TR','WN','WT','WV','WW','WX','WZ'})
     allowed_ids = {rid: meta for rid, meta in all_reqs.items() if meta[0] in allowed_works}
     for src_globs, strict in [(s_globs, True), (o_globs, False)]:
         if not src_globs:

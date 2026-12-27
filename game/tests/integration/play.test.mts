@@ -99,9 +99,23 @@ test('T.command.group',()=>{
   const blocked=structuredClone(s)
   blocked.units[ids[1]].mp=0
   const stopped=boot(blocked)
-  stopped.tap('2809');stopped.click('group:'+ids[1]);stopped.tap(dest);stopped.click('move')
+  stopped.tap('2809');stopped.click('group:'+ids[1])
+  // Partially unreachable hexes must NOT be highlighted green.
+  assert.doesNotMatch(stopped.el('overlay').innerHTML,/#68b59655/)
+  stopped.board.onpointermove(stopped.point(dest))
+  assert.match(stopped.el('hoverCard').textContent,/全队不可达/)
+  stopped.tap(dest)
+  assert.match(stopped.el('action').innerHTML,/全队不可达.*无法沿同一路线/)
+  assert.match(stopped.el('action').innerHTML,/data-action="move"[^>]*disabled/)
+  stopped.click('move')
   assert.equal(stopped.raw(),exportSave(blocked))
-  assert.match(stopped.el('notice').textContent,/同一路线/)
+  // Low MP mate limits green highlight strictly to common reachable hexes.
+  const lowMp=structuredClone(s)
+  lowMp.units[ids[1]].mp=1
+  const limitedView=boot(lowMp)
+  limitedView.tap('2809');limitedView.click('group:'+ids[1])
+  assert.match(limitedView.el('overlay').innerHTML,/#68b59655/)
+  assert.match(limitedView.el('action').innerHTML,/全队共同可达/)
   const empty=boot(moving());empty.tap('2809');empty.click('group:'+ids[1]);empty.tap(dest);empty.click('move')
   const result=g.restore(empty.raw())
   assert.equal(result.outcome.reason,'empty_board')
@@ -157,6 +171,8 @@ test('T.cinema.odds',()=>{
     const counts=[...t.el('action').innerHTML.matchAll(/data-count="(\d+)"/g)].map(x=>Number(x[1]))
     assert.equal(counts.reduce((a,b)=>a+b,0),tactical?36:6)
     if(!tactical)assert.match(t.el('action').innerHTML,/守损 50%/)
+    assert.match(t.el('action').innerHTML,/class="die-svg"/)
+    assert.match(t.el('action').innerHTML,/dice-legend/)
     assert.equal(t.raw(),saved)
   }
 })
@@ -165,6 +181,8 @@ test('T.cinema.sequence',()=>{
   const t=boot({...apply(battle(),'attack',{ids,to:'2810'}),seed:800})
   t.click('defend')
   assert.match(t.el('stages').innerHTML,/data-hit="4".*1\/1_/)
+  assert.match(t.el('stages').innerHTML,/class="die-svg"/)
+  assert.match(t.el('stages').innerHTML,/攻方损1步.*守方损1步·撤退/)
   assert.equal(g.restore(t.raw()).cursor,1)
   t.click('choose:'+ids[0])
   assert.match(t.el('stages').innerHTML,/2 → 1/)
@@ -650,6 +668,162 @@ test('T.lesson.finish',()=>{
     assert.equal(t.raw(),t.original)
     assert.deepEqual([...t.storage],t.store)
   }
+})
+const region=(s:any)=>{
+  const t=onMap(s)
+  const box=(shiftKey=true)=>{
+    t.board.onpointerdown({...t.point('2708'),shiftKey})
+    t.board.onpointermove(t.point('3110'))
+    assert.match(t.el('tracePath').innerHTML,/<rect/)
+    t.board.onpointerup(t.point('3110'))
+  }
+  const toggle=(h:string)=>{
+    t.board.onpointerdown({...t.point(h),shiftKey:true})
+    t.board.onpointerup(t.point(h))
+  }
+  return {...t,box,toggle}
+}
+const split=()=>{
+  const s=moving()
+  s.units[ids[1]].hex='3009'
+  s.units[guard].hex='2910'
+  return s
+}
+test('T.quick.area',()=>{
+  // lobster-trace: hh.quick.area
+  const s=split(),t=region(s),raw=t.raw()
+  t.click('box');t.box(false)
+  assert.match(t.card.innerHTML,/区域 · 2 枚/)
+  assert.ok(!t.card.innerHTML.includes(guard))
+  t.toggle('3009');assert.match(t.card.innerHTML,/区域 · 1 枚/)
+  t.toggle('3009');t.press('remove:'+ids[0])
+  assert.match(t.card.innerHTML,/领队 3009/)
+  t.right();assert.equal(t.raw(),raw)
+  t.board.onpointerdown({...t.point('2708'),shiftKey:true})
+  t.board.onpointermove(t.point('3110'));t.board.onpointercancel(t.point('3110'))
+  assert.equal(t.el('tracePath').innerHTML,'')
+  assert.ok(!region(battle()).el('mapPhase').innerHTML.includes('data-action="box"'))
+  s.units[ids[1]].done=true
+  const one=region(s);one.box();assert.match(one.card.innerHTML,/区域 · 1 枚/)
+})
+test('T.quick.march',()=>{
+  // lobster-trace: hh.quick.march
+  const s=split();s.units[guard].hex='2310'
+  const t=region(s),raw=t.raw()
+  t.search('2809')
+  t.box();t.tap('2808');t.tap('2808')
+  assert.equal(t.raw(),raw)
+  assert.match(t.card.innerHTML,/3009 → 3008/)
+  assert.ok(parseFloat(t.card.style.left)+245<450,'浮卡应换到领队左侧，避开东侧队员的路线')
+  t.press('move')
+  const expected=apply(apply(s,'move',{id:ids[0],path:['2808'],slow:false}),'move',{id:ids[1],path:['3008'],slow:false})
+  assert.deepEqual(t.read(),expected)
+  const a=region(s);a.box();a.press('rally');a.tap('2909');a.press('move')
+  assert.deepEqual(ids.map(k=>a.read().units[k].hex),['2909','2909'])
+  s.units[ids[1]].mp=0
+  const b=region(s);b.box()
+  assert.doesNotMatch(b.el('overlay').innerHTML,/#68b59655/)
+  assert.match(b.card.innerHTML,/无共同可达格/)
+  b.tap('2808');b.press('move',false)
+  assert.match(b.card.innerHTML,/无法/)
+  assert.equal(b.raw(),exportSave(s))
+  b.right();b.right();assert.ok(b.card.hidden)
+  s.units[ids[1]].mp=4;s.options.fullRules=true
+  const slow=region(s);slow.box();slow.press('slow');slow.tap('2808');slow.press('move')
+  for(const k of ids)assert.equal(slow.read().units[k].mp,1)
+  const other='SHEET2_KMT_R04C01'
+  s.phase=6;s.units[ids[0]].hex='2310';s.units[ids[1]].hex=null;s.control={}
+  for(const key of [guard,other]){s.units[key].steps=1;s.units[key].hex='2810'}
+  const train=region(s)
+  train.toggle('2810');train.press('rail');train.tap('2910');train.press('move')
+  assert.equal(train.read().rail,0)
+  for(const key of [guard,other])assert.equal(train.read().units[key].hex,'2910')
+  s.rail=1
+  const limited=region(s)
+  limited.toggle('2810');limited.press('rail')
+  assert.doesNotMatch(limited.el('overlay').innerHTML,/#68b59655/)
+  limited.tap('2910');limited.press('move',false)
+  assert.match(limited.card.innerHTML,/无法/)
+  assert.equal(limited.raw(),exportSave(s))
+})
+const onMap=(s:any)=>{
+  const t=boot(s),card=t.el('mapOrders')
+  const press=(key:string,verify=true)=>{
+    if(verify)assert.ok(card.innerHTML.includes('data-action="'+key+'"'),key+' '+card.innerHTML.slice(0,120))
+    card.onclick({target:{closest:()=>({dataset:{action:key}})}})
+  }
+  return {...t,card,press,read:()=>g.restore(t.raw())}
+}
+test('T.quick.move',()=>{
+  // lobster-trace: hh.quick.move
+  const s=moving();s.units[guard].hex='2310'
+  const t=onMap(s)
+  t.tap('2809');t.press('unit:'+ids[1]);t.press('group:'+ids[0])
+  t.tap('2808');t.tap('2808')
+  assert.equal(t.read().rev,s.rev)
+  assert.match(t.card.innerHTML,/编组 2/)
+  t.right();t.tap('2807');t.press('move')
+  assert.deepEqual(ids.map(k=>t.read().units[k].hex),['2807','2807'])
+  const single=onMap(s)
+  single.search('2809');single.tap('2809')
+  const sl=parseFloat(single.card.style.left),st=parseFloat(single.card.style.top)
+  assert.ok(!single.card.hidden&&sl>=10&&st>=62,'浮卡应在视口安全边距内且可见')
+  assert.ok(sl+226<450-30||sl>450+30||st+90<325-30||st>325+30,'浮卡不应遮挡所选算子中心')
+  single.tap('2808')
+  assert.equal(single.read().rev,s.rev)
+  single.tap('2808')
+  assert.deepEqual(single.read(),apply(s,'move',{id:ids[0],path:['2808']}))
+})
+test('T.quick.fight',()=>{
+  // lobster-trace: hh.quick.fight
+  const t=onMap({...battle(),seed:700}) // First roll is 4, with losses and retreat.
+  t.tap('2809');t.tap('2810')
+  t.press('join:'+ids[1])
+  assert.match(t.card.innerHTML,/6 对防 3/)
+  t.press('attack')
+  assert.equal(t.read().pending.kind,'defend')
+  assert.equal(t.read().cursor,0)
+  t.press('defend');t.press('choose:'+ids[0])
+  t.tap('2811');t.right();assert.equal(t.read().pending.kind,'retreat')
+  t.tap('2811');t.press('confirmHex');t.press('choose:'+ids[1]);t.press('choose:skip')
+  assert.equal(t.read().pending,null)
+  assert.equal(t.read().units[ids[1]].hex,'2810')
+  assert.equal(t.read().cursor,1)
+})
+test('T.quick.setup',()=>{
+  // lobster-trace: hh.quick.setup
+  const s=g.opening(5),t=onMap(s),id='SHEET2_KMT_R04C01'
+  t.tap('2809');t.press('unit:'+id);t.tap('2910');t.press('place:'+id+':2910')
+  assert.equal(t.read().units[id].hex,'2910')
+  const supply=g.start(5);supply.phase=1;supply.air=4;supply.supply['第七兵团']=0
+  const a=onMap(supply);a.tap('2809');a.press('airdrop:第七兵团')
+  assert.ok(a.read().air<4)
+  const reserve=g.start(5);reserve.phase=2
+  const b=onMap(reserve),unit=reserve.queue.bengbu[0]
+  b.tap('2310');assert.ok(!b.card.innerHTML.includes('wave:bengbu:'))
+  b.tap('2424');b.press('wave:bengbu:'+unit)
+  assert.equal(b.read().units[unit].hex,'2424')
+})
+test('T.quick.guard',()=>{
+  // lobster-trace: hh.quick.guard
+  const s=moving(),t=onMap(s)
+  const phase=t.el('mapPhase')
+  assert.match(phase.innerHTML,/data-action="combat"/)
+  t.tap('2809');t.tap('2808')
+  assert.ok(phase.hidden)
+  phase.onclick({target:{closest:()=>({dataset:{action:'combat'}})}})
+  assert.ok(!t.el('modal').open)
+  t.el('plus').onclick();t.press('fold')
+  assert.doesNotMatch(t.card.innerHTML,/data-action="move"/)
+  t.press('move',false);assert.equal(t.read().rev,s.rev)
+  t.press('fold');t.press('dismiss')
+  t.press('move',false);assert.equal(t.read().rev,s.rev)
+  t.right();assert.ok(t.card.hidden)
+  assert.equal(phase.hidden,false)
+  const cpu=t.el('opponentMode');cpu.value='cpu_pla';cpu.onchange()
+  assert.ok(t.card.hidden&&phase.hidden)
+  const end=onMap(apply(s,'move',{id:ids[0],path:['2808']}))
+  end.tap('2808');assert.ok(end.card.hidden)
 })
 test('T.training.courses',()=>{
   // lobster-trace: hh.training.courses

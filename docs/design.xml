@@ -1014,4 +1014,30 @@
       <acceptance>蚌埠待援队列减少一枚，增援不扣补员，补员用两点恢复一步，随后进入第一行动。</acceptance>
     </requirement>
   </capability>
+  <capability id="hh.quick" title="地图就地指令">
+    <requirement id="hh.quick.move" work="MQ" test="T.quick.move" source="地图选择与确认体验">
+      <statement>地图选兵、同格编组、路线预览和确认。</statement>
+      <acceptance>普通单兵移动可再点同一目标确认，编组或掷骰移动保留明确按钮。预览不改局面，右键逐层取消。</acceptance>
+    </requirement>
+    <requirement id="hh.quick.fight" work="MQ" test="T.quick.fight" source="地图选择与确认体验">
+      <statement>就地选择参与部队并预览战比。</statement>
+      <acceptance>攻方选定目标后就地增减参战者，明确交给守方，与掷骰分开。分损、撤退、挺进可就地处理。</acceptance>
+    </requirement>
+    <requirement id="hh.quick.setup" work="MQ" test="T.quick.setup" source="地图选择与确认体验">
+      <statement>在目标格办理部署、后勤和增援。</statement>
+      <acceptance>堆叠选兵后调整部署，指定指挥部空投，指定增援入口仅列该格波次。</acceptance>
+    </requirement>
+    <requirement id="hh.quick.area" work="MQ" test="T.quick.area" source="区域多选移动">
+      <statement>移动阶段可框选多格己方部队，逐格加减或移除单枚，共用移动类型。</statement>
+      <acceptance>Shift 拖框或地图框选按钮可选择未行动友军。选择与预览不落盘，取消及失去指针清理选框，非移动阶段不激活。</acceptance>
+    </requirement>
+    <requirement id="hh.quick.march" work="MQ" test="T.quick.march" source="区域多选移动">
+      <statement>领队定向保持队形或集结，依次按实际规则执行普通、缓速或铁路移动。</statement>
+      <acceptance>显示各自路线，显式确认，合法结果等于逐支下令。禁用含渡河判定、跨界或未通过校验的批次，保留原存档和逐枚撤销。</acceptance>
+    </requirement>
+    <requirement id="hh.quick.guard" work="MQ" test="T.quick.guard" source="地图选择与确认体验">
+      <statement>地图与指挥栏共用指令许可和取消语义。</statement>
+      <acceptance>受限命令无法提交，电脑行动、终局隐藏地图命令；菜单可收起，平移缩放不改变预选。</acceptance>
+    </requirement>
+  </capability>
 </design>

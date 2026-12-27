@@ -95,7 +95,8 @@ body.blue #action .unit.on{background:#e6f0fb}
 #intent button:hover{background:#ffffff20}
 #intent:not([hidden])~#action .battle-strip{top:60px}
 #action button:disabled,header :disabled{cursor:not-allowed}
-#board *{cursor:inherit!important}
+#board{cursor:grab;touch-action:none;user-select:none}
+#overlay,#intel,#badges,#trails,#cueHalos,#tracePath,#entDecor{pointer-events:none}
 @media(max-width:780px){#intent:not([hidden]){position:static}}
 #cue:not([hidden]){position:absolute;bottom:72px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:12px;width:max-content;max-width:calc(100% - 36px);padding:10px 12px 10px 16px;color:#fff9e7;background:#192f30f7;border:1px solid #d8bb7d;border-radius:9px;box-shadow:0 4px 16px #23180d40;font-size:14px;line-height:1.5}
 #cueText{color:#f3dbab;font-size:13px;overflow-wrap:anywhere}
@@ -204,6 +205,60 @@ body.blue #action .unit.on{background:#e6f0fb}
 .ent-list{padding-left:18px;line-height:1.7;font-size:13px}
 .ent-toggle{display:block;margin:6px 0;font-size:13px}
 #entDecor.reduced{animation:none;transition:none}
+/* Upgraded Wargame Dice & Outcome Board */
+.dice-board{margin:8px 0;border:1px solid #c5b48c;border-radius:7px;background:#fffdf6;overflow:hidden;box-shadow:0 2px 6px #2a1e0e14}
+.dice-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 9px;background:#1f3838;color:#f7eccf;font-size:12px}
+.dice-head strong{font-size:12px;letter-spacing:.02em}
+.die-mod{padding:1px 6px;border-radius:10px;background:#d8bb7d2e;border:1px solid #d8bb7d88;color:#f8dfa2;font-size:11px;white-space:nowrap}
+.dice-subhead{padding:4px 9px;background:#f4ecda;color:#4f4634;font-size:11px;border-bottom:1px solid #e0d4b7}
+.dice-legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 8px;background:#f5eedc;border-bottom:1px solid #e0d4b7;font-size:11px;color:#4d4534}
+.dice-legend i{font-style:normal;padding:0 4px;border-radius:3px;font-weight:600}
+.dice-legend .lg-good{background:#d7efe3;color:#145238}
+.dice-legend .lg-mix{background:#fae9c3;color:#6e4608}
+.dice-legend .lg-bad{background:#f7dcd7;color:#7e1f15}
+.dice-grid,.forecast.dice-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:0;border-radius:0;background:transparent;gap:0}
+.dice-card{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px 5px;text-align:center;min-width:0;border-left:1px solid #e2d8be;gap:2px}
+.dice-card:first-child{border-left:0}
+.dice-card.tone-good{background:#eef8f2}
+.dice-card.tone-mix{background:#fdf5e3}
+.dice-card.tone-bad{background:#fceee9}
+.dice-card.tone-neutral{background:#f4f6f7}
+.dice-top{display:flex;flex-direction:column;align-items:center;gap:1px}
+.die-svg{display:block;flex-shrink:0}
+.die-map{font:700 10px Consolas,monospace;color:#2e4a47;background:transparent!important;padding:0!important}
+.dice-card b,.dice-lbl{font-size:11px;line-height:1.25;color:#1f2c2a;padding:0!important;font-family:inherit;white-space:nowrap}
+.dice-sub{font-size:10px;line-height:1.2;color:#3d4d48;white-space:nowrap}
+.die-raw{font:600 10px Consolas,monospace;color:#6b6350!important;background:#0000000a!important;padding:0 3px!important;border-radius:3px}
+.dice-summary{display:flex;justify-content:space-around;padding:4px 8px;background:#f3ecdb;border-top:1px solid #dfd3b5;font-size:11px;font-weight:700;color:#24433d}
+.dice-foot{padding:5px 9px;background:#f6f0e1;border-top:1px solid #e0d4b7;font-size:11px;color:#5a503d;line-height:1.4}
+.dice-verdict-box{display:flex;align-items:center;gap:8px;padding:7px 9px;margin:6px 0;border-radius:6px;border-left:4px solid #888;background:#f4f4f2;font-size:12px}
+.dice-verdict-box.tone-good{border-left-color:#1e7a52;background:#ebf7f0}
+.dice-verdict-box.tone-mix{border-left-color:#c68314;background:#fdf4df}
+.dice-verdict-box.tone-bad{border-left-color:#a33326;background:#fbece8}
+.dice-verdict-box b{display:block;color:#1c2d2c}
+.dice-verdict-box small{display:block;color:#4e4635}
+.dice-stage{display:flex;align-items:center;gap:10px;padding:6px 0}
+.ds-left{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0}
+.ds-left strong{background:transparent!important;width:auto!important;height:auto!important;animation:diceSpin calc(2 * var(--beat)) var(--beat) both}
+.ds-arrow{font:700 11px Consolas,monospace;color:#f6d585;background:#2a4847;padding:1px 5px;border-radius:8px;white-space:nowrap}
+.ds-body{flex:1;min-width:0}
+.ds-verdict{margin-top:3px;padding:4px 8px;border-radius:5px;font-size:13px;font-weight:700;color:#fffdf6}
+.ds-verdict.tone-good{background:#1f6f4c}
+.ds-verdict.tone-mix{background:#9b6510}
+.ds-verdict.tone-bad{background:#922b1f}
+.ds-verdict.tone-neutral{background:#3c5251}
+.hitTable span{display:flex;flex-direction:column;align-items:center;padding:3px 2px;gap:1px}
+.hitTable .ht-die{font-style:normal;font-size:10px;opacity:.75}
+.hitTable small{font-size:10px;line-height:1.1;opacity:.92;white-space:nowrap}
+.hitTable [data-hit]{outline:2px solid #fff2ba;box-shadow:0 0 8px #f6d585aa;color:#1c2b2a;background:#f6d585}
+.nc-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:5px}
+.nc-cell{display:flex;flex-direction:column;align-items:center;padding:3px 2px;border-radius:4px;font-size:11px;background:#ffffff18;color:#f4ead2}
+.nc-cell.tone-good{background:#1e6b4a66}
+.nc-cell.tone-mix{background:#a16a1066}
+.nc-cell.tone-bad{background:#8f2b1f55}
+.nc-cell.hit{outline:2px solid #f6d585;background:#f6d585;color:#1f2e2d;font-weight:700}
+@media(max-width:440px){.dice-grid,.forecast.dice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dice-card{border-top:1px solid #e2d8be}}
+@media(prefers-reduced-motion:reduce){.ds-left strong,.rollRow strong,.hitTable,.hits,.turnFace{animation:none!important}}
 #tutorial{color:#172a2d;background:#f0d398;border-color:#f0d398;font-weight:700}
 #lesson{padding:0;width:min(1180px,96vw);max-width:96vw;height:min(800px,94dvh);max-height:94dvh;background:#faf6e9;--accent:#9c3828}
 #lesson[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
@@ -258,3 +313,29 @@ body.blue #action .unit.on{background:#e6f0fb}
 .trainingProgress~.teachOdds{margin-top:14px;color:#304e41;font-weight:600}
 @media(max-height:760px){.teachHead,.teachFoot{padding-block:7px}.courseBar button{padding-block:6px}}
 @media(max-width:620px){.courseBar button{font-size:12px}.courseBar button:first-child{flex:1.4}}
+#mapOrders:not([hidden]),#mapPhase:not([hidden]){position:absolute;z-index:4;box-shadow:0 4px 16px #19291c40;border:1px solid #b39258;border-radius:8px;overflow:hidden;background:#fff9ebf2;backdrop-filter:blur(4px);color:#243d39}
+#mapOrders{display:grid;width:min(226px,calc(100% - 48px));font-size:12.5px}
+#mapOrders[hidden]{display:none}
+#mapOrders.folded{width:auto}
+#mapOrders.folded :is(strong,[data-action=dismiss]){display:none}
+#mapOrders button,#mapPhase button{font-size:12.5px;padding:6px 8px;line-height:1.3}
+.mqTitle,#mapPhase:not([hidden]){display:flex;align-items:center;gap:4px;padding:4px;background:#193839;color:#fff9e8}
+#mapOrders:not(.folded):not(.mqHint) .mqTitle{cursor:grab;user-select:none}
+#mapOrders.dragging .mqTitle{cursor:grabbing}
+.mqTitle strong{flex:1;padding-left:5px;font-size:12.5px}
+.mqTitle button,#mapPhase button{background:#295352;color:#ffefc9;border:1px solid #ffffff40}
+.mqTitle button:hover,#mapPhase button:hover{background:#416e68}
+.mqInfo{padding:6px 9px;line-height:1.45;font-size:12px}
+.mqChoices{display:grid;max-height:24vh;overflow-y:auto;overscroll-behavior:contain;padding:4px;gap:3px}
+.mqChoices button{text-align:left}
+.mqUnit{display:flex;align-items:center;gap:8px}
+.mqUnit small{display:block}
+.mqUnit .sprite-thumb{width:32px;height:32px;flex:0 0 32px}
+#mapOrders .mqPrimary{margin:4px;background:#176052;color:white;font-weight:bold;border-color:#194a41}
+#mapOrders .mqPrimary:hover{background:#257665}
+#mapPhase:not([hidden]){bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#193839}
+@media(max-width:900px){#mapPhase:not([hidden]){bottom:55px}}
+#mapOrders:is(.mqHint,.folded){bottom:10px;left:50%;transform:translateX(-50%)}
+#mapOrders.mqHint .mqInfo{padding:4px 9px}
+@media(max-width:940px){.map:has(#mapOrders:is(.mqHint,.folded):not([hidden])) .legend{display:none}#mapOrders:is(.mqHint,.folded){left:10px;transform:none;max-width:calc(100% - 160px)}}
+#mapOrders.folded:has(+ #mapPhase:not([hidden])){bottom:110px}

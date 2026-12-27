@@ -350,3 +350,14 @@
 | T.training.supply | hh.training.supply | TR | I | 先跳过再空投，核对结算前后库存、空军与孤立。 | planned |
 | T.training.ring | hh.training.ring | TR | I | 运行缺口对照，选择七纵进入 2808，推进后勤并辨析被围与孤立。 | planned |
 | T.training.reserve | hh.training.reserve | TR | I | 分别选择两名待援单位，核对蚌埠入场、补员与阶段。 | planned |
+
+## 地图操作
+
+| 用例 | 需求 | 包 | 层 | 输入与步骤 | 状态 |
+|---|---|---|---|---|---|
+| T.quick.move | hh.quick.move | MQ | I | 同格切换、编组改道、取消、再次点击单兵目的地。 | passed |
+| T.quick.fight | hh.quick.fight | MQ | I | 选目标和两队、交接、裁决、分损、确认退路、结束挺进。 | passed |
+| T.quick.setup | hh.quick.setup | MQ | I | 核对部署结果、空军点和蚌埠队列。 | passed |
+| T.quick.guard | hh.quick.guard | MQ | I | 尝试过期命令、折叠、缩放、切换电脑和终局。 | passed |
+| T.quick.area | hh.quick.area | MQ | I | 框选、增减、取消、阶段限制。 | passed |
+| T.quick.march | hh.quick.march | MQ | I | 对照逐枚命令，验证队形、集结和失败不落盘。 | passed |

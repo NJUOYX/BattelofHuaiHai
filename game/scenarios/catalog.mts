@@ -237,8 +237,56 @@ function makePlacer(map: Record<string, any>, units: Record<string, any>, forts:
     if (!hit) throw new Error('剧本找不到合法部署格: ' + id + ' ' + units[id].name)
     place(id, hit)
   }
+  const bestFit = (id: string, pool: string[], anchors: string[]) => {
+    if (!anchors.length) { firstFree(id, pool); return placed[placed.length - 1].hex }
+    let bestHex: string | null = null
+    let bestScore: [number, number, number] = [Infinity, Infinity, Infinity]
+    for (let i = 0; i < pool.length; i++) {
+      const h = pool[i]
+      if (!canFit(units[id], h)) continue
+      let maxD = 0, sumD = 0
+      for (const a of anchors) {
+        const d = mapHexDist(map, h, a)
+        if (d > maxD) maxD = d
+        sumD += d
+      }
+      if (
+        maxD < bestScore[0] ||
+        (maxD === bestScore[0] && sumD < bestScore[1]) ||
+        (maxD === bestScore[0] && sumD === bestScore[1] && i < bestScore[2])
+      ) {
+        bestScore = [maxD, sumD, i]
+        bestHex = h
+      }
+    }
+    if (!bestHex) throw new Error('剧本找不到合法部署格: ' + id + ' ' + units[id].name)
+    place(id, bestHex)
+    return bestHex
+  }
+  const placeGrouped = (unitList: any[], zoneOf: (u: any) => { key: string; pool: string[] }) => {
+    const groups = new Map<string, { pool: string[]; items: any[] }>()
+    for (const u of unitList) {
+      const z = zoneOf(u)
+      const gKey = z.key + '|' + u.setup.armyGroup + '|' + u.setup.formation
+      const g = groups.get(gKey) ?? { pool: z.pool, items: [] }
+      g.items.push(u)
+      groups.set(gKey, g)
+    }
+    for (const g of groups.values()) {
+      const divs = g.items.filter(u => !u.small)
+      const smallCombat = g.items.filter(u => u.small && u.type !== 'hq' && u.type !== 'militia')
+      const hqs = g.items.filter(u => u.type === 'hq')
+      const militia = g.items.filter(u => u.type === 'militia')
+      const divHexes: string[] = []
+      for (const u of divs) divHexes.push(bestFit(u.id, g.pool, divHexes))
+      const combatHexes = [...divHexes]
+      for (const u of smallCombat) combatHexes.push(bestFit(u.id, g.pool, divHexes))
+      for (const u of hqs) bestFit(u.id, g.pool, combatHexes)
+      for (const u of militia) bestFit(u.id, g.pool, combatHexes.length ? combatHexes : divHexes)
+    }
+  }
   const land = (pred: (h: any) => boolean) => Object.values(map).filter((h: any) => !h.water && pred(h)).map((h: any) => h.id)
-  return { placed, usage, place, firstFree, land }
+  return { placed, usage, place, firstFree, placeGrouped, land }
 }
 
 function applyPriorityLoss(units: Record<string, any>, placedIds: string[], budget: number, groupName: string) {
@@ -361,6 +409,7 @@ export function buildEarlyScenarioPack(map: Record<string, any>, units: Record<s
     }
   }
 
+  const onBoardPla: any[] = []
   for (const u of us.filter(u => u.side === 'PLA')) {
     const { formation: f, armyGroup: g } = u.setup
     if (f === '整编') continue
@@ -369,19 +418,19 @@ export function buildEarlyScenarioPack(map: Record<string, any>, units: Record<s
     if (f === '陕南' || (f === '豫西' && u.id !== 'SHEET1_PLA_R11C06') || (g === '中野' && ['二纵', '六纵'].includes(f))) {
       flank.push(u.id); continue
     }
-    if (f === '苏北') p.firstFree(u.id, zones.subei.filter(h => !p.usage.has(h) || p.usage.get(h)!.side === 'PLA'))
-    else if (u.id === 'SHEET1_PLA_R11C06' || f === '豫皖苏' || (g === '中野' && ['一纵', '三纵', '四纵', '九纵'].includes(f))) {
-      p.firstFree(u.id, zones.zhongye.filter(h => !p.usage.has(h) || p.usage.get(h)!.side === 'PLA'))
-    } else if (['三纵', '两广', '冀鲁豫'].includes(f)) {
-      p.firstFree(u.id, zones.huayeWest.filter(h => !p.usage.has(h) || p.usage.get(h)!.side === 'PLA'))
-    } else if (['七纵', '十纵', '十三纵'].includes(f)) {
-      p.firstFree(u.id, zones.huayeNorth.filter(h => !p.usage.has(h) || p.usage.get(h)!.side === 'PLA'))
-    } else if (['十一纵', '江淮'].includes(f)) {
-      p.firstFree(u.id, zones.huayeSouth.filter(h => !p.usage.has(h) || p.usage.get(h)!.side === 'PLA'))
-    } else {
-      p.firstFree(u.id, zones.huayeEast.filter(h => !p.usage.has(h) || p.usage.get(h)!.side === 'PLA'))
-    }
+    onBoardPla.push(u)
   }
+  p.placeGrouped(onBoardPla, u => {
+    const { formation: f, armyGroup: g } = u.setup
+    if (f === '苏北') return { key: 'subei', pool: zones.subei }
+    if (u.id === 'SHEET1_PLA_R11C06' || f === '豫皖苏' || (g === '中野' && ['一纵', '三纵', '四纵', '九纵'].includes(f))) {
+      return { key: 'zhongye', pool: zones.zhongye }
+    }
+    if (['三纵', '两广', '冀鲁豫'].includes(f)) return { key: 'huayeWest', pool: zones.huayeWest }
+    if (['七纵', '十纵', '十三纵'].includes(f)) return { key: 'huayeNorth', pool: zones.huayeNorth }
+    if (['十一纵', '江淮'].includes(f)) return { key: 'huayeSouth', pool: zones.huayeSouth }
+    return { key: 'huayeEast', pool: zones.huayeEast }
+  })
 
   const waves: any[] = [
     { key: 'bengbu', side: 'KMT', label: '徐州剿总蚌埠指挥所', campaignTurn: 2, ids: bengbu, hexes: ['2424'] },
@@ -475,20 +524,21 @@ export function buildScen4Pack(map: Record<string, any>, units: Record<string, a
   const plaNorth: string[] = []
   const plaSouth: string[] = []
   const plaZhongye: string[] = []
+  const onBoardPla: any[] = []
   for (const u of us.filter(u => u.side === 'PLA')) {
     const { formation: f, armyGroup: g } = u.setup
     if (f === '整编' || f === '预备') continue
-    if (g === '中野' || ['豫皖苏', '豫西', '陕南', '苏北'].includes(f)) {
-      p.firstFree(u.id, zones.zhongye.filter(h => !p.usage.has(h) || p.usage.get(h)!.side === 'PLA'))
-      plaZhongye.push(u.id)
-    } else if (['一纵', '三纵', '四纵', '八纵', '九纵', '十二纵', '两广', '渤海', '鲁中南', '冀鲁豫'].includes(f)) {
-      p.firstFree(u.id, zones.north.filter(h => !p.usage.has(h) || p.usage.get(h)!.side === 'PLA'))
-      plaNorth.push(u.id)
-    } else {
-      p.firstFree(u.id, zones.south.filter(h => !p.usage.has(h) || p.usage.get(h)!.side === 'PLA'))
-      plaSouth.push(u.id)
-    }
+    onBoardPla.push(u)
+    if (g === '中野' || ['豫皖苏', '豫西', '陕南', '苏北'].includes(f)) plaZhongye.push(u.id)
+    else if (['一纵', '三纵', '四纵', '八纵', '九纵', '十二纵', '两广', '渤海', '鲁中南', '冀鲁豫'].includes(f)) plaNorth.push(u.id)
+    else plaSouth.push(u.id)
   }
+  p.placeGrouped(onBoardPla, u => {
+    const { formation: f, armyGroup: g } = u.setup
+    if (g === '中野' || ['豫皖苏', '豫西', '陕南', '苏北'].includes(f)) return { key: 'zhongye', pool: zones.zhongye }
+    if (['一纵', '三纵', '四纵', '八纵', '九纵', '十二纵', '两广', '渤海', '鲁中南', '冀鲁豫'].includes(f)) return { key: 'north', pool: zones.north }
+    return { key: 'south', pool: zones.south }
+  })
 
   // Apply deterministic initial step losses (5.22-5.23, 5.26, 5.31-5.33).
   const stepLosses: Record<string, number> = {}

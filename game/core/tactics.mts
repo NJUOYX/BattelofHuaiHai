@@ -90,7 +90,7 @@ export function createGame(data,script=[],hooks={}){
       hooks.onOccupy?.(s,u,u.hex,prev)
     }
   }
-  function step(s,u,from,to,z,rail){
+  function step(s,u,from,to,z,rail,occ,engHexes){
     // lobster-trace: hh.move.chain
     // lobster-trace: hh.move.bridge
     // lobster-trace: hh.move.water
@@ -98,7 +98,18 @@ export function createGame(data,script=[],hooks={}){
     // lobster-trace: hh.move.engineer
     // lobster-trace: hh.move.river
     const d=dir(from,to), h=map[to]
-    if(!d||h.water||!capacity(s,to,[u])||z.has(from)&&z.has(to))return null
+    if(!d||h.water||z.has(from)&&z.has(to))return null
+    if(occ){
+      const o=occ[to]
+      if(o){
+        if(o.mixed||o.side!==u.side)return null
+        const mult=s.forts[to]&&u.side==='KMT'?3:1
+        const selfAtTo=u.hex===to
+        const small=o.small+(u.small&&!selfAtTo?1:0)
+        const normal=o.normal+(!u.small&&!selfAtTo?u.steps:0)
+        if(small>3*mult||normal>6*mult)return null
+      }
+    }else if(!capacity(s,to,[u]))return null
     if(rail){
       if(u.side!=='KMT'||u.walked||armor(u)||u.type==='cavalry'||s.rail<u.steps||
           !map[from].rail.includes(d)||z.has(to)||z.has(from)||[from,to].some(k=>map[k].town&&s.control[k]==='PLA'))return null
@@ -109,7 +120,7 @@ export function createGame(data,script=[],hooks={}){
     if(h.terrain==='mountain'&&armor(u))return null
     const base=(h.terrain==='mountain'?2:1)+(h.town?1:0)+extra
     if(!map[from].river.includes(d))return {cost:base,dice:0}
-    const engineer=list(s).some(v=>v.side===u.side && v.type==='engineer' && [from,to].includes(v.hex))
+    const engineer=engHexes?(engHexes.has(from)||engHexes.has(to)):list(s).some(v=>v.side===u.side && v.type==='engineer' && [from,to].includes(v.hex))
     if(u.type==='engineer'||u.side==='PLA'&&engineer)return {cost:base+1,dice:0}
     const heavy=armor(u)||u.type.startsWith('artillery')||u.type==='cavalry'
     if(u.side==='PLA'&&!heavy)return {cost:base+2,dice:0}
@@ -129,14 +140,27 @@ export function createGame(data,script=[],hooks={}){
     if(s.pending)return result
     const forceSlow=!!(s.options?.fullRules&&u.isolated)
     const maxMp=(slow||forceSlow)?Math.min(u.mp,2):u.mp
+    const occ={},engHexes=new Set()
+    for(const v of list(s)){
+      if(!v.hex)continue
+      if(v.side===u.side&&v.type==='engineer')engHexes.add(v.hex)
+      const o=occ[v.hex]
+      if(!o)occ[v.hex]={side:v.side,normal:v.small?0:v.steps,small:v.small?1:0,mixed:false}
+      else{
+        if(o.side!==v.side)o.mixed=true
+        if(v.small)o.small++
+        else o.normal+=v.steps
+      }
+    }
     const z=zoc(s,enemy(u.side)),queue=[{h:u.hex,path:[],cost:0}],best=new Map()
+    let head=0
     // Keep both spent points and number of cells. They are different constraints.
-    while(queue.length){
-      const item=queue.shift()
+    while(head<queue.length){
+      const item=queue[head++]
       if(!rail && item.path.length+u.walked>=limit(u,s))continue
       for(const h of adjacent(item.h)){
         if(h===u.hex||item.path.includes(h))continue
-        const e=step(s,u,item.h,h,z,rail)
+        const e=step(s,u,item.h,h,z,rail,occ,engHexes)
         if(!e)continue
         const cost=item.cost+e.cost,path=[...item.path,h]
         if(cost>maxMp || (!rail && item.cost>=maxMp))continue

@@ -26,9 +26,10 @@ function createEntPanelsUI(ctx){
     }
     if(view==='career'){
       const sum=api.entSummarizeCareer(prof)
-      const grade=api.entEvaluateGrade(s.scenarioId,'PLA',br,s,window.campaignData?.map)
+      const seat=ctx.getSeat?ctx.getSeat():'PLA'
+      const grade=api.entEvaluateGrade(s.scenarioId,seat,br,s,window.campaignData?.map)
       const outcomeLine=s.outcome?(s.outcome.winner==='DRAW'?'平局':g.army[s.outcome.winner]+'获胜'):'进行中'
-      const html='<div class="ent-card"><h4>原胜负：'+esc(outcomeLine)+'</h4><p>总评：'+(grade.grade?esc(grade.grade)+'（'+grade.total+' 分）':'记录不全，暂不授等级')+'</p><small>版本 '+esc(grade.ratingVersion)+'</small></div>'+
+      const html='<div class="ent-card"><h4>原胜负：'+esc(outcomeLine)+'</h4><p>评价席位：'+esc(g.army[seat]||seat)+' · 总评：'+(grade.grade?esc(grade.grade)+'（'+grade.total+' 分）':'记录不全，暂不授等级')+'</p><small>版本 '+esc(grade.ratingVersion)+'</small></div>'+
         '<div class="ent-card"><h4>本地累计战绩</h4><p>有效登记 '+sum.total+' 局 · 胜 '+sum.wins+' / 平 '+sum.draws+' / 负 '+sum.losses+' · 胜率 '+esc(sum.winRateText)+'</p><p>有效时长：'+(sum.totalActiveMs===null?'暂无':Math.round(sum.totalActiveMs/1000)+' 秒')+'</p></div>'+
         '<div class="ent-actions"><button id="entExportProf">导出个人档案</button></div>'
       show('战绩与战役评价',html,()=>{
