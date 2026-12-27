@@ -256,8 +256,16 @@ test('T.scenarios.switcher', () => {
   el('scenarioSelect').onchange()
   assert.ok(el('round').textContent.includes('1/10'))
   assert.ok(el('round').textContent.includes('23-24日'))
+  // Switching to cpu_kmt on non-scen_3 must preserve rejection notice after onchange render.
+  el('opponentMode').value = 'cpu_kmt'
+  el('opponentMode').onchange()
+  assert.equal(el('opponentMode').value, 'human')
+  assert.match(el('notice').textContent, /仅开放剧本 3/)
+  // Search input resets on scenario switch.
+  el('query').value = '1913'
   el('scenarioSelect').value = 'scen_6'
   el('scenarioSelect').onchange()
+  assert.equal(el('query').value, '')
   assert.ok(el('round').textContent.includes('1/33'))
   el('scenarioSelect').value = 'scen_3'
   el('scenarioSelect').onchange()

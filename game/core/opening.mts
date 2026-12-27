@@ -201,7 +201,7 @@ export function createOpening(ctx:any) {
 
   function checkAssembly(s:any,u:any,h:string){
     // lobster-trace: hh.opening.assembly
-    if(!s.options?.assembly||!s.queue.bengbu.length||dist('2424',h)<=2)return
+    if(!h||!map[h]||!s.options?.assembly||!s.queue.bengbu.length||dist('2424',h)<=2)return
     if(!['第六兵团','第八兵团'].includes(u.formation)&&!data.queue.bengbu.includes(u.id))return
     const removed=s.queue.bengbu.splice(0)
     s.assemblyRemoved=removed

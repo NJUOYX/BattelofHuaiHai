@@ -65,24 +65,25 @@ function createCommands({$,map,esc,view,game,state,getRanges,opponent,store,moda
   // lobster-trace: hh.command.drag
   // lobster-trace: hh.command.panel
   // lobster-trace: hh.command.slots
-  let lastCardHex=null,lastCardRev=-1,lastCardErr='',cardW=220,cardH=60,boardRect=null
+  let lastCardHex=null,lastCardRev=-1,lastCardState=null,lastCardErr='',cardW=220,cardH=60,boardRect=null
   const hover=(h,e)=>{
     const card=$('hoverCard')
     if(!h){
-      if(!card.hidden){card.hidden=true;lastCardHex=null;boardRect=null}
+      if(!card.hidden){card.hidden=true;lastCardHex=null;lastCardState=null;boardRect=null}
       return
     }
     const s=state(),ri=getRanges?.()?.[h]
     const err=ri?.groupOk===false?(ri.groupError||'部分棋子无法到达'):''
-    if(card.hidden||h!==lastCardHex||s.rev!==lastCardRev||err!==lastCardErr){
+    if(card.hidden||h!==lastCardHex||s.rev!==lastCardRev||s!==lastCardState||err!==lastCardErr){
       const m=map[h],g=game()
       const features=[m.town?'城镇':m.village?'村庄':'',m.terrain==='mountain'?'山地':m.water?'水域':'',m.river.length?'河流':'',m.road.length?'道路':'',m.rail.length?'铁路':'',s.forts[h]?'工事 '+s.forts[h]:''].filter(Boolean)
-      const units=g.at(s,h).map(u=>u.name+' · '+u.formation+'　兵 '+u.steps+' 攻 '+g.stat(u,'attack')+' 防 '+g.stat(u,'defense')+' 移 '+u.mp+(u.done?' 已动':'')+(u.isolated?' 孤立':''))
+      const fmtForm=u=>(!u.formation||u.independent||/^SHEET\d+_/.test(u.formation))?'直属':u.formation
+      const units=g.at(s,h).map(u=>u.name+' · '+fmtForm(u)+'　兵 '+u.steps+' 攻 '+g.stat(u,'attack')+' 防 '+g.stat(u,'defense')+' 移 '+u.mp+(u.done?' 已动':'')+(u.isolated?' 孤立':''))
       const lines=[h+' '+(m.name||'')+' · '+(features.join(' / ')||'平地'),...units]
       if(err)lines.push('⚠ 全队不可达：'+err)
       card.textContent=lines.join('\n')
       card.hidden=false
-      lastCardHex=h;lastCardRev=s.rev;lastCardErr=err
+      lastCardHex=h;lastCardRev=s.rev;lastCardState=s;lastCardErr=err
       boardRect=$('board').getBoundingClientRect?.()||null
       if(card.offsetWidth)cardW=card.offsetWidth
       if(card.offsetHeight)cardH=card.offsetHeight

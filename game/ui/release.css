@@ -69,7 +69,7 @@ body.blue #action .unit.on{background:#e6f0fb}
 .setup>.primary{width:100%;margin:4px 0}
 .setup small{display:block;line-height:1.6;color:#605840}
 #steps li{white-space:nowrap}
-#scenarioSelect,#opponentMode{background:#21403e;color:#f5ebd0;border:1px solid #6b887d;border-radius:4px;padding:4px 8px;font:inherit;font-size:13px;max-width:220px}
+#scenarioSelect,#opponentMode{background:#21403e;color:#f5ebd0;border:1px solid #6b887d;border-radius:4px;padding:4px 8px;font:inherit;font-size:13px;max-width:240px;white-space:nowrap;text-overflow:ellipsis}
 #aiPanel{margin:0;padding:10px 16px;background:#eef3f7;border-left:4px solid #235989;border-bottom:1px solid #c5d2dd;font-size:12px}
 #aiPanel .ai-head strong{display:block;color:#1b456b;font-size:13px;margin-bottom:2px}
 #aiPanel .ai-head span{display:block;color:#4a5864;line-height:1.4;margin-bottom:6px}
@@ -89,7 +89,7 @@ body.blue #action .unit.on{background:#e6f0fb}
 .audio-panel small{display:block;margin-top:16px;color:#615b4d}
 @media(max-width:1100px){header{gap:8px;padding-inline:12px}nav{gap:4px}nav button{padding-inline:7px}}
 @media(max-width:910px){header{height:auto;min-height:62px;flex-wrap:wrap;padding-block:6px}nav{flex-wrap:wrap}}
-#intent:not([hidden]){position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;background:#203b3b;color:#fffaf0;border-bottom:2px solid #c7a565;font-size:13px}
+#intent:not([hidden]){position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 12px;background:#203b3b;color:#fffaf0;border-bottom:2px solid #c7a565;font-size:13px}
 #intent small{display:block;color:#e6d3a1;font-size:12px}
 #intent button{border-color:#aebfaf;color:inherit;padding:5px 10px;white-space:nowrap}
 #intent button:hover{background:#ffffff20}
@@ -247,6 +247,7 @@ body.blue #action .unit.on{background:#e6f0fb}
 .ds-verdict.tone-mix{background:#9b6510}
 .ds-verdict.tone-bad{background:#922b1f}
 .ds-verdict.tone-neutral{background:#3c5251}
+.ds-verdict small{color:#fff3d1;opacity:.92;font-weight:500}
 .hitTable span{display:flex;flex-direction:column;align-items:center;padding:3px 2px;gap:1px}
 .hitTable .ht-die{font-style:normal;font-size:10px;opacity:.75}
 .hitTable small{font-size:10px;line-height:1.1;opacity:.92;white-space:nowrap}
@@ -334,7 +335,8 @@ body.blue #action .unit.on{background:#e6f0fb}
 #mapOrders .mqPrimary{margin:4px;background:#176052;color:white;font-weight:bold;border-color:#194a41}
 #mapOrders .mqPrimary:hover{background:#257665}
 #mapPhase:not([hidden]){bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#193839}
-@media(max-width:900px){#mapPhase:not([hidden]){bottom:55px}}
+.map:has(#mapPhase:not([hidden])) #cue:not([hidden]){bottom:64px}
+@media(max-width:900px){#mapPhase:not([hidden]){bottom:55px}.map:has(#mapPhase:not([hidden])) #cue:not([hidden]){bottom:108px}}
 #mapOrders:is(.mqHint,.folded){bottom:10px;left:50%;transform:translateX(-50%)}
 #mapOrders.mqHint .mqInfo{padding:4px 9px}
 @media(max-width:940px){.map:has(#mapOrders:is(.mqHint,.folded):not([hidden])) .legend{display:none}#mapOrders:is(.mqHint,.folded){left:10px;transform:none;max-width:calc(100% - 160px)}}

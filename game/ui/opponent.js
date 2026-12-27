@@ -115,15 +115,17 @@ function createOpponentController(opts){
     }
     const g=getGame()
     if(g.scenarioId!=='scen_3'){
-      onNote('首版对战电脑仅开放剧本 3《主力对决》，已保持双人模式。')
+      const msg='首版对战电脑仅开放剧本 3《主力对决》，已保持双人模式。'
+      onNote(msg)
       if(picker)picker.value='human'
-      session=null;store=null;renderPanel();return
+      session=null;store=null;renderPanel();return msg
     }
     const humanSeat=val==='cpu_pla'?'KMT':'PLA'
     store=api.createCpuStorage(rawStore,g)
     session=api.createSessionState('cpu',humanSeat,'cpu-'+Date.now())
     session.paused=true
     saveCpu();onSync();renderPanel()
+    return ''
   }
 
   function tryLoadForScenario(g){
@@ -153,7 +155,7 @@ function createOpponentController(opts){
       session.difficulty=level.value;session.lastReason=null;session.sessionRev++;jobId++;lastFp=''
       saveCpu();renderPanel();schedule()
     }
-    if(mode)mode.onchange=()=>{setMode(mode.value);onRender()}
+    if(mode)mode.onchange=()=>{const warnMsg=setMode(mode.value);onRender();if(warnMsg)onNote(warnMsg)}
     if(toggle)toggle.onclick=()=>{
       if(!isActive())return
       session.paused=!session.paused

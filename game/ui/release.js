@@ -16,6 +16,7 @@ function bootRelease(){
   let db=window.campaignApi.createCampaignStorage(rawStore,g,sid)
   const board=$('board'),map=campaignData.map
   const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+  const formName=u=>(!u?.formation||u.independent||/^SHEET\d+_/.test(u.formation))?'直属':u.formation
   const color=f=>f==='PLA'?'#a33326':'#235989'
   const phaseLabels=['准备','后勤','增援','解放军第一行动','蒋军第一行动','解放军第二行动','蒋军第二行动','结束']
   const freshState=()=>g.spec.hasOpening?g.opening():g.start()
@@ -62,6 +63,9 @@ function bootRelease(){
     document.title='大决战：淮海战役 · '+g.spec.shortTitle
     if(opponent&&sid!=='scen_3')opponent.setMode('human')
     fortFrom=selection=pin=null;opt={};rail=false;slow=false;id=to=null;ids=[];ranges={};rangeCacheKey='';lastRangeState=null;hex='2310'
+    if($('query'))$('query').value=''
+    if($('findStatus'))$('findStatus').textContent=''
+    try{commands?.hover?.(null)}catch{}
     entBranch?.attachLoad(s);momentsUI?.clear()
     fitAll=false;center=[2390,1040];zoom=.85
     render()
@@ -337,7 +341,7 @@ function bootRelease(){
   }
 
   function unitCard(u,on=false,key='unit',dis=false){
-    const tags=[u.type==='militia'?(u.mode==='M'?'地方武装':'民团'):'',u.perpetual&&s.options?.fullRules?'永':'',s.options?.fullRules&&u.fatigue?'疲'+u.fatigue:'',u.done?'已动':'',u.isolated?'孤立':'',u.status===2?'失能':u.status?'疲惫':'',u.backPending?'背面待核':''].filter(Boolean)
+    const tags=[u.type==='militia'?(u.mode==='M'?'地方武装':'民团'):'',u.perpetual&&s.options?.fullRules?'永':'',s.options?.fullRules&&u.fatigue?'疲'+u.fatigue:'',u.walked>0&&!u.done&&u.mp>0?'续移':'',u.done?'已动':'',u.isolated?'孤立':'',u.status===2?'失能':u.status?'疲惫':'',u.backPending?'背面待核':''].filter(Boolean)
     return btn(key+':'+u.id,thumb(u)+'<span>'+esc(u.name)+' · '+u.hex+'<small>兵 '+u.steps+' 攻 '+g.stat(u,'attack')+' 防 '+g.stat(u,'defense')+' 移 '+u.mp+(tags.length?' · '+tags.join('/'):'')+'</small></span>','unit'+(on?' on':''),dis)
   }
   const outcomeReasons={vp:'比较双方胜利点',liquidation_20:'清算达到 20 点',bengbu_captured:'解放军占领蚌埠',empty_board:'对方已无在场部队',all_isolated:'对方部队全部孤立',liquidation_reroll:'终局清算判定',main_force_phobia:'主力恐惧症'}
@@ -411,13 +415,14 @@ function bootRelease(){
       try{
         const r=g.odds(s,team,target,off,defend?opt:{})
         html+='<div class="readout">攻 '+r.attack+' 对防 '+r.defense+'　<b>'+r.column+'</b>　骰点 '+(r.modifier>=0?'+':'')+r.modifier+(r.reasons.length?'<br>'+esc(r.reasons.join('，')):'')+'</div>'
+        if(defend)html+=modifiers(guards.map(u=>u.id),target,true)
         html+=forecast(r,team,off)
         canRoll=true
       }catch(e){html+='<div class="readout">'+esc(e.message)+'</div>'}
     }
     html+='<div class="options">'+btn(defend?'abort':'clear',defend?'取消交战':'重选目标')+btn(defend?'defend':'attack',defend?'掷骰裁决':'交给守方确认','primary',!canRoll)+'</div>'
     html+='</section>'
-    if(defend||team.length)html+=modifiers(defend?guards.map(u=>u.id):team,target,defend)
+    if(!defend&&team.length)html+=modifiers(team,target,false)
     if(!defend)html+='<h4>可参战部队 · 已选 '+ids.length+'</h4>'+candidates(target).map(u=>unitCard(u,ids.includes(u.id),'join')).join('')
     return html+'<h4>守军</h4>'+guards.map(u=>unitCard(u,false,'unit',true)).join('')
   }
@@ -452,9 +457,11 @@ function bootRelease(){
     let html=''
     if(selected&&selected.side===ready()&&!selected.done){
       const items=g.field.options(s,selected)
-      if(items.length||selected.status){
+      const needsRest=selected.status>0||(!!s.options?.fullRules&&(selected.fatigue??0)>0)
+      const canRest=needsRest&&!selected.isolated&&!selected.walked&&!s.broken.includes(selected.formation)&&(!!s.options?.fullRules||!g.zoc(s,g.enemy(selected.side)).has(selected.hex))
+      if(items.length||needsRest){
         html+='<section class="field"><h4>'+esc(selected.name)+' · '+selected.hex+'</h4>'
-        if(selected.status)html+=btn('rest','休整一级','next')
+        if(needsRest)html+=btn('rest',selected.status===0&&selected.fatigue>0?'休整（清除疲劳）':'休整一级','next',!canRest)
         for(const item of items)html+=btn(item.type+':'+id+(item.to?':'+item.to:''),esc(item.label),'next')
         html+='</section>'
       }
@@ -481,7 +488,7 @@ function bootRelease(){
     const title=s.outcome?'终局':p?g.army[p.side]+' · '+({defend:'应战',loss:'分配损失',reroll:'渡河重掷',evade:'提前转移',retreat:'撤退',advance:'挺进'})[p.kind]:g.phases[s.phase]
     const move='选择己方部队，再点亮起的格子。'
     const fight=to?'勾选参战部队，核对战比后交给守方。':'选择金框敌格发起进攻，或执行专项行动。'
-    const tips=['推进后重置空军点数。','按需空投，再推进检查补给。','增援、补员完成后推进。',s.combat?fight:move,fight,s.combat?fight:move,'仅可移动或执行专项行动。',s.turn===(s.maxTurns??g.spec.turns)?'核对积分后结算本局。':'推进完成清算并开始下回合。',s.combat?fight:move,s.combat?fight:move]
+    const tips=['推进后重置空军点数。','按需空投，再推进检查补给。','增援、补员完成后推进。',s.combat?fight:move,'蒋军第一行动仅限进攻（移动安排在「蒋二」阶段）。'+fight,s.combat?fight:move,'仅可移动或执行专项行动。',s.turn===(s.maxTurns??g.spec.turns)?'核对积分后结算本局。':'推进完成清算并开始下回合。',s.combat?fight:move,s.combat?fight:move]
     const prompt=s.outcome?'打开战报查看积分来源。':p?({defend:'请守方选择支援，再掷骰裁决。',loss:'选择一枚单位承担损失。',reroll:'决定是否使用工兵重掷。',retreat:'点金框格预览撤退位置。',evade:'点金框格预览转移位置。',advance:'选择挺进单位或结束挺进。'})[p.kind]:tips[s.phase]
     return '<strong>'+title+'</strong>'+(s.options.fullRules?'<small>完整规则</small>':'')+(s.options.assembly?'<small>组建完毕</small>':'')+(s.options.airdroppedOrder?'<small>空投手谕</small>':'')+'<div>'+prompt+'</div>'
   }
@@ -514,7 +521,7 @@ function bootRelease(){
     html+='<h3>'+label(hex)+' · 驻军</h3>'+g.at(s,hex).map(v=>unitCard(v,id===v.id,'unit',v.side!==o.stage)).join('')
     if(kmt&&s.forts[hex])html+=btn('pickFort:'+hex,'调整 '+s.forts[hex]+' 级工事','next')
     if(!kmt&&(towns.includes(hex)||marked.includes(hex)))html+=btn('mark:'+hex,marked.includes(hex)?'移除占领标记':'添加占领标记','next')
-    return html+'<details><summary>定位部队 · '+us.length+' 枚</summary>'+us.map(v=>btn('focus:'+v.id,v.hex+' · '+esc(v.formation+' '+v.name),'next')).join('')+'</details></section>'
+    return html+'<details><summary>定位部队 · '+us.length+' 枚</summary>'+us.map(v=>btn('focus:'+v.id,v.hex+' · '+esc((formName(v)!=='直属'?formName(v)+' ':'')+v.name),'next')).join('')+'</details></section>'
   }
   function reservePanel(){
     // lobster-trace: hh.preflight.attack
@@ -539,7 +546,10 @@ function bootRelease(){
       entries+='<details class="quick"><summary>'+esc(w.label)+' · '+available.length+' 枚 → '+target+'</summary>'+
         (w.hexes.length>1?'<p>点地图选择增援格 · '+w.hexes.join('、')+'</p>':'')+
         (enemy(target)?'<p>敌军占领，无法直接入场。</p>':'')+
-        available.map(k=>btn('wave:'+w.key+':'+k,esc(s.units[k].name)+' → '+target,'next',enemy(target))).join('')+'</details>'
+        available.map(k=>{
+          const fullHex=!enemy(target)&&!g.capacity(s,target,[s.units[k]])
+          return btn('wave:'+w.key+':'+k,esc(s.units[k].name)+' → '+target+(fullHex?'（堆叠已满）':''),'next',enemy(target)||fullHex)
+        }).join('')+'</details>'
     }
     let fights=''
     for(const [h,team] of battles){
@@ -563,9 +573,12 @@ function bootRelease(){
     if(s.outcome)return renderOutcome()
     if(s.pending)return pendingPanel()
     let html='<div class="two">'+([3,5,8,9].includes(s.phase)&&!s.combat?btn('combat','转入战斗'):'')+btn('next',g.side(s)?'结束行动 →':s.phase===2&&opponent.isActive()?'完成本方增援 →':s.phase===7&&s.turn>=(s.maxTurns??g.spec.turns)?'结算胜负':'推进至下一阶段 →','primary')+'</div>'
-    if(g.side(s)&&!to&&!id&&s.phase!==6){
-      html+=btn('strikeList',opt.strikes?'收起可攻部队':'筛选可攻部队','next')
-      if(opt.strikes){
+    if(g.side(s)&&!to&&!id){
+      const freeCount=commands.free().length
+      if(s.phase!==6||freeCount>0){
+        html+='<div class="two">'+(freeCount>0?btn('nextFree','下一未动部队（'+freeCount+'）','next'):'')+(s.phase!==6?btn('strikeList',opt.strikes?'收起可攻部队':'筛选可攻部队','next'):'')+'</div>'
+      }
+      if(opt.strikes&&s.phase!==6){
         const us=commands.strikes()
         html+='<h4>可攻部队 · '+us.length+'</h4>'+us.map(u=>unitCard(u,false,'focus')).join('')
       }
@@ -597,7 +610,7 @@ function bootRelease(){
       for(const f of Object.keys(s.supplyMax)){
         if(!all().some(u=>u.type==='hq'&&u.formation===f))continue
         html+=btn('airdrop:'+f,'空投 '+f+'（余 '+(s.supply[f]??0)+'/'+s.supplyMax[f]+'）','next',s.air<1||s.supply[f]>=s.supplyMax[f])
-        if(s.options.xuzhouTransfer&&f!=='徐州剿总')html+=btn('transferSupply:'+f,'徐剿转配 1 点 → '+f,'next',(s.supply['徐州剿总']??0)<1)
+        if(s.options.xuzhouTransfer&&f!=='徐州剿总')html+=btn('transferSupply:'+f,'徐剿转配 1 点 → '+f,'next',!g.full.canTransferSupply(s,f,1))
       }
     }
     if(s.phase===2){
@@ -610,14 +623,20 @@ function bootRelease(){
         if(u.returnTurn>s.turn)continue
         html+='<p>全图查看红框补给源，选格后确认。</p>'+btn('rebuild:'+u.id+':'+hex,'在 '+hex+' 入场','next',!g.field.canReturn(s,u,hex))
       }
-      for(const u of all().filter(x=>x.side==='PLA'&&x.type==='infantry'&&x.steps<x.maxSteps))html+=btn('repair:'+u.id,'补员 '+esc(u.name)+'（耗 2 点）','next',s.replacements<2)
+      for(const u of all().filter(x=>x.side==='PLA'&&x.type==='infantry'&&x.steps<x.maxSteps))html+=btn('repair:'+u.id,'补员 '+(formName(u)!=='直属'?esc(formName(u))+' · ':'')+esc(u.name)+' · '+u.hex+'（耗 2 点）','next',s.replacements<2)
+      const pickHq=(side,reorgUnit)=>{
+        const hqs=all().filter(u=>u.side===side&&u.type==='hq').sort((a,b)=>(b.hex===hex?1:0)-(a.hex===hex?1:0))
+        if(!hqs.length)return null
+        const ok=hqs.find(u=>g.capacity(s,u.hex,[reorgUnit]))
+        return {hq:ok||hqs[0],ok:!!ok}
+      }
       const plaReorg=g.list(s).filter(u=>!u.hex&&u.side==='PLA'&&u.setup.formation==='整编')
-      const plaHq=all().find(u=>u.side==='PLA'&&u.type==='hq')
-      if(plaReorg.length&&plaHq)html+=btn('reorg:'+plaReorg[0].id+':'+plaHq.id,'整编旅入场 · '+esc(plaReorg[0].name)+' → '+plaHq.hex+'（耗 2 补员）','next',s.replacements<2)
+      const plaPick=plaReorg.length?pickHq('PLA',plaReorg[0]):null
+      if(plaPick)html+=btn('reorg:'+plaReorg[0].id+':'+plaPick.hq.id,'整编旅入场 · '+esc(plaReorg[0].name)+' → '+plaPick.hq.hex+'（耗 2 补员）'+(plaPick.ok?'':'（堆叠已满）'),'next',s.replacements<2||!plaPick.ok)
       const kmtReady=(s.kmtReorgReady??[]).some(e=>e.availableTurn<=s.turn)
       const kmtReorg=g.list(s).filter(u=>!u.hex&&u.side==='KMT'&&u.setup.formation==='整编')
-      const kmtHq=all().find(u=>u.side==='KMT'&&u.type==='hq')
-      if(kmtReady&&kmtReorg.length&&kmtHq)html+=btn('reorg:'+kmtReorg[0].id+':'+kmtHq.id,'整编师入场 · '+esc(kmtReorg[0].name)+' → '+kmtHq.hex,'next')
+      const kmtPick=kmtReady&&kmtReorg.length?pickHq('KMT',kmtReorg[0]):null
+      if(kmtPick)html+=btn('reorg:'+kmtReorg[0].id+':'+kmtPick.hq.id,'整编师入场 · '+esc(kmtReorg[0].name)+' → '+kmtPick.hq.hex+(kmtPick.ok?'':'（堆叠已满）'),'next',!kmtPick.ok)
       if(s.options.tankReplenish&&(s.tankTrack??[]).some(x=>x.pos===0))html+=btn('restoreTank','恢复解放军坦克大队','next')
     }
     if(g.side(s))html+='<h2>'+g.army[ready()]+'移动</h2><p>选择己方单位，再点亮起的格子预览路线。橙色格需要掷骰渡河。</p>'
@@ -869,6 +888,13 @@ function bootRelease(){
     if(cmd==='openCareer')return entPanels?.openView('career')
     if(cmd==='openFilm')return entPanels?.openView('film')
     if(cmd==='strikeList'){opt.strikes=!opt.strikes;render();return}
+    if(cmd==='nextFree'){
+      const us=commands.free()
+      if(!us.length){note('没有未行动部队');return}
+      const u=us[(us.findIndex(v=>v.id===id)+1)%us.length]
+      id=u.id;hex=u.hex;rail=slow=false;opt={};ids=[];center=[map[hex].x,map[hex].y];fitAll=false;zoom=Math.max(1,zoom)
+      render();$('panel').scrollTop=0;return
+    }
     if(cmd==='box'){opt.box=!opt.box;render();return}
     if(cmd==='remove'){setArea(opt.area.filter(v=>v!==k));return}
     if(cmd==='rally'){opt.rally=!opt.rally;render();return}
@@ -1109,7 +1135,7 @@ function bootRelease(){
   $('save').onclick=exportFile
   $('load').onclick=()=>$('file').click()
   $('file').onchange=e=>importFile(e.target)
-  $('reset').onclick=()=>modal('<h2>开启新的 '+esc(g.spec.title)+' 对局？</h2><p>当前独立存档槽位将被覆盖，请先导出备份。</p>',()=>{playback.clear();s=freshState();opponent?.reset();fortFrom=selection=pin=null;fitAll=false;center=[2390,1040];zoom=.85;opt={};rail=false;id=to=null;ids=[];ranges={};rangeCacheKey='';lastRangeState=null;hex='2310';entBranch?.startNew(sid);momentsUI?.clear();sync();render()})
+  $('reset').onclick=()=>modal('<h2>开启新的 '+esc(g.spec.title)+' 对局？</h2><p>当前独立存档槽位将被覆盖，请先导出备份。</p>',()=>{playback.clear();s=freshState();opponent?.reset();fortFrom=selection=pin=null;if($('query'))$('query').value='';if($('findStatus'))$('findStatus').textContent='';try{commands?.hover?.(null)}catch{};fitAll=false;center=[2390,1040];zoom=.85;opt={};rail=false;id=to=null;ids=[];ranges={};rangeCacheKey='';lastRangeState=null;hex='2310';entBranch?.startNew(sid);momentsUI?.clear();sync();render()})
   function openReport(){
     // lobster-trace: hh.preflight.matrix
     // lobster-trace: hh.session.report
@@ -1185,7 +1211,14 @@ function bootRelease(){
   const entAmbience=entApi?entApi.entCreateAmbienceMixer(entStore,{onWarn:m=>note(m)}):null
   const entCollection=entApi?entApi.entCreateCollectionStore(entStore):null
   const sceneDecor=typeof createSceneDecor==='function'?createSceneDecor({$,map,esc}):null
-  const momentsUI=typeof createMomentsUI==='function'?createMomentsUI({$,esc,onLocate:h=>locate(h),onOpenDetails:()=>entPanels?.openView('honours')}):null
+  const momentsUI=typeof createMomentsUI==='function'?createMomentsUI({$,esc,onLocate:h=>locate(h),onOpenDetails:(current,details)=>{
+    const items=[current,...(details||[])].filter(Boolean)
+    const rows=items.map(it=>'<div class="entry" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #d4c49c"><span><strong>'+esc(it.title||'事件')+'</strong> · '+esc(it.detail||'')+'</span>'+(it.hex?'<button data-md-hex="'+esc(it.hex)+'">定位 '+esc(it.hex)+'</button>':'')+'</div>').join('')
+    modal('<h2>'+esc(current?.title||'事件明细')+'（共 '+items.length+' 项）</h2><div style="max-height:55vh;overflow:auto">'+rows+'</div><div class="options"><button id="mdHonours">查看部队战史与功勋</button><button id="mdClose" class="primary">关闭</button></div>')
+    for(const b of $('body').querySelectorAll?.('[data-md-hex]')||[])b.onclick=()=>{$('modal').close();locate(b.dataset.mdHex)}
+    if($('mdHonours'))$('mdHonours').onclick=()=>{$('modal').close();entPanels?.openView('honours')}
+    if($('mdClose'))$('mdClose').onclick=()=>$('modal').close()
+  }}):null
   const entPanels=typeof createEntPanelsUI==='function'?createEntPanelsUI({
     $,esc,getGame:()=>g,getState:()=>s,getBranch:()=>entBranch?.getCurrent()||{facts:[],moments:[],hadUndo:false},
     getProfile:()=>entProfile,getSettings:()=>entSettings,

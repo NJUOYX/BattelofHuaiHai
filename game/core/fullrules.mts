@@ -101,6 +101,21 @@ export function createFullRules(ctx: any) {
     add(s, '徐州剿总物资供给 · 向 ' + targetFormation + ' 转配 ' + amount + ' 点补给')
   }
 
+  function canTransferSupply(s: any, targetFormation: string, amount = 1) {
+    // lobster-trace: hh.fullrules.campaign_opts
+    if (!s.options?.xuzhouTransfer || s.phase !== 1) return false
+    if (targetFormation === '徐州剿总' || !Number.isInteger(amount) || amount < 1) return false
+    const xzHq = list(s).find((u: any) => u.hex && u.side === 'KMT' && u.formation === '徐州剿总' && u.type === 'hq')
+    const dstHq = list(s).find((u: any) => u.hex && u.side === 'KMT' && u.formation === targetFormation && u.type === 'hq')
+    if (!xzHq || !dstHq) return false
+    if ((s.supply['徐州剿总'] ?? 0) < amount) return false
+    const maxDst = s.supplyMax[targetFormation] ?? 0
+    if ((s.supply[targetFormation] ?? 0) + amount > maxDst) return false
+    const plaOcc = new Set(list(s).filter((u: any) => u.hex && u.side === 'PLA').map((u: any) => u.hex))
+    const blocked = new Set<string>([...zoc(s, 'PLA'), ...plaOcc])
+    return hasSupplyLine(xzHq.hex, dstHq.hex, blocked, xzHq.range ?? 3)
+  }
+
   function recordTankKill(s: any, u: any) {
     // lobster-trace: hh.fullrules.campaign_opts
     if (!s.options?.tankReplenish || u.side !== 'KMT' || u.steps > 0) return
@@ -309,6 +324,7 @@ export function createFullRules(ctx: any) {
     promotionPairs,reserves,reserveFor,reserveRest,finishReserve,
     promoteMilitia,
     transferXuzhouSupply,
+    canTransferSupply,
     recordTankKill,
     tickTankTrack,
     restorePlaTank,

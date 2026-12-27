@@ -11,6 +11,8 @@ function createEntPanelsUI(ctx){
     if(!d)return
     d.innerHTML='<div class="ent-head"><strong>'+esc(title)+'</strong><button id="entClose">关闭</button></div><div class="ent-body">'+html+'</div>'
     d.showModal()
+    d.oncancel=e=>{e.preventDefault();close()}
+    d.onclick=e=>{if(e.target===d)close()}
     if($('entClose'))$('entClose').onclick=close
     if(typeof bind==='function')bind(d)
   }

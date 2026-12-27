@@ -6,7 +6,7 @@ function createMapOrders({$,board,map,esc,label,dispatch,cancel}){
   const clamp=(v,a,b)=>Math.max(a,Math.min(v,b))
   const bounds=()=>{
     const w=board.clientWidth||900,h=board.clientHeight||650
-    const safeL=10,safeR=Math.max(safeL,w-cw-36),safeT=62,safeB=Math.max(safeT,h-ch-54)
+    const safeL=10,safeR=Math.max(safeL,w-cw-36),safeT=62,safeB=Math.max(safeT,h-ch-64)
     return {w,h,safeL,safeR,safeT,safeB}
   }
   const addAvoid=(bag,hexKey,weight)=>{
@@ -71,13 +71,18 @@ function createMapOrders({$,board,map,esc,label,dispatch,cancel}){
     }
     const obstacles=[]
     const mini=$('mini'),layerTray=$('layerTray'),cue=$('cue')
+    const topFallback=w<=1060?100:62
     if(mini?.hidden===false){
       const mw=mini.offsetWidth||200,mh=mini.offsetHeight||130
-      obstacles.push([w-mw-20,74,mw+12,mh+12])
+      const ml=Number.isFinite(mini.offsetLeft)&&mini.offsetLeft>0?mini.offsetLeft:w-mw-18
+      const mt=Number.isFinite(mini.offsetTop)&&mini.offsetTop>0?mini.offsetTop:(w<=1060?100:74)
+      obstacles.push([ml-6,mt-6,mw+12,mh+12])
     }
     if(layerTray?.hidden===false){
       const lw=layerTray.offsetWidth||292,lh=layerTray.offsetHeight||210
-      obstacles.push([10,58,lw+8,lh+8])
+      const ll=Number.isFinite(layerTray.offsetLeft)&&layerTray.offsetLeft>0?layerTray.offsetLeft:14
+      const lt=Number.isFinite(layerTray.offsetTop)&&layerTray.offsetTop>0?layerTray.offsetTop:topFallback
+      obstacles.push([ll-6,lt-6,lw+12,lh+12])
     }
     if(cue?.hidden===false)obstacles.push([w/2-220,h-145,440,82])
     if(phase?.hidden===false)obstacles.push([w/2-140,h-58,280,50])
@@ -93,7 +98,7 @@ function createMapOrders({$,board,map,esc,label,dispatch,cancel}){
         if(d2<hexR2)pen+=pt.w*(1+(1-Math.sqrt(d2)/hexR))
       }
       for(const [rx,ry,rw,rh] of obstacles){
-        if(ax<rx+rw&&ax+cw>rx&&ay<ry+rh&&ay+ch>ry)pen+=35
+        if(ax<rx+rw&&ax+cw>rx&&ay<ry+rh&&ay+ch>ry)pen+=90
       }
       const mx=ax+cw/2,my=ay+ch/2
       const edgeDist=Math.min(ax-safeL,safeR-ax)/halfSpan
@@ -117,7 +122,7 @@ function createMapOrders({$,board,map,esc,label,dispatch,cancel}){
   const execute=e=>{
     const b=e.target.closest('[data-action]'),key=b?.dataset.action
     if(!key||b.disabled||!allowed.has(key))return
-    if(key==='fold'){folded=!folded;dragOffset=null;paint();return}
+    if(key==='fold'){folded=!folded;paint();return}
     if(key==='dismiss')return cancel()
     dispatch(key)
   }
@@ -342,6 +347,15 @@ function filterAreaRanges(g,state,map,team,leaderRanges,rally,rail,slow){
   const leaderHex=state.units[team[0]]?.hex
   if(!leaderHex)return leaderRanges
   const totalSteps=team.reduce((n,k)=>n+(state.units[k]?.steps||0),0)
+  if(team.length===1){
+    const out={}
+    for(const [h,r] of Object.entries(leaderRanges)){
+      if(r.dice)out[h]={...r,groupOk:false,groupError:'渡河须单独判定'}
+      else if(rail&&state.rail<totalSteps)out[h]={...r,groupOk:false,groupError:'铁路额度余 '+state.rail+'，需要 '+totalSteps}
+      else out[h]={...r,groupOk:true,groupError:''}
+    }
+    return out
+  }
   const memberRoutes=new Map()
   for(const key of team)memberRoutes.set(key,g.routes(state,key,rail,slow))
   const teamOrigins=new Set(team.map(k=>state.units[k]?.hex))
@@ -355,8 +369,8 @@ function filterAreaRanges(g,state,map,team,leaderRanges,rally,rail,slow){
       out[h]={...r,groupOk:false,groupError:'铁路额度余 '+state.rail+'，需要 '+totalSteps}
       continue
     }
-    let prune='',needSim=false
-    const goalUsage=new Map()
+    let prune='',needSim=false,hasMultiGoal=false
+    const goalUsage=new Map(),enteringByGoal=new Map()
     for(const key of team){
       const u=state.units[key]
       const goal=rally?h:formationGoal(u.hex,leaderHex,h)
@@ -381,11 +395,29 @@ function filterAreaRanges(g,state,map,team,leaderRanges,rally,rail,slow){
       }
       const prev=goalUsage.get(goal)||0
       goalUsage.set(goal,prev+1)
-      if(rail||prev>0||teamOrigins.has(goal))needSim=true
+      let arr=enteringByGoal.get(goal)
+      if(!arr){arr=[];enteringByGoal.set(goal,arr)}
+      arr.push(u)
+      if(prev>0)hasMultiGoal=true
+      if(teamOrigins.has(goal))needSim=true
     }
     if(prune){
       out[h]={...r,groupOk:false,groupError:prune}
       continue
+    }
+    if(!needSim&&(hasMultiGoal||rail)){
+      if(typeof g.capacity==='function'){
+        for(const [goal,arr] of enteringByGoal){
+          if(!g.capacity(state,goal,arr)){
+            prune='目标格 '+goal+' 堆叠超出上限'
+            break
+          }
+        }
+        if(prune){
+          out[h]={...r,groupOk:false,groupError:prune}
+          continue
+        }
+      }else needSim=true
     }
     if(needSim){
       const plan=planAreaMarch(g,state,team,h,rally,rail,slow)

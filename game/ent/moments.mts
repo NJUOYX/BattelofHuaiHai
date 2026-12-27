@@ -216,10 +216,12 @@ export function entExtractStepFacts(map: any, before: any, after: any, cmd: any,
       paths.push({ id, side: u.side, formation: v.formation || '直属', kind, path: route, edges: Math.max(0, route.length - 1) })
     }
     if (typeof v.isolated === 'boolean' && typeof u.isolated === 'boolean' && v.isolated !== u.isolated && v.hex && u.hex) {
+      const cleanForm = (!v.formation || v.independent || /^SHEET\d+_/.test(v.formation)) ? '直属' : v.formation
       supplyChanges.push({
         id,
+        name: u.name || v.name || id,
         side: u.side,
-        formation: v.formation || '直属',
+        formation: cleanForm,
         hex: u.hex,
         fromIsolated: v.isolated,
         toIsolated: u.isolated,
@@ -366,6 +368,8 @@ export function entDetectSupplyMoments(map: any, before: any, after: any, facts:
 
   // 1) Explicit unit supply flip events
   for (const sc of facts.supplyChanges ?? []) {
+    const cleanForm = (!sc.formation || /^SHEET\d+_/.test(sc.formation)) ? '直属' : sc.formation
+    const who = (cleanForm !== '直属' ? cleanForm + ' ' : '') + (sc.name || sc.id)
     if (sc.toIsolated) {
       moments.push({
         id: 'sup-cut-' + facts.frameIndex + '-' + sc.id,
@@ -376,10 +380,10 @@ export function entDetectSupplyMoments(map: any, before: any, after: any, facts:
         endFrame: facts.frameIndex,
         side: sc.side,
         hex: sc.hex,
-        formation: sc.formation,
+        formation: cleanForm,
         unitIds: [sc.id],
         title: '补给中断',
-        detail: sc.formation + ' ' + sc.id + ' 失去补给',
+        detail: who + ' 失去补给',
         evidenceRefs: ['supply:' + sc.id],
       })
     } else if (sc.fromIsolated && !sc.toIsolated) {
@@ -392,10 +396,10 @@ export function entDetectSupplyMoments(map: any, before: any, after: any, facts:
         endFrame: facts.frameIndex,
         side: sc.side,
         hex: sc.hex,
-        formation: sc.formation,
+        formation: cleanForm,
         unitIds: [sc.id],
         title: '通路恢复',
-        detail: sc.formation + ' ' + sc.id + ' 恢复补给（未推断功劳归属）',
+        detail: who + ' 恢复补给（未推断功劳归属）',
         evidenceRefs: ['supply:' + sc.id],
       })
     }

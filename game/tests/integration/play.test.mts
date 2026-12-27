@@ -824,6 +824,30 @@ test('T.quick.guard',()=>{
   assert.ok(t.card.hidden&&phase.hidden)
   const end=onMap(apply(s,'move',{id:ids[0],path:['2808']}))
   end.tap('2808');assert.ok(end.card.hidden)
+  // Avoid visible #layerTray at 900x650 and preserve manual drag offset across fold/unfold.
+  const lt=onMap(s)
+  lt.el('layerTray').hidden=false
+  lt.el('layerTray').offsetWidth=292;lt.el('layerTray').offsetHeight=210
+  lt.search('2809');lt.tap('2809')
+  const lx=parseFloat(lt.card.style.left),ly=parseFloat(lt.card.style.top)
+  assert.ok(lx>=306||ly>=274||lx+226<=14,'浮卡应避开可见图层面板')
+  lt.card.onpointerdown({button:0,pointerId:9,clientX:lx+20,clientY:ly+10,target:{closest:(sel:string)=>sel==='.mqTitle'?{}:null}})
+  lt.card.onpointermove({pointerId:9,clientX:lx+120,clientY:ly+90})
+  lt.card.onpointerup({pointerId:9})
+  const dl=lt.card.style.left,dt=lt.card.style.top
+  lt.press('fold');lt.press('fold')
+  assert.equal(lt.card.style.left,dl);assert.equal(lt.card.style.top,dt)
+  // Regression: moving a 1-step status=2 unit under fullRules (fatigue elimination) must not throw.
+  const g5=createCampaign(d,[4],'scen_5')
+  let s5=g5.start(1);s5.options.fullRules=true;s5.phase=5
+  const hq=g5.list(s5).find((u:any)=>u.side==='PLA'&&u.hex&&u.steps===1)
+  hq.status=2;hq.fatigue=0;hq.done=false;hq.mp=2
+  const r5=g5.routes(s5,hq.id,false,false)
+  const stepHex=Object.keys(r5).find((k:string)=>!r5[k].dice&&r5[k].path.length===1)
+  if(stepHex){
+    const after5=g5.apply(s5,{type:'move',id:hq.id,path:r5[stepHex].path,slow:false,version:s5.rev})
+    assert.equal(after5.units[hq.id].hex,null)
+  }
 })
 test('T.training.courses',()=>{
   // lobster-trace: hh.training.courses

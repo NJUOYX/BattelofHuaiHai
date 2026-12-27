@@ -51,6 +51,7 @@ export function createEvents(ctx: any) {
     // lobster-trace: hh.events.logistics
     // lobster-trace: hh.events.refugees
     // lobster-trace: hh.scenarios.scen12
+    if (!hex || !map[hex]) return
     const isXuzhouHq = [data.ids.liuZhi, data.ids.duYuming].includes(u.id)
     if (isXuzhouHq && hex !== '2310') {
       if ((s.supplyMax['徐州剿总'] ?? 0) > 9) {

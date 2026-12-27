@@ -82,6 +82,7 @@ export function createGame(data,script=[],hooks={}){
   }
   function occupy(s,u){
     // lobster-trace: hh.move.town
+    if(!u?.hex||!map[u.hex])return
     hooks.onEnter?.(s,u,u.hex)
     if(map[u.hex]?.town && (s.control[u.hex]??'KMT')!==u.side){
       const prev=s.control[u.hex]??'KMT'
@@ -189,7 +190,7 @@ export function createGame(data,script=[],hooks={}){
       u.done=u.mp===0||u.walked>=limit(u,s)||zoc(s,enemy(u.side)).has(to)
       add(s,'渡河成功，进入 '+to)
     }
-    occupy(s,u)
+    if(u.hex)occupy(s,u)
   }
   function march(s,c){
     // lobster-trace: hh.turn.formation
@@ -236,7 +237,7 @@ export function createGame(data,script=[],hooks={}){
       if(!rail){
         if(!isSlow && s.options?.fullRules && map[h].terrain==='mountain' && d && !road(fromHex,d)){
           const mr=roll(s)
-          if(mr>=4){add(s,u.name+' 非沿路入山地骰 '+mr+'，疲劳 +1');hooks.addFatigue?.(s,u,1,'mountain')}
+          if(mr>=4){add(s,u.name+' 非沿路入山地骰 '+mr+'，疲劳 +1');hooks.addFatigue?.(s,u,1,'mountain');if(!u.hex)break}
         }
         u.mp-=e.cost;u.walked++
         u.done=z.has(h)||u.mp===0||u.walked>=limit(u,s)
@@ -245,7 +246,7 @@ export function createGame(data,script=[],hooks={}){
     if(rail){s.rail-=u.steps;u.done=true;u.mp=0}
     else if(!isSlow)hooks.addFatigue?.(s,u,1,'move')
     add(s,u.name+(rail?' 铁运 ':isSlow?' 缓速 ':' 移动 ')+[origin,...c.path].join(' → ')+'，余力 '+u.mp)
-    occupy(s,u)
+    if(u.hex)occupy(s,u)
   }
 
   function column(a,d,shift=0,fort=0,breakout=false){

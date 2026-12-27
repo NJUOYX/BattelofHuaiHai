@@ -698,7 +698,7 @@ export function createCampaign(data: any, script: number[] = [], scenarioId = 's
     return s
   }
 
-  return { scenarioId, spec, pack, opening:setup.opening,setup,field,events,full, cell:tactics.cell, start, apply, restore, routes, odds, eligible, supporters, selectHex, phases, army, side, enemy, stat, list, at, dist, zoc, breakdown }
+  return { scenarioId, spec, pack, opening:setup.opening,setup,field,events,full, cell:tactics.cell, start, apply, restore, routes, odds, eligible, supporters, selectHex, phases, army, side, enemy, stat, list, at, dist, zoc, capacity, breakdown }
 }
 
 export function exportSave(state: any) {

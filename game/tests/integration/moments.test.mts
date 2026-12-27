@@ -244,6 +244,15 @@ test('T.moments.supply', () => {
   // 6) Unknown cause -> supply_restored (no guessed credit)
   const unkRes = entDetectSupplyMoments(miniMap, makeState(true, '0201'), makeState(false, null, '0301'), { ...baseFacts, frameIndex: 2 }, encRes.nextEncircled)
   assert.ok(unkRes.moments.some((m: any) => m.type === 'supply_restored'))
+
+  // 7) Raw internal SHEET IDs must not leak in supply moment detail copy
+  const cleanRes = entDetectSupplyMoments(miniMap, makeState(false, null), makeState(true, '0201'), {
+    ...baseFacts, frameIndex: 3,
+    supplyChanges: [{ id: 'SHEET1_PLA_R02C09', name: '华野二纵', formation: 'SHEET1_PLA_R02C09', side: 'PLA', hex: '0301', fromIsolated: false, toIsolated: true }],
+  }, {})
+  assert.ok(cleanRes.moments.length > 0)
+  assert.doesNotMatch(cleanRes.moments[0].detail, /SHEET\d+_/)
+  assert.match(cleanRes.moments[0].detail, /华野二纵/)
 })
 
 test('T.moments.battle', () => {
