@@ -17,30 +17,38 @@
   <option value="human" selected>同机双人</option>
   <option value="cpu_kmt">执红打电脑（蒋军）</option>
   <option value="cpu_pla">执蓝打电脑（解放军）</option>
- </select><span class="version">M12</span>
- <nav><button id="sound" aria-label="音效设置">音效</button><button id="report">战报</button><button id="help">规则说明</button><button id="undo">撤销</button><button id="load">导入存档</button><button id="save">导出存档</button><button id="reset">新局</button></nav>
+ </select><span class="version">M17</span>
+ <nav><button id="sound" aria-label="音效设置">音效</button><button id="report">战报</button><button id="help">规则说明</button><button id="undo">撤销</button><button id="slots">存档槽</button><button id="load">导入存档</button><button id="save">导出存档</button><button id="reset">新局</button></nav>
  <input type="file" accept=".json" hidden id="file">
 </header>
 <div id="timeline"><b id="round"></b><ol id="steps"></ol></div>
-<main>
+<main id="layout">
   <section class="map" aria-label="六角地图">
    <svg id="board" role="group" aria-label="淮海战役地图">
     <defs id="spriteDefs"></defs>
     <image href="BOARD_URI" width="4380" height="2642"/>
-    <g id="overlay"></g>
+    <g id="intel" pointer-events="none"></g><g id="cueHalos" pointer-events="none" aria-hidden="true"></g><g id="overlay"></g><g id="badges" pointer-events="none"></g><g id="tracePath" pointer-events="none"></g><g id="trails" pointer-events="none" aria-hidden="true"></g>
    </svg>
-   <div class="bar"><button id="zones" aria-pressed="false">控制区</button><button id="focusXuzhou">徐州</button><button id="focusNz">碾庄集</button><button id="full">全图</button>
+   <div class="bar"><button id="layers" aria-expanded="false">图层</button><button id="miniToggle" aria-expanded="false">鹰眼</button><select id="showLevel" aria-label="演出详略"><option value="brief">简洁</option><option value="normal" selected>标准</option><option value="detail">详细</option></select><button id="zones" aria-pressed="false">控制区</button><button id="focusXuzhou">徐州</button><button id="focusNz">碾庄集</button><button id="full">全图</button>
     <form id="finder" role="search"><input id="query" type="search" placeholder="格号或地名" aria-label="格号或地名" maxlength="32" autocomplete="off"><button>定位</button></form>
     <output id="findStatus" aria-live="polite"></output>
    </div>
+   <section id="layerTray" hidden><div id="layerGrid"></div><label class="sideWidth">指挥栏宽度 <input id="panelWidth" type="range" min="320" max="620" value="390" step="10"></label><small id="layerHint">图层可叠加，点亮后再次点击关闭。</small></section>
+   <div id="mini" hidden><svg aria-label="战略小地图" viewBox="0 0 4380 2642"><g id="miniBase"></g><g id="miniInk"></g><rect id="miniView" fill="#ffffff12" stroke="#fff" stroke-width="28"/></svg></div>
+   <div id="hoverCard" hidden></div>
+   <button id="panelToggle" title="切换指挥栏">收起指挥栏</button>
    <div class="north">N<svg viewBox="0 0 28 35"><path d="M14 1 27 34 14 26 1 34Z" fill="#293a39"/><path d="M14 3V25L3 32Z" fill="#faf3d9"/></svg></div>
+   <section id="cue" aria-label="地图行动" hidden>
+    <div aria-live="polite"><strong id="cueTitle"></strong><div id="stages"></div><div id="cueText"></div></div>
+    <div class="cueTools"><button id="skipScene" hidden>跳过</button><button id="cuePrev" aria-label="上一条行动">‹</button><button id="cueReplay">重播</button><button id="cueNext" aria-label="下一条行动">›</button><button id="cueFollow">跟随开</button><button id="cueClose" aria-label="隐藏行动标记">×</button></div>
+   </section>
    <div class="legend"><i></i>解放军<i></i>蒋军<span id="loc">徐州　2310</span></div>
-   <div class="zoom"><button id="minus" aria-label="缩小">−</button><button id="fit">归位</button><button id="plus" aria-label="放大">＋</button></div>
+   <div class="zoom"><button id="cueOpen" hidden>回看</button><button id="minus" aria-label="缩小">−</button><button id="fit">归位</button><button id="plus" aria-label="放大">＋</button></div>
   </section>
   <aside id="panel">
     <section id="guide" aria-live="polite"></section>
     <section id="aiPanel" hidden>
-      <div class="ai-head"><strong id="aiStatus"></strong><span id="aiReason"></span></div>
+      <div class="ai-head"><select id="aiDifficulty" aria-label="电脑难度"><option value="easy">新手</option><option value="standard" selected>普通</option><option value="hard">困难</option></select><strong id="aiStatus"></strong><span id="aiReason"></span></div>
       <div class="ai-controls"><button id="aiToggle">继续</button><button id="aiStep">单步</button><button id="aiSpeed">正常</button><button id="aiTakeover">接管</button></div>
     </section>
     <div id="intent" hidden><div><strong id="intentText"></strong><small>右键或 Esc 取消</small></div><button id="cancelAction">取消指令</button></div>

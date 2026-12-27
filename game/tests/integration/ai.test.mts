@@ -19,6 +19,7 @@ import { legalMoves, legalAttacks, legalField, legalReinforce } from '../../ai/l
 import { evaluateAttackDist, evaluatePosition, computeLiquidationRisk } from '../../ai/evaluate.mts'
 import { STRATEGY_VERSION, planDecision, planBaselineB0, runAiLoop, benchmarkStrength } from '../../ai/planner.mts'
 
+import { campaignPlan, defenseReply, searchProfile, attackOrder } from '../../ai/strategy.mts'
 const d = buildScenario3Data()
 const send = (g: any, s: any, type: string, args: any = {}) => g.apply(s, { ...args, type, version: s.rev })
 const battleIds = ['SHEET1_PLA_R03C03', 'SHEET1_PLA_R03C04']
@@ -332,6 +333,12 @@ test('T.ai.session', () => {
   el('opponentMode').value = 'cpu_kmt'
   el('opponentMode').onchange()
   assert.ok(el('aiPanel').hidden === false)
+  const difficulty=el('aiDifficulty')
+  const unchanged=JSON.parse(backing.get('huaihai.cpu.scen3.v1')!).state
+  difficulty.value='hard';difficulty.onchange()
+  const advanced=JSON.parse(backing.get('huaihai.cpu.scen3.v1')!)
+  assert.equal(advanced.difficulty,'hard')
+  assert.deepEqual(advanced.state,unchanged)
   // Single step executes exactly one command and stays paused.
   const revBefore = JSON.parse(backing.get('huaihai.cpu.scen3.v1')!).state.rev
   el('aiStep').onclick()
@@ -345,6 +352,18 @@ test('T.ai.session', () => {
   el('opponentMode').value = 'human'
   el('opponentMode').onchange()
   assert.equal(el('aiPanel').hidden, true)
+  const g=createCampaign(d),shared=g.start(83)
+  shared.phase=2
+  backing.delete('huaihai.cpu.scen3.v1')
+  backing.set('huaihai.scen3.v2',exportSave(shared))
+  runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)![1],{...ctx,window:{}})
+  el('opponentMode').value='cpu_pla';el('opponentMode').onchange()
+  el('action').onclick({target:{closest:()=>({dataset:{action:'next'}})}})
+  const passed=JSON.parse(backing.get('huaihai.cpu.scen3.v1')!)
+  assert.equal(passed.state.phase,2)
+  assert.equal(passed.sharedDone.KMT,true)
+  assert.equal(passed.sharedDone.PLA,false)
+  assert.equal(el('aiStep').disabled,false)
 })
 
 test('T.ai.resume', () => {
@@ -420,4 +439,73 @@ test('T.ai.strength', () => {
   const s = makeBattleState(g)
   const b0 = planBaselineB0(g, s, createSessionState('cpu', 'KMT', 'g-b0'), makeToken(createSessionState('cpu', 'KMT', 'g-b0'), s, 1))
   assert.ok(b0)
+})
+
+test('T.strategy.plan',()=>{
+  // lobster-trace: hh.strategy.plan
+  const g=createCampaign(d), s=makeBattleState(g)
+  s.events.mainForcePhobia=false
+  s.units[guardId].isolated=true
+  const red=campaignPlan(g,publicView(s),'PLA')
+  assert.equal(red.target,'2810')
+  assert.match(red.goal,/围/)
+  assert.ok(red.block)
+  const blue=campaignPlan(g,publicView(s),'KMT')
+  assert.match(blue.goal,/解围/)
+  s.units[guardId].isolated=false
+  assert.match(campaignPlan(g,publicView(s),'KMT').goal,/交通/)
+  s.turn=s.maxTurns||4
+  assert.match(campaignPlan(g,publicView(s),'PLA').goal,/抢分/)
+})
+test('T.strategy.maneuver',()=>{
+  // lobster-trace: hh.strategy.maneuver
+  const g=createCampaign(d),s=makeEmptyClean(g,3)
+  const sess=createSessionState('cpu','KMT','m16')
+  s.units[battleIds[0]].hex='2809';s.units[battleIds[1]].hex='2322';s.units[guardId].hex='2310'
+  const moved=send(g,s,'move',{id:battleIds[0],path:['2808']})
+  assert.equal(moved.moving,battleIds[0])
+  for(const level of ['easy','standard','hard']){
+    const p=planDecision(g,moved,sess,makeToken(sess,moved,1),level)!
+    assert.equal(p.decision.command.id,battleIds[1])
+    assert.equal(p.decision.command.path.at(-1),'2424')
+    assert.equal(g.apply(moved,p.decision.command).outcome.winner,'PLA')
+  }
+})
+test('T.strategy.response',()=>{
+  // lobster-trace: hh.strategy.response
+  const team=(score:number,to:string,ids:string[])=>({cmd:{to,ids,support:[]},ev:score,score})
+  const pairs=[team(1,'A',['1','2']),team(.8,'A',['1']),team(.7,'B',['2'])]
+  assert.equal(attackOrder(pairs,0,false)[0],pairs[0])
+  assert.equal(attackOrder(pairs,0,true)[0],pairs[1])
+  const g=createCampaign(d,[6]),s=makeBattleState(g)
+  s.units.SHEET2_KMT_R04C00.hex='2710';s.air=4
+  const pending=send(g,s,'attack',{ids:battleIds,to:'2810'})
+  const view=publicView(pending),p=view.pending
+  const reply=defenseReply(g,view,p)
+  const base=evaluateAttackDist(g,view,p.ids,p.to,p.off)
+  assert.ok(evaluateAttackDist(g,view,p.ids,p.to,p.off,reply).ev<base.ev)
+  const sess=createSessionState('cpu','PLA','m16')
+  const tok=makeToken(sess,pending,1)
+  const a=planDecision(g,pending,sess,tok,'hard')!
+  const b=planDecision(createCampaign(d,[1]),{...pending,seed:4567},sess,tok,'hard')!
+  assert.deepEqual(a,b)
+  assert.equal(g.apply(pending,a.decision.command).cursor,1)
+  assert.equal(pending.cursor,0)
+})
+test('T.strategy.levels',()=>{
+  // lobster-trace: hh.strategy.levels
+  const g=createCampaign(d),s=makeBattleState(g),sess=createSessionState('cpu','KMT','m16')
+  assert.ok(searchProfile('easy').width<searchProfile('standard').width)
+  assert.ok(searchProfile('hard').reply)
+  const raw=JSON.parse(createCpuEnvelope(s,sess))
+  delete raw.difficulty
+  assert.equal(parseCpuEnvelope(JSON.stringify(raw),g).session.difficulty,'standard')
+  for(const difficulty of ['easy','standard','hard']){
+    sess.difficulty=difficulty
+    const loaded=parseCpuEnvelope(createCpuEnvelope(s,sess),g)
+    assert.equal(loaded.session.difficulty,difficulty)
+    const prop=planDecision(g,s,loaded.session,makeToken(sess,s,1))!
+    assert.equal(prop.reason.level,difficulty)
+    assert.ok(prop.reason.plan)
+  }
 })

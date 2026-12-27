@@ -19,15 +19,24 @@ function createOpponentController(opts){
     if(!isActive()){panel.hidden=true;return}
     panel.hidden=false
     const st=getState(),o=owner()
+    const level=$('aiDifficulty')
+    if(level)level.value=session.difficulty
     const who=o==='finished'?'对局已结束':o==='system'?'系统阶段':o===session.humanSeat?'轮到你 · 请操作':('电脑（'+(o==='PLA'?'解放军':'蒋军')+'）')
     const statusText=session.paused?'已暂停':isCpuTurn()?'准备执行':'等待玩家'
     const reason=session.lastReason
     const info=$('aiStatus'),reasonEl=$('aiReason'),toggle=$('aiToggle'),speedBtn=$('aiSpeed'),stepBtn=$('aiStep')
     if(info)info.textContent=who+' · '+statusText
-    if(reasonEl)reasonEl.textContent=reason?reason.goal+(reason.evidence?.length?'（'+reason.evidence.join('，')+'）':''):'点击单步或继续让电脑行动。'
+    if(reasonEl)reasonEl.textContent=reason?(reason.plan?reason.plan+' ｜ ':'')+reason.goal+(reason.evidence?.length?'（'+reason.evidence.join('，')+'）':''):'点击单步或继续让电脑行动。'
     if(toggle)toggle.textContent=session.paused?'继续':'暂停'
-    if(speedBtn)speedBtn.textContent=session.speed==='fast'?'快速':'正常'
+    if(speedBtn)speedBtn.textContent=({slow:'慢速',normal:'正常',fast:'快速'})[session.speed]
     if(stepBtn)stepBtn.disabled=!isCpuTurn()
+  }
+
+  function pause(){
+    // lobster-trace: hh.playback.pace
+    if(!isActive())return
+    session.paused=true
+    clearTimer();jobId++;saveCpu();renderPanel()
   }
 
   function schedule(){
@@ -35,7 +44,7 @@ function createOpponentController(opts){
     clearTimer()
     if(!isActive()||session.paused||!isCpuTurn()||typeof setTimeout!=='function')return
     const myJob=++jobId
-    const delay=session.speed==='fast'?60:260
+    const delay=opts.delay(session.speed)
     timer=setTimeout(()=>{
       timer=null
       if(myJob!==jobId||!isActive()||session.paused||!isCpuTurn())return
@@ -48,7 +57,13 @@ function createOpponentController(opts){
     if(!isActive()||!isCpuTurn())return false
     const g=getGame(),s=getState()
     const tok=api.makeToken(session,s,++jobId)
-    const prop=api.planDecision(g,s,session,tok,session.difficulty)
+    let prop
+    try{prop=api.planDecision(g,s,session,tok,session.difficulty)}
+    catch(error){
+      pause()
+      onNote('电脑评估失败，已暂停，可接管。'+error.message)
+      return false
+    }
     if(!prop){
       session.paused=true
       saveCpu();renderPanel()
@@ -70,7 +85,7 @@ function createOpponentController(opts){
       session.sharedDone[prop.actor]=true
       session.sessionRev++
       if(pauseAfter)session.paused=true
-      saveCpu();renderPanel();schedule()
+      saveCpu();onRender();renderPanel();schedule()
       return true
     }
     const cmd=prop.decision.command
@@ -132,7 +147,13 @@ function createOpponentController(opts){
   function bindControls(){
     // lobster-trace: hh.ai.session
     const mode=$('opponentMode'),toggle=$('aiToggle'),step=$('aiStep'),speed=$('aiSpeed'),take=$('aiTakeover')
-    if(mode)mode.onchange=()=>setMode(mode.value)
+    const level=$('aiDifficulty')
+    if(level)level.onchange=()=>{
+      if(!isActive()||!['easy','standard','hard'].includes(level.value))return
+      session.difficulty=level.value;session.lastReason=null;session.sessionRev++;jobId++;lastFp=''
+      saveCpu();renderPanel();schedule()
+    }
+    if(mode)mode.onchange=()=>{setMode(mode.value);onRender()}
     if(toggle)toggle.onclick=()=>{
       if(!isActive())return
       session.paused=!session.paused
@@ -141,19 +162,33 @@ function createOpponentController(opts){
     if(step)step.onclick=()=>stepOnce(true)
     if(speed)speed.onclick=()=>{
       if(!isActive())return
-      session.speed=session.speed==='fast'?'normal':'fast'
+      session.speed=({normal:'slow',slow:'fast',fast:'normal'})[session.speed]
       saveCpu();renderPanel();schedule()
     }
     if(take)take.onclick=()=>{
       if(!isActive())return
       clearTimer();jobId++
       session.paused=true
-      setMode('human')
+      setMode('human');onRender()
       onNote('已接管当前局面，切换为同机双人操作。')
     }
   }
 
   return {
+    pause,speed:()=>session?.speed||"normal",
+    passHumanReinforcements(){
+      if(!isActive()||owner()!==session.humanSeat||getState().phase!==2||getState().pending)return false
+      session.sharedDone[session.humanSeat]=true
+      session.sessionRev++;jobId++
+      saveCpu();onRender();renderPanel();schedule()
+      return true
+    },
+    snapshot:()=>api.createCpuEnvelope(getState(),session),
+    restoreSession(value){
+      clearTimer();jobId++;lastFp='';session=value;session.paused=true
+      $('opponentMode').value=session.humanSeat==='KMT'?'cpu_pla':'cpu_kmt'
+      renderPanel()
+    },
     isActive,
     isCpuTurn,
     owner,

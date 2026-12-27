@@ -686,4 +686,94 @@
       <acceptance>冻结对手与留出种子，每个种子交换先后阵营。分别记录合法率、卡局、胜平负、分差、决策耗时及失败回放。未达到标定条件不宣称棋力等级。</acceptance>
     </requirement>
   </capability>
+  <capability id="hh.playback" title="地图行动演示">
+    <requirement id="hh.playback.motion" work="WU" test="T.playback.motion" source="M13 用户体验反馈">
+      <statement>移动与铁运显示实际路径、方向和部队。</statement>
+      <acceptance>按实际终点截断路线，减少动态效果时保留静态箭头。</acceptance>
+    </requirement>
+    <requirement id="hh.playback.combat" work="WU" test="T.playback.combat" source="M13 用户体验反馈">
+      <statement>攻防来源、骰点和损失在地图上可读。</statement>
+      <acceptance>区分实际减员、歼灭和待分损，提前转移不复用旧骰点。</acceptance>
+    </requirement>
+    <requirement id="hh.playback.pace" work="WU" test="T.playback.pace" source="M13 用户体验反馈">
+      <statement>电脑按动作复杂度停留并提供三档速度。</statement>
+      <acceptance>暂停和单步不连走，速度切换撤销旧计时。</acceptance>
+    </requirement>
+    <requirement id="hh.playback.inspect" work="WU" test="T.playback.inspect" source="M13 用户体验反馈">
+      <statement>可定位并回看近期行动标记。</statement>
+      <acceptance>回看暂停电脑且不改局面，新局清空记录。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.atlas" title="战场态势">
+    <requirement id="hh.atlas.layers" work="WV" test="T.atlas.layers" source="M14 体验需求">
+      <statement>开关兵力、控制、威胁、补给、指挥、编制、行动、目标、地形图层。</statement>
+      <acceptance>逐层开关不改变局面，按选中部队显示路线与消耗，威胁注明推演条件。</acceptance>
+    </requirement>
+    <requirement id="hh.atlas.status" work="WV" test="T.atlas.status" source="M14 体验需求">
+      <statement>按比例显示堆叠兵力和状态。</statement>
+      <acceptance>缩放切换简略及详细标识，核对孤立与疲惫。</acceptance>
+    </requirement>
+    <requirement id="hh.atlas.mini" work="WV" test="T.atlas.mini" source="M14 体验需求">
+      <statement>折叠小地图展示铁路、城市、双方、视口和最近战斗。</statement>
+      <acceptance>点击跳转、移动视口并在换局时清除交战位置。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.cinema" title="战斗预测与结算演出">
+    <requirement id="hh.cinema.odds" work="WW" test="T.cinema.odds" source="M15 体验需求">
+      <statement>战前展示战力、修正和公平骰下的结果概率。</statement>
+      <acceptance>在基础及可选规则下枚举骰面，概率合计为一且不消耗真实骰点。</acceptance>
+    </requirement>
+    <requirement id="hh.cinema.sequence" work="WW" test="T.cinema.sequence" source="M15 体验需求">
+      <statement>高亮攻守、箭头、战力、掷骰和命中表格。</statement>
+      <acceptance>固定战局验证骰点与结果格匹配，分损后展示翻面或移除和退进。</acceptance>
+    </requirement>
+    <requirement id="hh.cinema.skip" work="WW" test="T.cinema.skip" source="M15 体验需求">
+      <statement>简洁、标准、详细三档可跳过演出。</statement>
+      <acceptance>切换档位、跳过及减少动画均不改裁决，避免延迟旧动画覆盖新局。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.command" title="指挥操作与存档">
+    <requirement id="hh.command.navigate" work="WX" test="T.command.navigate" source="M17 体验需求">
+      <statement>空格轮选未行动部队、双击居中与悬停详情。</statement>
+      <acceptance>定位不提交命令，输入框、弹窗、电脑和待决状态不抢快捷键。</acceptance>
+    </requirement>
+    <requirement id="hh.command.filter" work="WX" test="T.command.filter" source="M17 体验需求">
+      <statement>筛选可攻单位、结束阶段提醒。</statement>
+      <acceptance>按相邻目标和进攻资格筛选，结束前列出遗漏单位。</acceptance>
+    </requirement>
+    <requirement id="hh.command.group" work="WX" test="T.command.group" source="M17 体验需求">
+      <statement>同格编组按规则依次行军。</statement>
+      <acceptance>逐个验证路线及堆叠，遇掷骰或待决停止，错误不提交违规动作。</acceptance>
+    </requirement>
+    <requirement id="hh.command.drag" work="WX" test="T.command.drag" source="M17 体验需求">
+      <statement>拖拽规划移动。</statement>
+      <acceptance>已选算子拖至可达格仅预览，可取消且空白处拖动仍平移。</acceptance>
+    </requirement>
+    <requirement id="hh.command.panel" work="WX" test="T.command.panel" source="M17 体验需求">
+      <statement>折叠和调宽侧栏。</statement>
+      <acceptance>宽度改变重算视口，折叠时可恢复操作。</acceptance>
+    </requirement>
+    <requirement id="hh.command.slots" work="WX" test="T.command.slots" source="M17 体验需求">
+      <statement>分剧本和模式多槽存档与回合快照。</statement>
+      <acceptance>手动槽与滚动回合档独立，损坏拒绝载入，人机恢复暂停并保留席位。</acceptance>
+    </requirement>
+  </capability>
+  <capability id="hh.strategy" title="分层电脑对手">
+    <requirement id="hh.strategy.plan" work="WY" test="T.strategy.plan" source="M16 体验需求">
+      <statement>依据回合、战果和围困重算双方战役目标。</statement>
+      <acceptance>检验解放军聚歼与阻援、蒋军解围与保卫交通、终局抢分的方向。</acceptance>
+    </requirement>
+    <requirement id="hh.strategy.maneuver" work="WY" test="T.strategy.maneuver" source="M16 体验需求">
+      <statement>分配编制任务并比较完整行军路线。</statement>
+      <acceptance>前一单位行军后其他编制仍能机动，远端决定性目标不会被廉价短路线挤掉。</acceptance>
+    </requirement>
+    <requirement id="hh.strategy.response" work="WY" test="T.strategy.response" source="M16 体验需求">
+      <statement>比较协同进攻、防守支援、分损与退进风险。</statement>
+      <acceptance>困难档考虑敌方有效支援与反击威胁，选择合法应对且不读取未来骰点。</acceptance>
+    </requirement>
+    <requirement id="hh.strategy.levels" work="WY" test="T.strategy.levels" source="M16 体验需求">
+      <statement>新手、普通、困难改变搜索广度和预判深度。</statement>
+      <acceptance>切换难度不改变局面，读档保留难度，旧档默认普通，换边对局验证推进。</acceptance>
+    </requirement>
+  </capability>
 </design>

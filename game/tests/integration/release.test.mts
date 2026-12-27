@@ -169,7 +169,8 @@ test('T.release.offline', () => {
   assert.equal(disk, html)
   assert.doesNotMatch(html, /<(?:script|link)[^>]*(?:src|href)=|<image[^>]*href="(?!data:)/i)
   assert.ok(html.includes('data:image/svg+xml;base64,'))
-  assert.ok(html.includes('data:image/webp;base64,'))
+  assert.ok(!html.includes('data:image/webp;base64,'))
+  assert.equal(html.match(/<symbol id="atlas-/g)?.length, 234)
 
   const tempDir = mkdtempSync(join(tmpdir(), '离线测试 淮海战役 '))
   try {

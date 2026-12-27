@@ -217,3 +217,23 @@
 | T.ai.resume | hh.ai.resume | A3 | I | 验证部署、共享阶段、攻防、分损和终局前重载人机封装存档一致，保留旧双人档。 | planned |
 | T.ai.progress | hh.ai.progress | A3 | I | 注入无路可走、重复提案、超预算、线程失败和空必选项，验证合法结束或暂停接管。 | planned |
 | T.ai.strength | hh.ai.strength | A4 | I | 冻结基准对手 B0 与留出种子，双向换边运行记录合法率、卡局、胜平负、分差与耗时。 | planned |
+| T.playback.motion | hh.playback.motion | WU | I | 移动与铁运显示实际路径、方向和部队，按实际终点截断路线，减少动态效果时保留静态箭头。 | planned |
+| T.playback.combat | hh.playback.combat | WU | I | 攻防来源、骰点和损失在地图上可读，区分实际减员、歼灭和待分损，提前转移不复用旧骰点。 | planned |
+| T.playback.pace | hh.playback.pace | WU | I | 电脑按动作复杂度停留并提供三档速度，暂停和单步不连走，速度切换撤销旧计时。 | planned |
+| T.playback.inspect | hh.playback.inspect | WU | I | 可定位并回看近期行动标记，回看暂停电脑且不改局面，新局清空记录。 | planned |
+| T.atlas.layers | hh.atlas.layers | WV | I | 逐层开关不改变局面，按选中部队显示路线与消耗，威胁注明推演条件。 | planned |
+| T.atlas.status | hh.atlas.status | WV | I | 缩放切换简略及详细标识，核对孤立与疲惫。 | planned |
+| T.atlas.mini | hh.atlas.mini | WV | I | 点击跳转、移动视口并在换局时清除交战位置。 | planned |
+| T.cinema.odds | hh.cinema.odds | WW | I | 在基础及可选规则下枚举骰面，概率合计为一且不消耗真实骰点。 | planned |
+| T.cinema.sequence | hh.cinema.sequence | WW | I | 固定战局验证骰点与结果格匹配，分损后展示翻面或移除和退进。 | planned |
+| T.cinema.skip | hh.cinema.skip | WW | I | 切换档位、跳过及减少动画均不改裁决，避免延迟旧动画覆盖新局。 | planned |
+| T.command.navigate | hh.command.navigate | WX | I | 定位不提交命令，输入框、弹窗、电脑和待决状态不抢快捷键。 | planned |
+| T.command.filter | hh.command.filter | WX | I | 按相邻目标和进攻资格筛选，结束前列出遗漏单位。 | planned |
+| T.command.group | hh.command.group | WX | I | 逐个验证路线及堆叠，遇掷骰或待决停止，错误不提交违规动作。 | planned |
+| T.command.drag | hh.command.drag | WX | I | 已选算子拖至可达格仅预览，可取消且空白处拖动仍平移。 | planned |
+| T.command.panel | hh.command.panel | WX | I | 宽度改变重算视口，折叠时可恢复操作。 | planned |
+| T.command.slots | hh.command.slots | WX | I | 手动槽与滚动回合档独立，损坏拒绝载入，人机恢复暂停并保留席位。 | planned |
+| T.strategy.plan | hh.strategy.plan | WY | I | 检验解放军聚歼与阻援、蒋军解围与保卫交通、终局抢分的方向。 | planned |
+| T.strategy.maneuver | hh.strategy.maneuver | WY | I | 前一单位行军后其他编制仍能机动，远端决定性目标不会被廉价短路线挤掉。 | planned |
+| T.strategy.response | hh.strategy.response | WY | I | 困难档考虑敌方有效支援与反击威胁，选择合法应对且不读取未来骰点。 | planned |
+| T.strategy.levels | hh.strategy.levels | WY | I | 切换难度不改变局面，读档保留难度，旧档默认普通，换边对局验证推进。 | planned |

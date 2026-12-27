@@ -232,6 +232,23 @@ export function buildScenario3Data() {
   return { ...basePack, scenarios }
 }
 
+function buildVectorSpriteDefs(catalog: any) {
+  // lobster-trace: hh.release.offline
+  const parts: string[] = []
+  for (const u of Object.values(catalog.units) as any[]) {
+    if (u.isMarker) continue
+    const raw = readFileSync(new URL('../../' + u.vectorSvg, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
+    const match = raw.match(/<g transform="translate\(0,0\)">\n?([\s\S]*?)\n?<\/g>\s*<\/svg>/)
+    if (!match) throw new Error('算子矢量 SVG 结构异常: ' + u.id + ' (' + u.vectorSvg + ')')
+    const body = match[1]
+      .replace(/\n+/g, '')
+      .replaceAll(` font-family="'Arial Narrow', 'Segoe UI', 'Noto Sans SC', sans-serif"`, '')
+      .replaceAll(` font-family="'Noto Sans SC', 'Microsoft YaHei', 'SimHei', sans-serif"`, ` font-family="'Noto Sans SC','Microsoft YaHei',SimHei,sans-serif"`)
+    parts.push(`<symbol id="atlas-${u.id}" viewBox="6 6 188 188" font-family="'Arial Narrow','Segoe UI','Noto Sans SC',sans-serif">${body}</symbol>`)
+  }
+  return parts.join('')
+}
+
 export function buildRelease() {
   // lobster-trace: hh.sound.offline
   // lobster-trace: hh.release.offline
@@ -242,10 +259,11 @@ export function buildRelease() {
       (tag,name)=>excluded.has(name)?tag.replace('<text ','<text style="fill:#34373c" '):tag)
     return 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')
   }
-  const webpUri = (p: string) => 'data:image/webp;base64,' + readFileSync(new URL('../' + p, import.meta.url)).toString('base64')
 
+  const { catalog } = loadCatalog()
+  if (!catalog) throw new Error('共享数据未通过 M0 校验')
   const data = buildScenario3Data()
-  const campaignSrc = stripTypeScriptTypes(['../scenarios/scen_3','../scenarios/catalog','actions','field','opening','events','fullrules','campaign','../ai/owner','../ai/legal','../ai/evaluate','../ai/planner']
+  const campaignSrc = stripTypeScriptTypes(['../scenarios/scen_3','../scenarios/catalog','actions','field','opening','events','fullrules','campaign','../ai/owner','../ai/legal','../ai/evaluate','../ai/strategy','../ai/planner']
     .map(name=>read('core/'+name+'.mts').replace(/^import .*$/gm,'')).join('\n'))
     .replace(/^export (function|const) /gm, '$1 ')
     .replace(/[ \t]+$/gm, '')
@@ -255,10 +273,7 @@ export function buildRelease() {
   ]))
   const uiSrc = read('ui/release.js')
   const css = [read('ui/game.css'),read('ui/tactics.css'),read('ui/release.css')].join('\n')
-  const atlases = {
-    sheet1_pla: webpUri('../assets/counters/atlas/sheet1_pla_atlas_web.webp'),
-    sheet2_kmt: webpUri('../assets/counters/atlas/sheet2_kmt_atlas_web.webp'),
-  }
+  const spriteDefs = buildVectorSpriteDefs(catalog)
   const inline = [
     "'use strict';",
     'const campaignData=' + JSON.stringify(data) + ';',
@@ -268,13 +283,16 @@ export function buildRelease() {
     'window.campaignData=campaignData;',
     'const soundBank=' + JSON.stringify(sounds) + ';',
     read('ui/sound.js'),
+    read('ui/playback.js'),
+    read('ui/atlas.js'),
+    read('ui/cinema.js'),
+    read('ui/command.js'),
     read('ui/opponent.js'),
     uiSrc,
   ].join('\n')
 
   return read('ui/release.html')
-    .replace('<defs id="spriteDefs"></defs>', () => '<defs>'+Object.entries(atlases).map(([sheet,uri]) =>
-      '<image id="atlas-'+sheet+'" href="'+uri+'" width="1000" height="1300"/>').join('')+'</defs>')
+    .replace('<defs id="spriteDefs"></defs>', () => '<defs>'+spriteDefs+'</defs>')
     .replace('BOARD_URI', () => svgUri('../assets/vector/map_full.svg'))
     .replace('/*CSS*/', () => css)
     .replace('/*GAME*/', () => inline)

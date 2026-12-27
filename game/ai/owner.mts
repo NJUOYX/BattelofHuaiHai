@@ -1,6 +1,6 @@
 // AI session ownership, public whitelist view, tokens, fingerprints, and isolated CPU storage (A1, A3).
 
-export const AI_STRATEGY_VERSION = 'hh-ai-1.0.0'
+export const AI_STRATEGY_VERSION = 'hh-ai-1.1.0'
 export const CPU_SAVE_SLOT = 'huaihai.cpu.scen3.v1'
 
 export function createSessionState(mode: 'human' | 'cpu', humanSeat: string, gameId: string) {
@@ -103,6 +103,8 @@ export function publicView(state: any) {
     queue: structuredClone(state.queue),
     combat: !!state.combat,
     moving: state.moving,
+    block: state.block ?? null,
+    breakoutHexes: [...(state.breakoutHexes??[])],
     formations: [...(state.formations ?? [])],
     control: structuredClone(state.control),
     forts: structuredClone(state.forts),
@@ -179,7 +181,7 @@ export function parseCpuEnvelope(raw: string, game: any) {
       gameId: String(env.gameId ?? 'cpu'),
       sessionRev: Number.isSafeInteger(env.sessionRev) && env.sessionRev >= 0 ? env.sessionRev : 0,
       paused: true,
-      speed: env.speed === 'fast' ? 'fast' : 'normal',
+      speed: env.speed === 'slow' ? 'slow' : env.speed === 'fast' ? 'fast' : 'normal',
       autoFollow: env.autoFollow !== false,
       difficulty: ['easy', 'standard', 'hard'].includes(env.difficulty) ? env.difficulty : 'standard',
       strategyVersion: String(env.strategyVersion ?? ''),

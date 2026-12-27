@@ -1,6 +1,6 @@
 # 《大决战·淮海战役》可玩版开发计划
 
-HH 0.1 · [M0](m0_report.md)（WA 11）、[M1](m1_report.md)（WB 9）、[M2](m2_report.md)（WC–WF 34）、[M3](m3_report.md)（WG–WK 34，含 [WG 核验](m3_wg_report.md) 与 D4 决议）及 [M4](m4_handoff.md)（WL 7）、[M5](m5_report.md)（WM 7）、[M6](m6_report.md)（WN 8）、[M7](m7_report.md)（WO 9）、[M8](m8_report.md)（WP 9）、[M9](m9_report.md)（WQ 8）、[M10](m10_report.md)（WR 6）、[M11](m11_report.md)（WS 3）、[M12](m12_report.md)（WT 4）已完成自动化回归：**`149/149` 需求测试与 `lobster-trace` 关联全绿**。交付入口为 [game/huaihai.html](../game/huaihai.html)（全六大历史剧本 + 完整规则与可选条款），并保留 [game/index.html](../game/index.html)（M1 演练）与 [game/tactics.html](../game/tactics.html)（M2 自由推演）。待手工项见 [M10 验收记录](m10_report.md)。
+HH 0.1 · [M0](m0_report.md)（WA 11）、[M1](m1_report.md)（WB 9）、[M2](m2_report.md)（WC–WF 34）、[M3](m3_report.md)（WG–WK 34，含 [WG 核验](m3_wg_report.md) 与 D4 决议）及 [M4](m4_handoff.md)（WL 7）、[M5](m5_report.md)（WM 7）、[M6](m6_report.md)（WN 8）、[M7](m7_report.md)（WO 9）、[M8](m8_report.md)（WP 9）、[M9](m9_report.md)（WQ 8）、[M10](m10_report.md)（WR 6）、[M11](m11_report.md)（WS 3）、[M12](m12_report.md)（WT 4）、电脑对手（A1–A4 共 12）、[M13](m13_report.md)（WU 4）及 [M14、M15、M17](m14_m15_m17_report.md)（WV、WW、WX 共 12）与 [M16](m16_report.md)（WY 4）已完成自动化回归：**`181/181` 需求测试与 `lobster-trace` 关联全绿**。交付入口为 [game/huaihai.html](../game/huaihai.html)（全六大历史剧本 + 完整规则与可选条款），并保留 [game/index.html](../game/index.html)（M1 演练）与 [game/tactics.html](../game/tactics.html)（M2 自由推演）。待手工项见 [M10 验收记录](m10_report.md)。
 
 ## 工作包与依赖
 
@@ -25,6 +25,15 @@ HH 0.1 · [M0](m0_report.md)（WA 11）、[M1](m1_report.md)（WB 9）、[M2](m2
 | WR | M10 | WQ | 增援合法性、荣升主力、离线包 | hh.preflight，六剧本双规则与发布门槛 |
 | WS | M11 | WR | CC0 音效与音量控制 | hh.sound，单文件内嵌、事件分派与静音恢复 |
 | WT | M12 | WS | 动态指针、指令锁定、右键及 Esc 取消 | hh.pointer，确认前后边界与拖动回归 |
+| A1 | M12 后续 | WT | 电脑对手的决策归属和公开信息 | hh.ai，合法性与公平性 |
+| A2 | M12 后续 | A1 | 行动规划和候选评分 | hh.ai，部署、编制与裁决 |
+| A3 | M12 后续 | A2 | 人机对局控制 | hh.ai，存档、暂停与接管 |
+| A4 | M12 后续 | A3 | 双向对局检查 | hh.ai，棋力评估 |
+| WU | M13 | WT、A3 | 提取动作差异、绘制地图演示、分档调度、离线集成 | hh.playback，路径、交战、节奏与回看 |
+| WV | M14 | WU | 战场态势 | hh.atlas，开关兵力、控制、威胁、补给、指挥、编制、行动、目标、地形图层、按比例显示堆叠兵力和状态、折叠小地图展示铁路、城市、双方、视口和最近战斗 |
+| WW | M15 | WV | 战斗预测与结算演出 | hh.cinema，战前展示战力、修正和公平骰下的结果概率、高亮攻守、箭头、战力、掷骰和命中表格、简洁、标准、详细三档可跳过演出 |
+| WX | M17 | WW | 指挥操作与存档 | hh.command，空格轮选未行动部队、双击居中与悬停详情、筛选可攻单位、结束阶段提醒、同格编组按规则依次行军、拖拽规划移动、折叠和调宽侧栏、分剧本和模式多槽存档与回合快照 |
+| WY | M16 | WV | 分层电脑对手 | hh.strategy，依据回合、战果和围困重算双方战役目标、分配编制任务并比较完整行军路线、比较协同进攻、防守支援、分损与退进风险、新手、普通、困难改变搜索广度和预判深度 |
 
 各包先完成元设计列出的缺口分析，再写失败用例、实现、回归并归档证据。D4 由 WG 首项处理，关闭后才能实现道路事件。每阶段复核未决项和剩余工期，新增规则按影响重新估算。
 

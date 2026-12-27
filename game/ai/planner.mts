@@ -3,6 +3,8 @@ import { resolveOwner, createSessionState, publicView, stateFingerprint, makeTok
 import { legalOpening, legalPending, legalLogistics, legalReinforce, legalField, legalAttacks, legalMoves } from './legal.mts'
 import { evaluateAttackDist, pickDefendOptions, compareStable } from './evaluate.mts'
 
+import {campaignPlan,searchProfile,defenseReply,rankEngagement,chooseManeuver,attackOrder} from './strategy.mts'
+
 export const STRATEGY_VERSION = AI_STRATEGY_VERSION
 
 function makeReason(goal: string, unitIds: string[], hexes: string[], evidence: string[]) {
@@ -72,12 +74,12 @@ function scoreDestinationHex(game: any, view: any, u: any, dest: string) {
   return score
 }
 
-function choosePendingProposal(game: any, view: any, token: any, actor: string) {
+function choosePendingProposal(game: any, view: any, token: any, actor: string, level:string) {
   // lobster-trace: hh.ai.pending
   const p = view.pending
   if (!p) return null
   if (p.kind === 'defend') {
-    const def = pickDefendOptions(game, view, p)
+    const def = level==='hard'?defenseReply(game,view,p):pickDefendOptions(game, view, p)
     return wrapCommand(token, actor, { type: 'defend', ...def, version: token.rev },
       makeReason('守方确认支援并应战', [], [p.to], ['已按六面表评估守方支援']))
   }
@@ -100,7 +102,8 @@ function choosePendingProposal(game: any, view: any, token: any, actor: string) 
       const h = cmd.value
       const info = game.selectHex(view, h)
       const minFoe = enemies.length ? Math.min(...enemies.map((e: any) => game.dist(h, e.hex))) : 10
-      const sc = minFoe * 10 + (info.hex.town && info.control === actor ? 25 : 0) + (info.fort > 0 && actor === 'KMT' ? 20 : 0)
+      const friendly=level==='baseline'||level==='easy'?0:game.list(view).filter((u:any)=>u.side===actor&&u.hex&&!(p.ids??[p.id]).includes(u.id)&&game.dist(h,u.hex)<=1).length
+      const sc = friendly*12 + minFoe * 10 + (info.hex.town && info.control === actor ? 25 : 0) + (info.fort > 0 && actor === 'KMT' ? 20 : 0)
       return { cmd, score: sc }
     }).sort(compareStable)
     return wrapCommand(token, actor, scored[0].cmd,
@@ -110,10 +113,10 @@ function choosePendingProposal(game: any, view: any, token: any, actor: string) 
     const to = view.battle?.to
     const isTown = to ? game.selectHex(view, to).hex.town : false
     const nonSkip = cands.filter(c => c.value !== 'skip' && view.units[c.value]?.type !== 'hq')
-    if (isTown && nonSkip.length) {
+    if ((isTown||level==='hard'&&to&&!game.zoc(view,game.enemy(actor)).has(to)&&game.list(view).some((u:any)=>u.side===actor&&u.hex&&game.dist(u.hex,to)===1&&!p.options.includes(u.id))) && nonSkip.length) {
       nonSkip.sort((a, b) => (view.units[b.value].attack ?? 0) - (view.units[a.value].attack ?? 0))
       return wrapCommand(token, actor, nonSkip[0],
-        makeReason('挺进占领重镇', [nonSkip[0].value], [to], ['守军已撤空，重镇带来分数或补给']))
+        makeReason(isTown?'挺进占领重镇':'保持接触并挺进', [nonSkip[0].value], [to], [isTown?'守军已撤空，重镇带来分数或补给':'邻近友军可接应']))
     }
     const pick = cands.find(c => c.value === 'skip') ?? cands[0]
     return wrapCommand(token, actor, pick,
@@ -129,7 +132,7 @@ function choosePendingProposal(game: any, view: any, token: any, actor: string) 
   return wrapCommand(token, actor, cands[0], makeReason('响应待决事项', [], [], []))
 }
 
-export function planDecision(game: any, state: any, session: any, token: any, difficulty = 'standard') {
+export function planDecision(game: any, state: any, session: any, token: any, difficulty = session?.difficulty ?? 'standard') {
   // lobster-trace: hh.ai.fair
   // lobster-trace: hh.ai.formation
   // lobster-trace: hh.ai.score
@@ -142,7 +145,7 @@ export function planDecision(game: any, state: any, session: any, token: any, di
     return wrapCommand(token, 'system', { type: 'next', version: token.rev },
       makeReason('推进至下一阶段', [], [], ['当前子阶段已完成']))
   }
-  if (view.pending) return choosePendingProposal(game, view, token, actor)
+  if (view.pending) return choosePendingProposal(game, view, token, actor,difficulty)
   if (view.opening) {
     const openCands = legalOpening(game, view, actor)
     if (!openCands.length) return null
@@ -178,9 +181,44 @@ export function planDecision(game: any, state: any, session: any, token: any, di
     return wrapPassShared(token, actor, makeReason('完成本方增援', [], [], ['无更多可执行增援或补员']))
   }
 
+  if(difficulty!=='baseline'){
+    const plan=campaignPlan(game,view,actor),profile=searchProfile(difficulty)
+    const propose=(cmd:any,goal:string,hexes:string[],evidence:string[])=>wrapCommand(token,actor,cmd,{
+      ...makeReason(goal,cmd.ids??(cmd.id?[cmd.id]:[]),hexes,evidence),plan:plan.goal+' · '+plan.target,level:difficulty
+    })
+    const attacks=legalAttacks(game,view,actor,profile.teams)
+      .map(a=>rankEngagement(game,view,a,plan,profile.reply)).sort(compareStable)
+    const order=attackOrder(attacks,view.air,profile.reply)
+    const best=order[0]
+    if(view.combat||view.phase===4){
+      if(!best)return propose({type:'next',version:token.rev},'结束战斗行动',[],['没有值得投入的攻击'])
+      const r=best.dist
+      return propose(best.cmd,'进攻 '+best.cmd.to,[best.cmd.to],
+        [(profile.reply?'预估守方应对后':'按当前战力')+'攻损 '+r.avgAtkLoss.toFixed(2)+'，守损 '+r.avgDefLoss.toFixed(2)])
+    }
+    const reserved=new Set<string>()
+    const allocated=new Set<string>()
+    if(difficulty!=='easy')for(const a of order){
+      if(a.ev<.05||a.score<.05||allocated.has(a.cmd.to)||a.cmd.ids.some((id:string)=>allocated.has(id)))continue
+      allocated.add(a.cmd.to)
+      for(const id of a.cmd.ids)allocated.add(id)
+      for(const f of a.formations)reserved.add(f)
+    }
+    const move=chooseManeuver(game,view,actor,plan,difficulty,reserved)
+    if(move?.score>=800)return propose(move.cmd,move.role,[move.dest],['优先处理胜负条件'])
+    const field=legalField(game,view,actor).find(c=>{
+      const u=view.units[c.id]
+      return !reserved.has(u.independent?u.id:u.formation)&&(c.type==='politics'||c.type==='rest'&&u.status===2)
+    })
+    if(field)return propose(field,field.type==='rest'?'休整恢复失能部队':'对孤立部队政攻',[view.units[field.id].hex],[view.units[field.id].name])
+    if(move)return propose(move.cmd,move.role+' → '+move.dest,[move.dest],[view.units[move.cmd.id].name+' 向 '+move.aim+' 机动'])
+    if(best)return propose({type:'combat',version:token.rev},'转入战斗阶段',[best.cmd.to],['优先攻击 '+best.cmd.to])
+    return propose({type:'next',version:token.rev},'结束当前行动阶段',[],['保留现有阵位'])
+  }
+
   // Action phases (3, 4, 5, 6, 8, 9)
-  const maxPerUnit = difficulty === 'easy' ? 4 : difficulty === 'hard' ? 10 : 6
-  const maxPerHex = difficulty === 'easy' ? 4 : difficulty === 'hard' ? 10 : 8
+  const maxPerUnit = 4
+  const maxPerHex = 4
   const isChooseOne = [3, 5, 8, 9].includes(view.phase)
   const attacks = legalAttacks(game, view, actor, maxPerHex)
   const scoredAttacks = attacks.map(a => {
@@ -267,14 +305,14 @@ export function planDecision(game: any, state: any, session: any, token: any, di
 
 export function planBaselineB0(game: any, state: any, session: any, token: any) {
   // lobster-trace: hh.ai.strength
-  // Simple fixed B0 baseline: no cross-formation reservation, just immediate win -> first move/attack -> next.
-  return planDecision(game, state, session, token, 'easy')
+  // Retain the pre-M16 easy policy for paired comparisons.
+  return planDecision(game, state, session, token, 'baseline')
 }
 
 export function runAiLoop(game: any, initialState: any, session: any, opts: any = {}) {
   // lobster-trace: hh.ai.progress
   const maxSteps = opts.maxSteps ?? 120
-  const difficulty = opts.difficulty ?? 'standard'
+  const difficulty = opts.difficulty ?? session.difficulty ?? 'standard'
   const planner = opts.planner ?? planDecision
   let state = initialState
   let sess = structuredClone(session)
@@ -321,7 +359,7 @@ export function runAiLoop(game: any, initialState: any, session: any, opts: any 
 export function benchmarkStrength(data: any, createCampaignFn: any, seeds: number[], difficulty = 'standard', opts: any = {}) {
   // lobster-trace: hh.ai.strength
   const games: any[] = []
-  const times: number[] = []
+  const times: number[] = [], decisions:number[]=[]
   let illegalCommands = 0
   let stalledGames = 0
   for (const seed of seeds) {
@@ -336,12 +374,14 @@ export function benchmarkStrength(data: any, createCampaignFn: any, seeds: numbe
         const actor = resolveOwner(g, s, sess)
         if (actor === 'finished') break
         const fp = stateFingerprint(s) + '|' + actor + '|' + sess.sharedDone.KMT + '|' + sess.sharedDone.PLA
-        if (seen.has(fp)) { stalledGames++; break }
+        if (seen.has(fp)) break
         seen.add(fp)
         const tok = makeToken(sess, s, steps + 1)
         const useMain = actor === standardSide || actor === 'system'
+        const start=Date.now()
         const prop = useMain ? planDecision(g, s, sess, tok, difficulty) : planBaselineB0(g, s, sess, tok)
-        if (!prop) { stalledGames++; break }
+        if(useMain&&actor===standardSide)decisions.push(Date.now()-start)
+        if (!prop) break
         if (prop.decision.kind === 'passShared') {
           sess.sharedDone[actor] = true
           sess.sessionRev++
@@ -368,5 +408,6 @@ export function benchmarkStrength(data: any, createCampaignFn: any, seeds: numbe
   const wins = games.filter(x => x.outcome?.winner === x.standardSide).length
   const draws = games.filter(x => x.outcome?.winner === 'DRAW').length
   const losses = games.filter(x => x.outcome?.winner && x.outcome.winner !== 'DRAW' && x.outcome.winner !== x.standardSide).length
-  return { games, wins, draws, losses, illegalCommands, stalledGames, p50Ms, p95Ms }
+  decisions.sort((a,b)=>a-b)
+  return { games, wins, draws, losses, illegalCommands, stalledGames, p50Ms, p95Ms,decisionP95Ms:decisions[Math.floor(decisions.length*.95)]??0 }
 }

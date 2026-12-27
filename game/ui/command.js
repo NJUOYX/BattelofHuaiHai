@@ -1,0 +1,105 @@
+function marchGroup(g,state,cmd){
+  // lobster-trace: hh.command.group
+  const origin=state.units[cmd.id].hex,team=[cmd.id,...cmd.members]
+  const moved=[]
+  let next=state
+  for(const id of team){
+    const unit=next.units[id],goal=cmd.path.at(-1)
+    if(!unit||unit.hex!==origin||moved.includes(id))throw Error('请选择同格且未重复的单位')
+    const r=g.routes(next,id,cmd.type==='rail',cmd.slow)[goal]
+    if(!r||r.path.join(',')!==cmd.path.join(','))throw Error(unit.name+' 无法沿同一路线行军，请拆分编组')
+    if(r.dice)throw Error('编组路线含渡河判定，请逐枚移动')
+    const prior=next
+    next=g.apply(prior,{type:cmd.type,id,path:r.path,slow:cmd.slow,version:prior.rev})
+    moved.push(id)
+    if(next.cursor!==prior.cursor||next.pending||next.outcome||next.units[id].hex!==goal)break
+  }
+  return {next,moved}
+}
+
+function createCommands({$,map,esc,view,game,state,opponent,store,modal,note,restore}){
+  // lobster-trace: hh.command.navigate
+  // lobster-trace: hh.command.filter
+  // lobster-trace: hh.command.drag
+  // lobster-trace: hh.command.panel
+  // lobster-trace: hh.command.slots
+  const hover=(h,e)=>{
+    const card=$('hoverCard')
+    card.hidden=!h
+    if(!h)return
+    const m=map[h],s=state(),g=game()
+    const features=[m.town?'城镇':m.village?'村庄':'',m.terrain==='mountain'?'山地':m.water?'水域':'',m.river.length?'河流':'',m.road.length?'道路':'',m.rail.length?'铁路':'',s.forts[h]?'工事 '+s.forts[h]:''].filter(Boolean)
+    const units=g.at(s,h).map(u=>u.name+' · '+u.formation+'　兵 '+u.steps+' 攻 '+g.stat(u,'attack')+' 防 '+g.stat(u,'defense')+' 移 '+u.mp+(u.done?' 已动':'')+(u.isolated?' 孤立':''))
+    card.textContent=[h+' '+(m.name||'')+' · '+(features.join(' / ')||'平地'),...units].join('\n')
+    const b=$('board').getBoundingClientRect?.()
+    if(!b||!card.style)return
+    const x=e.clientX-b.left,y=e.clientY-b.top
+    card.style.left=Math.max(4,x+card.offsetWidth+18>b.width?x-card.offsetWidth-14:x+14)+'px'
+    card.style.top=Math.max(4,Math.min(b.height-card.offsetHeight-5,y+17))+'px'
+  }
+  const free=()=>game().list(state()).filter(u=>u.hex&&u.side===game().side(state())&&!u.done&&!u.walked)
+  const strikes=()=>{
+    const g=game(),s=state(),enemy=new Set(g.list(s).filter(u=>u.hex&&u.side!==g.side(s)).map(u=>u.hex))
+    return free().filter(u=>{
+      try{g.eligible(s,u,'attack')}catch{return false}
+      return Object.values(map[u.hex].n).some(h=>enemy.has(h))
+    })
+  }
+  const pathPreview=(h,route)=>{
+    $('tracePath').innerHTML=route?'<polyline points="'+[h,...route.path].map(k=>map[k].x+','+map[k].y).join(' ')+'" fill="none" stroke="#114f45" stroke-width="7" stroke-dasharray="10 6"/>':''
+  }
+  const resize=()=>{
+    const hidden=$('panel').hidden
+    const width=Math.min(620,Math.max(320,Number($('panelWidth').value)||390))
+    $('layout').style.gridTemplateColumns=hidden?'1fr':'minmax(0,1fr) min('+width+'px, 48vw)'
+    $('panelToggle').textContent=hidden?'展开指挥栏':'收起指挥栏'
+    $('panelWidth').disabled=hidden
+    view()
+  }
+  $('panelToggle').onclick=()=>{$('panel').hidden=!$('panel').hidden;resize()}
+  $('panelWidth').oninput=resize
+  const key=n=>'huaihai.archive.'+game().scenarioId+'.'+(opponent.isActive()?'cpu':'local')+'.'+(n<=3?'manual'+n:'turn'+(n-4))
+  const snapshot=n=>{
+    try{
+      const raw=opponent.isActive()?opponent.snapshot():window.campaignApi.exportSave(state())
+      store.setItem(key(n),raw)
+      return true
+    }catch{return false}
+  }
+  const checkpoint=before=>{
+    if((before.turn!==state().turn||before.opening&&!state().opening)&&!state().outcome){
+      return snapshot(4+(state().turn-1)%3)
+    }
+    return true
+  }
+  $('slots').onclick=()=>{
+    const rows=[]
+    try{
+      for(let n=1;n<=6;n++){
+        const raw=store.getItem(key(n))
+        let label='空',loaded
+        if(raw)try{
+          loaded=opponent.isActive()?window.campaignApi.parseCpuEnvelope(raw,game()):{state:window.campaignApi.importSave(raw,game())}
+          const st=loaded.state
+          label=(st.opening?'部署':'回合 '+st.turn+' · '+game().phases[st.phase])+' · #'+st.rev
+        }catch{label='损坏，无法读取'}
+        rows.push({n,raw,label,loaded})
+      }
+    }catch{note('无法访问本地存档，请导出 JSON');return}
+    modal('<h2>'+esc(game().spec.shortTitle)+' · '+(opponent.isActive()?'人机':'双人')+'存档</h2><p>三个手动槽。进入新回合时循环保留最近三份快照。读取会替换当前自动存档。</p>'+
+      rows.map(({n,raw,label,loaded})=>'<div class="slotRow"><span>'+(n<=3?'手动 '+n:'回合档 '+(n-3))+'　'+esc(label)+'</span>'+(n<=3?'<button id="write'+n+'">'+(raw?'覆盖':'保存')+'</button>':'')+'<button id="read'+n+'" '+(loaded?'':'disabled')+'>读取</button></div>').join(''))
+    for(const {n,raw,loaded} of rows){
+      if(n<=3)$('write'+n).onclick=()=>{
+        $('modal').close()
+        const write=()=>note(snapshot(n)?'已写入手动槽 '+n:'存储空间不足或不可用，请导出 JSON')
+        if(raw)modal('<h2>覆盖手动槽 '+n+'？</h2>',write);else write()
+      }
+      $('read'+n).onclick=()=>{
+        if(!loaded)return
+        $('modal').close()
+        modal('<h2>读取存档并替换当前进度？</h2><p>未另存的进度将被覆盖。</p>',()=>restore(loaded))
+      }
+    }
+  }
+  return {free,strikes,hover,pathPreview,checkpoint}
+}
